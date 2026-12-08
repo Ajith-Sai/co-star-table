@@ -1,0 +1,17 @@
+{
+  "name": "co-star-table",
+  "version": "1.0.0",
+  "description": "A Telugu cinema card game with an automatic fact-checker, songs and an in-page video call.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "photos": "node tools/photos.js check",
+    "test": "node tests/engine.test.js",
+    "test:api": "node tests/api.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

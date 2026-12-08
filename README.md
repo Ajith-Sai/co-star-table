@@ -1,0 +1,125 @@
+# Co-Star Table
+
+A website for playing a Telugu cinema card game with friends. Type a film, the site fact-checks it, a song from the movie plays by itself, and everyone can talk on video inside the page.
+
+- **Instant fact-check.** 344 cards and 1,583 Telugu films (cast data from Wikidata). Suggestions appear as you type.
+- **Hints.** "Highlight my playable cards" is free but scores 5 instead of 10. "Show me the answer" makes you **draw 2 cards** and scores 2.
+- **Challenges.** Other players accept or challenge an answer, and the table votes.
+- **Songs.** After a correct play, a 10-second clip from that film's soundtrack starts on everyone's screen. No button press needed during a game.
+- **Video call in the room.** In the page, no other tab. Camera and microphone, mute and camera-off buttons, works on phones.
+- **Same-phone mode** for playing in one room with one phone.
+
+It needs **Node.js 18 or newer** and nothing else. There is nothing to install and no database.
+
+---
+
+## 1. Try it on your own computer (5 minutes)
+
+1. Install Node.js from nodejs.org (the "LTS" version).
+2. Open a terminal in this folder and run:
+
+   ```
+   node server.js
+   ```
+3. Open http://localhost:3000 in your browser.
+
+Camera and microphone work on `localhost`. To let friends on other devices join you need an **https** address, which is what the next two sections are for.
+
+## 2. Put it online (recommended: Render)
+
+Render can run this for free. The exact buttons on their site change from time to time, so treat these steps as a guide.
+
+1. Make a free account at github.com and create a new repository. Upload everything in this folder to it.
+2. Make a free account at render.com. Choose **New → Web Service** and connect that repository.
+3. Settings: **Runtime** Node, **Build command** `echo ok`, **Start command** `node server.js`, **Instance type** Free. (This folder also has a `render.yaml` that fills these in.)
+4. When it finishes, Render gives you an address like `https://co-star-table-xxxx.onrender.com`. That address already has https, so the camera works.
+5. Open it, tap **Play → Create a table**, and use **Share invite** to send the link to friends.
+
+Things to know about the free plan:
+
+- It goes to sleep when nobody has used it for a while. The first visit after that takes about a minute to wake up.
+- Tables live in memory. If the server restarts or goes to sleep, open tables end and people see "That table has closed". Just make a new one.
+
+Other hosts that run Node (Railway, Fly.io, a small VPS) work the same way: start command `node server.js`, and the host provides the port through the `PORT` variable, which the server already reads.
+
+## 3. Or play from your own computer with a free tunnel
+
+If you only want to host on game nights:
+
+1. Run `node server.js` on your computer.
+2. In a second terminal, start a tunnel that gives you a public https address. One free way is Cloudflare's quick tunnel: install `cloudflared`, then run `cloudflared tunnel --url http://localhost:3000`. It prints an `https://…` address. Send that address to friends.
+3. Keep both terminals open while you play.
+
+---
+
+## Settings (all optional)
+
+Set these as environment variables on your host.
+
+| Name | What it does |
+|---|---|
+| `PORT` | Port to listen on. Default 3000. Hosts set this for you. |
+| `ICE_SERVERS` | Video call relay servers, as JSON. See "Video call" below. |
+| `MAX_ROOMS` | Most tables open at once. Default 300. |
+| `TLS_KEY`, `TLS_CERT` | Paths to a key and certificate file, if you want the server itself to speak https. Not needed on Render. |
+
+## Video call
+
+The call is browser to browser (WebRTC). Your server only passes the setup messages along, so it uses very little bandwidth. Things to know:
+
+- It needs **https** (or `localhost`) because browsers only allow camera and microphone on secure pages.
+- It works best with **up to about 6 people** on camera. Everyone sends their video to everyone else, which gets heavy on phones beyond that. Up to 10 can sit at the table.
+- By default it uses Google's public STUN servers, which connects most people on home Wi-Fi. Some networks (many mobile data connections and office networks) block direct connections. For those you need a **TURN relay**. Several services offer TURN, and some have a free tier, so check their current terms. Then set `ICE_SERVERS` to something like:
+
+  ```
+  [{"urls":"stun:stun.l.google.com:19302"},
+   {"urls":"turn:YOUR-TURN-HOST:443?transport=tcp","username":"YOUR-USER","credential":"YOUR-PASSWORD"}]
+  ```
+
+  The browser receives these values, so use a TURN account made just for this site.
+
+## Songs
+
+When a play is correct, the page asks Apple's public search service (iTunes Search) for the film's soundtrack and plays the first 10 seconds of the preview, with a short fade in and out. Apple's previews are already a highlight section of the song, so this is the catchy part, but Apple picks it, not this site. Notes:
+
+- Not every film has a preview, and a few titles are too generic to match safely. The page then shows "No song clip found" and the game carries on.
+- A phone or browser only allows sound after you have tapped the page once. The first tap in the game does this for the whole visit, so after that no taps are needed.
+- Players can turn songs off with the **Songs** button at the top.
+
+## Card photos
+
+Cards show a tile with the person's initials until a photo is added. There are two ways to add one:
+
+1. **For everyone:** save a picture in `public/photos/` using the file name listed in `public/photos/names.txt` (for example `mahesh-babu.jpg`). It appears for every player straight away. Run `node tools/photos.js check` to see which cards are still missing a picture.
+2. **Just for one device:** on the **The deck** page, open a card and press **Add a photo**. It is stored in that browser only.
+
+Only use pictures you have the right to use on your site. This site does not fetch pictures from the internet by itself.
+
+## Good to know
+
+- **No sign-up.** Players pick a name. Each table has a 5-character code and a link like `/t/ABCDE`.
+- **Private hands.** The server sends each player only their own cards.
+- **Reloading is safe.** A player who reloads the page or loses connection comes back to the same seat.
+- **Mid-game joins.** New players can join in the lobby or between rounds, not in the middle of a round.
+- **Data can be incomplete.** Casts come from Wikidata. That is why any answer can be challenged or disputed.
+- **Tests.** `npm test` plays many random games against the rules in `public/js/engine.js`, which run the same on the server and in the browser. With the server running, `PORT=3000 npm run test:api` checks tables, private hands, challenges and video signalling with several simulated players.
+
+## What is in this folder
+
+```
+server.js            the whole server (no packages needed)
+public/              the website
+  index.html         page shell
+  css/style.css      look and layout
+  js/engine.js       game rules (shared by server and browser)
+  js/app.js          pages and table screens
+  js/video.js        the in-page video call
+  js/songs.js        song lookup and playback
+  js/cards.js        card faces and photos
+  js/search.js       forgiving film and name search
+  data/              people and films
+  photos/            put card photos here
+tools/photos.js      shows which cards still need a photo
+tests/               rule and server tests
+render.yaml          optional Render blueprint
+```

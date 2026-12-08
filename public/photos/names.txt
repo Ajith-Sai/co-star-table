@@ -1,0 +1,345 @@
+file name (use .jpg, .jpeg, .png, .webp or .avif)	card	role	films in the deck
+brahmanandam.jpg	Brahmanandam	Comedian	437
+kota-srinivasa-rao.jpg	Kota Srinivasa Rao	Villain	231
+kaikala-satyanarayana.jpg	Kaikala Satyanarayana	Character actor	214
+allu-rama-lingaiah.jpg	Allu Rama Lingaiah	Comedian	175
+chandra-mohan.jpg	Chandra Mohan	Character actor	170
+gummadi-venkateswara-rao.jpg	Gummadi Venkateswara Rao	Character actor	157
+akkineni-nageswara-rao.jpg	Akkineni Nageswara Rao	Hero	135
+k-chakravarthy.jpg	K. Chakravarthy	Music director	132
+jayasudha.jpg	Jayasudha	Side actress	111
+n-t-rama-rao-sr.jpg	N. T. Rama Rao (Sr.)	Hero	108
+mani-sharma.jpg	Mani Sharma	Music director	108
+chiranjeevi.jpg	Chiranjeevi	Hero	92
+prakash-raj.jpg	Prakash Raj	Villain	92
+tanikella-bharani.jpg	Tanikella Bharani	Character actor	91
+rajendra-prasad.jpg	Rajendra Prasad	Hero	89
+k-v-mahadevan.jpg	K. V. Mahadevan	Music director	87
+m-m-keeravani.jpg	M. M. Keeravani	Music director	84
+ali.jpg	Ali	Comedian	83
+devi-sri-prasad.jpg	Devi Sri Prasad	Music director	76
+ilaiyaraaja.jpg	Ilaiyaraaja	Music director	73
+k-raghavendra-rao.jpg	K. Raghavendra Rao	Director	67
+jagapathi-babu.jpg	Jagapathi Babu	Villain	66
+nagarjuna.jpg	Nagarjuna	Hero	64
+venkatesh.jpg	Venkatesh	Hero	64
+thaman-s.jpg	Thaman S	Music director	57
+m-s-narayana.jpg	M. S. Narayana	Comedian	57
+raghu-babu.jpg	Raghu Babu	Comedian	57
+sunil.jpg	Sunil	Comedian	56
+balakrishna.jpg	Balakrishna	Hero	56
+s-rajeswara-rao.jpg	S. Rajeswara Rao	Music director	51
+dasari-narayana-rao.jpg	Dasari Narayana Rao	Director	51
+chakri.jpg	Chakri	Music director	50
+s-v-ranga-rao.jpg	S. V. Ranga Rao	Character actor	46
+ravi-teja.jpg	Ravi Teja	Hero	45
+saluri-koteswara-rao.jpg	Saluri Koteswara Rao	Music director	45
+mohan-babu.jpg	Mohan Babu	Hero	43
+srikanth.jpg	Srikanth	Hero	42
+posani.jpg	Posani	Comedian	41
+relangi-venkata-ramaiah.jpg	Relangi Venkata Ramaiah	Comedian	40
+vennela-kishore.jpg	Vennela Kishore	Comedian	40
+a-kodandarami-reddy.jpg	A. Kodandarami Reddy	Director	40
+dharmavarapu-subramanyam.jpg	Dharmavarapu Subramanyam	Comedian	40
+kasinathuni-viswanath.jpg	Kasinathuni Viswanath	Director	39
+ghantasala-venkateswara-rao.jpg	Ghantasala Venkateswara Rao	Music director	38
+jandhyala-subramanya-sastry.jpg	Jandhyala Subramanya Sastry	Director	38
+krishnam-raju.jpg	Krishnam Raju	Hero	37
+krishna.jpg	Krishna	Hero	36
+anjali-devi.jpg	Anjali Devi	Heroine	36
+rao-gopal-rao.jpg	Rao Gopal Rao	Villain	36
+savitri.jpg	Savitri	Heroine	35
+gollapudi-maruti-rao.jpg	Gollapudi Maruti Rao	Actor	34
+kongara-jaggayya.jpg	Kongara Jaggayya	Actor	34
+anoop-rubens.jpg	Anoop Rubens	Music director	31
+ajay.jpg	Ajay	Villain	31
+e-v-v-satyanarayana.jpg	E. V. V. Satyanarayana	Director	31
+sayaji-shinde.jpg	Sayaji Shinde	Villain	31
+rao-ramesh.jpg	Rao Ramesh	Character actor	29
+sarath-babu.jpg	Sarath Babu	Character actor	29
+sharada.jpg	Sharada	Side actress	29
+jr-ntr.jpg	Jr. NTR	Hero	29
+puri-jagannadh.jpg	Puri Jagannadh	Director	29
+ramya-krishna.jpg	Ramya Krishna	Heroine	29
+brahmaji.jpg	Brahmaji	Character actor	28
+jaya-prakash-reddy.jpg	Jaya Prakash Reddy	Villain	28
+mahesh-babu.jpg	Mahesh Babu	Hero	28
+allari-naresh.jpg	Allari Naresh	Hero	27
+chittoor-nagaiah.jpg	Chittoor Nagaiah	Character actor	26
+kona-venkat.jpg	Kona Venkat	Actor	26
+krishna-bhagavaan.jpg	Krishna Bhagavaan	Comedian	26
+vijayashanti.jpg	Vijayashanti	Heroine	26
+l-b-sriram.jpg	L. B. Sriram	Comedian	26
+naresh.jpg	Naresh	Character actor	26
+suman.jpg	Suman	Hero	25
+giri-babu.jpg	Giri Babu	Character actor	25
+vandemataram-srinivas.jpg	Vandemataram Srinivas	Music director	25
+jamuna.jpg	Jamuna	Heroine	25
+pawan-kalyan.jpg	Pawan Kalyan	Hero	25
+s-a-rajkumar.jpg	S. A. Rajkumar	Music director	25
+srinivasa-reddy.jpg	Srinivasa Reddy	Comedian	25
+venu-madhav.jpg	Venu Madhav	Comedian	25
+kajal-aggarwal.jpg	Kajal Aggarwal	Heroine	24
+prabhas.jpg	Prabhas	Hero	24
+anushka-shetty.jpg	Anushka Shetty	Heroine	24
+mukesh-rishi.jpg	Mukesh Rishi	Villain	24
+murali-sharma.jpg	Murali Sharma	Character actor	24
+tamannaah.jpg	Tamannaah	Heroine	24
+r-p-patnaik.jpg	R. P. Patnaik	Music director	23
+mallikarjuna-rao.jpg	Mallikarjuna Rao	Actor	23
+rama-prabha.jpg	Rama Prabha	Side actress	23
+shriya-saran.jpg	Shriya Saran	Heroine	23
+kanta-rao.jpg	Kanta Rao	Character actor	22
+relangi-narasimha-rao.jpg	Relangi Narasimha Rao	Director	22
+amanchi-venkata-subrahmanyam.jpg	Amanchi Venkata Subrahmanyam	Actor	22
+babu-mohan.jpg	Babu Mohan	Comedian	22
+ramana-reddy.jpg	Ramana Reddy	Comedian	22
+samantha.jpg	Samantha	Heroine	22
+sobhan-babu.jpg	Sobhan Babu	Hero	22
+sridevi.jpg	Sridevi	Heroine	22
+nani.jpg	Nani	Hero	21
+vidyasagar.jpg	Vidyasagar	Music director	21
+allu-arjun.jpg	Allu Arjun	Hero	21
+nithiin.jpg	Nithiin	Hero	21
+subhalekha-sudhakar.jpg	Subhalekha Sudhakar	Comedian	21
+tammareddy-chalapathi-rao.jpg	Tammareddy Chalapathi Rao	Actor	21
+trivikram-srinivas.jpg	Trivikram Srinivas	Director	21
+mickey-j-meyer.jpg	Mickey J. Meyer	Music director	20
+ashish-vidyarthi.jpg	Ashish Vidyarthi	Villain	20
+annapoorna.jpg	Annapoorna	Side actress	20
+bapu.jpg	Bapu	Director	20
+j-d-chakravarthy.jpg	J. D. Chakravarthy	Actor	20
+srihari.jpg	Srihari	Actor	20
+subbaraju.jpg	Subbaraju	Villain	20
+vanisri.jpg	Vanisri	Heroine	20
+ram-gopal-varma.jpg	Ram Gopal Varma	Director	19
+kodi-ramakrishna.jpg	Kodi Ramakrishna	Director	19
+gopichand.jpg	Gopichand	Hero	19
+b-gopal.jpg	B. Gopal	Director	19
+mukkamala.jpg	Mukkamala	Character actor	18
+tarun-kumar.jpg	Tarun Kumar	Hero	18
+ahuti-prasad.jpg	Ahuti Prasad	Character actor	18
+krishna-vamsi.jpg	Krishna Vamsi	Director	18
+j-v-raghavulu.jpg	J. V. Raghavulu	Music director	17
+naga-chaitanya.jpg	Naga Chaitanya	Hero	17
+bhumika-chawla.jpg	Bhumika Chawla	Heroine	17
+jaya-prada.jpg	Jaya Prada	Heroine	17
+nirmalamma.jpg	Nirmalamma	Side actress	17
+suhasini.jpg	Suhasini	Heroine	17
+sai-karthik.jpg	Sai Karthik	Music director	16
+rajiv-kanakala.jpg	Rajiv Kanakala	Character actor	16
+ram-pothineni.jpg	Ram Pothineni	Hero	16
+sumanth.jpg	Sumanth	Hero	16
+jeeva.jpg	Jeeva	Actor	16
+rajinikanth.jpg	Rajinikanth	Hero	16
+ravi-raja-pinisetty.jpg	Ravi Raja Pinisetty	Director	16
+sneha.jpg	Sneha	Heroine	16
+srinu-vaitla.jpg	Srinu Vaitla	Director	16
+v-v-vinayak.jpg	V. V. Vinayak	Director	16
+vamsy.jpg	Vamsy	Director	16
+sivaji.jpg	Sivaji	Hero	15
+ravi-babu.jpg	Ravi Babu	Director	15
+bhanupriya.jpg	Bhanupriya	Heroine	15
+ileana.jpg	Ileana	Heroine	15
+j-v-somayajulu.jpg	J. V. Somayajulu	Actor	15
+murali-mohan.jpg	Murali Mohan	Character actor	15
+prudhvi-raj.jpg	Prudhvi Raj	Comedian	15
+rallapalli.jpg	Rallapalli	Comedian	15
+ram-charan.jpg	Ram Charan	Hero	15
+sampath-raj.jpg	Sampath Raj	Villain	15
+yaragudipati-venkata-mahalakshmi.jpg	Yaragudipati Venkata Mahalakshmi	Side actress	15
+muthyala-subbaiah.jpg	Muthyala Subbaiah	Director	14
+nutan-prasad.jpg	Nutan Prasad	Character actor	14
+soundarya.jpg	Soundarya	Heroine	14
+sri-kommineni.jpg	Sri Kommineni	Music director	14
+kamal-haasan.jpg	Kamal Haasan	Hero	14
+m-m-srilekha.jpg	M. M. Srilekha	Music director	14
+s-v-krishna-reddy.jpg	S. V. Krishna Reddy	Director	14
+shruti-haasan.jpg	Shruti Haasan	Heroine	14
+trisha.jpg	Trisha	Heroine	14
+uttej.jpg	Uttej	Comedian	14
+manoj-manchu.jpg	Manoj Manchu	Hero	13
+teja.jpg	Teja	Director	13
+charmy-kaur.jpg	Charmy Kaur	Heroine	13
+sharwanand.jpg	Sharwanand	Hero	13
+sivaji-raja.jpg	Sivaji Raja	Character actor	13
+benarjee.jpg	Benarjee	Actor	13
+betha-sudhakar.jpg	Betha Sudhakar	Actor	13
+genelia.jpg	Genelia	Heroine	13
+meena.jpg	Meena	Heroine	13
+kalyan-ram.jpg	Kalyan Ram	Hero	13
+p-l-narayana.jpg	P. L. Narayana	Actor	13
+pasupuleti-ramesh-naidu.jpg	Pasupuleti Ramesh Naidu	Music director	13
+raadhika-sarathkumar.jpg	Raadhika Sarathkumar	Heroine	13
+ravi-prakash.jpg	Ravi Prakash	Character actor	13
+roja.jpg	Roja	Heroine	13
+s-s-rajamouli.jpg	S. S. Rajamouli	Director	13
+sakshi-ranga-rao.jpg	Sakshi Ranga Rao	Actor	13
+suryakantham.jpg	Suryakantham	Side actress	13
+sivaji-ganesan.jpg	Sivaji Ganesan	Hero	12
+kalyan-malik.jpg	Kalyan Malik	Music director	12
+navdeep.jpg	Navdeep	Hero	12
+anish-kuruvilla.jpg	Anish Kuruvilla	Character actor	12
+gundu-hanumantha-rao.jpg	Gundu Hanumantha Rao	Comedian	12
+krishna-kumari.jpg	Krishna Kumari	Heroine	12
+nayanthara.jpg	Nayanthara	Heroine	12
+raghuvaran.jpg	Raghuvaran	Villain	12
+rajanala-kaleswara-rao.jpg	Rajanala Kaleswara Rao	Character actor	12
+rana-daggubati.jpg	Rana Daggubati	Hero	12
+siddharth.jpg	Siddharth	Hero	12
+sonu-sood.jpg	Sonu Sood	Villain	12
+sowcar-janaki.jpg	Sowcar Janaki	Heroine	12
+sudha.jpg	Sudha	Side actress	12
+vijayakumar.jpg	Vijayakumar	Hero	12
+vishnu-manchu.jpg	Vishnu Manchu	Hero	12
+rahul-ravindran.jpg	Rahul Ravindran	Actor	11
+singeetam-srinivasa-rao.jpg	Singeetam Srinivasa Rao	Director	11
+gunasekhar.jpg	Gunasekhar	Director	11
+srinivas-avasarala.jpg	Srinivas Avasarala	Actor	11
+varun-sandesh.jpg	Varun Sandesh	Hero	11
+aamani.jpg	Aamani	Heroine	11
+jayanth-c-paranjee.jpg	Jayanth C. Paranjee	Director	11
+nagendra-babu.jpg	Nagendra Babu	Character actor	11
+pradeep-rawat.jpg	Pradeep Rawat	Villain	11
+priyadarshi.jpg	Priyadarshi	Comedian	11
+raja-abel.jpg	Raja Abel	Actor	11
+ravi-varma.jpg	Ravi Varma	Villain	11
+sai-kumar.jpg	Sai Kumar	Character actor	11
+shobana.jpg	Shobana	Actress	11
+suthivelu.jpg	Suthivelu	Comedian	11
+telangana-shakuntala.jpg	Telangana Shakuntala	Side actress	11
+shekar-chandra.jpg	Shekar Chandra	Music director	10
+g-v-p-prakash-kumar.jpg	G. V. P. Prakash Kumar	Music director	10
+rajasekhar.jpg	Rajasekhar	Hero	10
+vijay-deverakonda.jpg	Vijay Deverakonda	Hero	10
+prabhu-deva.jpg	Prabhu Deva	Actor	10
+sundeep-kishan.jpg	Sundeep Kishan	Hero	10
+a-karunakaran.jpg	A. Karunakaran	Director	10
+a-r-rahman.jpg	A. R. Rahman	Music director	10
+aarthi-aggarwal.jpg	Aarthi Aggarwal	Heroine	10
+ananth-babu.jpg	Ananth Babu	Actor	10
+anil-ravipudi.jpg	Anil Ravipudi	Director	10
+boyapati-srinu.jpg	Boyapati Srinu	Director	10
+k-vijaya-bhaskar.jpg	K. Vijaya Bhaskar	Director	10
+kamalinee-mukherjee.jpg	Kamalinee Mukherjee	Heroine	10
+kovelamudi-bapayya.jpg	Kovelamudi Bapayya	Director	10
+mannava-balayya.jpg	Mannava Balayya	Actor	10
+pooja-hegde.jpg	Pooja Hegde	Heroine	10
+priyamani.jpg	Priyamani	Heroine	10
+raja-ravindra.jpg	Raja Ravindra	Actor	10
+rakul-preet-singh.jpg	Rakul Preet Singh	Heroine	10
+rambha.jpg	Rambha	Heroine	10
+ranganath.jpg	Ranganath	Actor	10
+rashmika-mandanna.jpg	Rashmika Mandanna	Heroine	10
+samuthirakani.jpg	Samuthirakani	Character actor	10
+sandeep-chowta.jpg	Sandeep Chowta	Music director	10
+satyam-rajesh.jpg	Satyam Rajesh	Comedian	10
+simran.jpg	Simran	Heroine	10
+sivannarayana-naripeddi.jpg	Sivannarayana Naripeddi	Actor	10
+suresh-krishna.jpg	Suresh Krishna	Director	10
+y-vijaya.jpg	Y. Vijaya	Side actress	10
+bhimaneni-srinivasa-rao.jpg	Bhimaneni Srinivasa Rao	Director	9
+nara-rohit.jpg	Nara Rohit	Hero	9
+varun-tej.jpg	Varun Tej	Hero	9
+bhanu-chander.jpg	Bhanu Chander	Actor	9
+muppalaneni-shiva.jpg	Muppalaneni Shiva	Director	9
+radhakrishna-jagarlamudi.jpg	Radhakrishna Jagarlamudi	Director	9
+rohini.jpg	Rohini	Side actress	9
+srikanth-iyengar.jpg	Srikanth Iyengar	Actor	9
+uday-kiran.jpg	Uday Kiran	Hero	9
+yuvan-shankar-raja.jpg	Yuvan Shankar Raja	Music director	9
+gundu-sudarshan.jpg	Gundu Sudarshan	Comedian	9
+hema.jpg	Hema	Side actress	9
+jayaram.jpg	Jayaram	Character actor	9
+nagineedu.jpg	Nagineedu	Actor	9
+nagma.jpg	Nagma	Heroine	9
+p-ravi-shankar.jpg	P. Ravi Shankar	Actor	9
+pragathi.jpg	Pragathi	Side actress	9
+r-sarathkumar.jpg	R. Sarathkumar	Actor	9
+rahul-dev.jpg	Rahul Dev	Villain	9
+ramana-gogula.jpg	Ramana Gogula	Music director	9
+sai-dharam-tej.jpg	Sai Dharam Tej	Hero	9
+sathyaraj.jpg	Sathyaraj	Hero	9
+satya.jpg	Satya	Comedian	9
+sekhar-kammula.jpg	Sekhar Kammula	Director	9
+sri-lakshmi.jpg	Sri Lakshmi	Side actress	9
+sukumar.jpg	Sukumar	Director	9
+taapsee-pannu.jpg	Taapsee Pannu	Heroine	9
+vijayachander.jpg	Vijayachander	Actor	9
+gopi-sundar.jpg	Gopi Sundar	Music director	8
+aadhi-pinisetty.jpg	Aadhi Pinisetty	Hero	8
+keerthy-suresh.jpg	Keerthy Suresh	Heroine	8
+rami-reddy.jpg	Rami Reddy	Villain	8
+shafi.jpg	Shafi	Villain	8
+surender-reddy.jpg	Surender Reddy	Director	8
+anasuya.jpg	Anasuya	Side actress	8
+bappi-lahiri.jpg	Bappi Lahiri	Music director	8
+chammak-chandra.jpg	Chammak Chandra	Comedian	8
+easwari-rao.jpg	Easwari Rao	Side actress	8
+geetha.jpg	Geetha	Side actress	8
+getup-srinu.jpg	Getup Srinu	Comedian	8
+k-vasu.jpg	K. Vasu	Director	8
+nagesh.jpg	Nagesh	Actor	8
+prasad-babu.jpg	Prasad Babu	Actor	8
+s-p-balasubrahmanyam.jpg	S. P. Balasubrahmanyam	Music director	8
+sachin-khedekar.jpg	Sachin Khedekar	Actor	8
+sameer-hasan.jpg	Sameer Hasan	Actor	8
+saptagiri.jpg	Saptagiri	Comedian	8
+shraddha-das.jpg	Shraddha Das	Heroine	8
+surya.jpg	Surya	Hero	8
+tabu.jpg	Tabu	Heroine	8
+tulasi.jpg	Tulasi	Side actress	8
+v-samudra.jpg	V. Samudra	Director	8
+vijaya-bapineedu.jpg	Vijaya Bapineedu	Director	8
+yandamuri-veerendranath.jpg	Yandamuri Veerendranath	Actor	8
+yvs-chowdary.jpg	YVS Chowdary	Director	8
+mohan-krishna-indraganti.jpg	Mohan Krishna Indraganti	Director	7
+achu-rajamani.jpg	Achu Rajamani	Music director	7
+g-nageswara-reddy.jpg	G. Nageswara Reddy	Director	7
+bheems-ceciroleo.jpg	Bheems Ceciroleo	Music director	7
+harish-shankar.jpg	Harish Shankar	Director	7
+kamal-kamaraju.jpg	Kamal Kamaraju	Actor	7
+laya.jpg	Laya	Heroine	7
+naveen-chandra.jpg	Naveen Chandra	Hero	7
+sumalata.jpg	Sumalata	Actress	7
+supreeth.jpg	Supreeth	Actor	7
+amala-akkineni.jpg	Amala Akkineni	Heroine	7
+chaitanya-krishna.jpg	Chaitanya Krishna	Actor	7
+charan-raj.jpg	Charan Raj	Actor	7
+chatrapathi-sekhar.jpg	Chatrapathi Sekhar	Actor	7
+duvvasi-mohan.jpg	Duvvasi Mohan	Comedian	7
+gopichand-malineni.jpg	Gopichand Malineni	Director	7
+harris-jayaraj.jpg	Harris Jayaraj	Music director	7
+hebah-patel.jpg	Hebah Patel	Heroine	7
+jayachitra.jpg	Jayachitra	Actress	7
+jhansi.jpg	Jhansi	Side actress	7
+k-m-radha-krishnan.jpg	K. M. Radha Krishnan	Music director	7
+k-r-vijaya.jpg	K. R. Vijaya	Actress	7
+kaveri.jpg	Kaveri	Heroine	7
+koratala-siva.jpg	Koratala Siva	Director	7
+madhavapeddi-suresh.jpg	Madhavapeddi Suresh	Music director	7
+madhavi.jpg	Madhavi	Heroine	7
+mahesh-manjrekar.jpg	Mahesh Manjrekar	Actor	7
+meera-jasmine.jpg	Meera Jasmine	Heroine	7
+mime-gopi.jpg	Mime Gopi	Comedian	7
+nadhiya.jpg	Nadhiya	Side actress	7
+narsing-yadav.jpg	Narsing Yadav	Actor	7
+nithya-menen.jpg	Nithya Menen	Heroine	7
+p-vasu.jpg	P. Vasu	Director	7
+parvati-melton.jpg	Parvati Melton	Heroine	7
+raasi.jpg	Raasi	Actress	7
+rahul-ramakrishna.jpg	Rahul Ramakrishna	Comedian	7
+rajita.jpg	Rajita	Actress	7
+revathi.jpg	Revathi	Heroine	7
+sai-pallavi.jpg	Sai Pallavi	Heroine	7
+sangeeta.jpg	Sangeeta	Side actress	7
+satya-krishnan.jpg	Satya Krishnan	Actress	7
+shamna-kasim.jpg	Shamna Kasim	Heroine	7
+silk-smitha.jpg	Silk Smitha	Actress	7
+suman-setty.jpg	Suman Setty	Actor	7
+vakkantham-vamsi.jpg	Vakkantham Vamsi	Director	7
+venu-thottempudi.jpg	Venu Thottempudi	Hero	7
+m-s-raju.jpg	M. S. Raju	Director	6
+hamsalekha.jpg	Hamsalekha	Music director	6
+surekha-vani.jpg	Surekha Vani	Side actress	5
+hari-teja.jpg	Hari Teja	Side actress	4

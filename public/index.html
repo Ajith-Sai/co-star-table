@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Co-Star Table: the Telugu cinema card game with a built-in fact-checker</title>
+<meta name="description" content="Play a Telugu cinema card game with friends. Type a film, get an instant fact-check, hear a song from the movie, and talk on video without leaving the page.">
+<meta name="theme-color" content="#0e1124">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<a class="skip" href="#page">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/" data-link>Co-Star <span>Table</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/play" data-link data-nav="play">Play</a>
+      <a href="/deck" data-link data-nav="deck">The deck</a>
+      <a href="/check" data-link data-nav="check">Quick check</a>
+      <a href="/rules" data-link data-nav="rules">Rules</a>
+    </nav>
+    <div class="top-r">
+      <a class="pill gold" id="table-pill" href="/play" data-link hidden>Back to table</a>
+      <button type="button" class="pill" id="songs-toggle" aria-pressed="true" title="Play a song after each correct answer">♪ Songs on</button>
+    </div>
+  </div>
+</header>
+
+<main id="page" class="wrap page" tabindex="-1"><p class="lead">Loading the deck…</p></main>
+
+<footer class="foot"><div class="wrap">
+  <p id="data-note">Film and cast data comes from Wikidata (CC0). A real film can be missing or have an incomplete cast, so the table can always overrule the data.</p>
+  <p>Song clips are the first 10 seconds of Apple's public song previews, found through Apple's search service and played straight from Apple's servers. Not every film has one. Co-Star Table is a fan-made companion for card games about cinema and is not connected to any studio, film or other game site.</p>
+</div></footer>
+
+<div id="songbar" role="status" aria-live="polite" hidden>
+  <img alt="" id="song-art" width="44" height="44">
+  <div class="st"><b id="song-title"></b><span id="song-sub"></span><div class="prog"><i id="song-prog"></i></div></div>
+  <button type="button" id="song-stop" aria-label="Stop the song">■</button>
+</div>
+
+<script src="/js/engine.js"></script>
+<script src="/js/search.js"></script>
+<script src="/js/cards.js"></script>
+<script src="/js/songs.js"></script>
+<script src="/js/video.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Optional blueprint for Render.com. Dashboard steps are in README.md.
+services:
+  - type: web
+    name: co-star-table
+    runtime: node
+    plan: free
+    buildCommand: echo "nothing to build"
+    startCommand: node server.js
+    healthCheckPath: /api/health
