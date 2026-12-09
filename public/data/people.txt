@@ -67,57 +67,72 @@
 1u|Ram Pothineni|H
 1v|Sivaji|H
 1w|Sumanth|H
-1x|Sneha|E
-1y|Ileana|E
-1z|Manoj Manchu|H
-20|Prudhvi Raj|C
-21|Ram Charan|H
-22|Sampath Raj|V
-23|Charmy Kaur|E
-24|Sharwanand|H
-25|Shruti Haasan|E
-26|Trisha|E
-27|Genelia|E
-28|Kalyan Ram|H
-29|Navdeep|H
-2a|Nayanthara|E
-2b|Rana Daggubati|H
-2c|Siddharth|H
-2d|Sonu Sood|V
-2e|Sudha|S
-2f|Varun Sandesh|H
-2g|Vijay Deverakonda|H
-2h|Vishnu Manchu|H
-2i|Nagendra Babu|K
-2j|Prabhu Deva|X
-2k|Pradeep Rawat|V
-2l|Priyadarshi|C
-2m|Ravi Varma|V
-2n|Sundeep Kishan|H
-2o|Telangana Shakuntala|S
-2p|Varun Tej|H
-2q|Aarthi Aggarwal|E
-2r|Kamalinee Mukherjee|E
-2s|Pooja Hegde|E
-2t|Priyamani|E
-2u|Rakul Preet Singh|E
-2v|Rashmika Mandanna|E
-2w|Rohini|S
-2x|Samuthirakani|K
-2y|Satyam Rajesh|C
-2z|Uday Kiran|H
-30|Aadhi Pinisetty|H
-31|Gundu Sudarshan|C
-32|Hema|S
-33|Keerthy Suresh|E
-34|Pragathi|S
-35|Rahul Dev|V
-36|Sathyaraj|H
-37|Satya|C
-38|Taapsee Pannu|E
-39|Anasuya|S
-3a|Getup Srinu|C
-3b|Shraddha Das|E
-3c|Surya|H
-3d|Nithya Menen|E
-3e|Sai Pallavi|E
+1x|Rajinikanth|H
+1y|Sneha|E
+1z|Ileana|E
+20|Manoj Manchu|H
+21|Prudhvi Raj|C
+22|Ram Charan|H
+23|Sampath Raj|V
+24|Charmy Kaur|E
+25|Kamal Haasan|H
+26|Sharwanand|H
+27|Shruti Haasan|E
+28|Trisha|E
+29|Genelia|E
+2a|Kalyan Ram|H
+2b|Navdeep|H
+2c|Nayanthara|E
+2d|Rana Daggubati|H
+2e|Siddharth|H
+2f|Sonu Sood|V
+2g|Sudha|S
+2h|Varun Sandesh|H
+2i|Vijay Deverakonda|H
+2j|Vishnu Manchu|H
+2k|Nagendra Babu|K
+2l|Prabhu Deva|X
+2m|Pradeep Rawat|V
+2n|Priyadarshi|C
+2o|Ravi Varma|V
+2p|Sundeep Kishan|H
+2q|Telangana Shakuntala|S
+2r|Varun Tej|H
+2s|Aarthi Aggarwal|E
+2t|Kamalinee Mukherjee|E
+2u|Pooja Hegde|E
+2v|Priyamani|E
+2w|Rakul Preet Singh|E
+2x|Rashmika Mandanna|E
+2y|Rohini|S
+2z|Samuthirakani|K
+30|Satyam Rajesh|C
+31|Simran|E
+32|Uday Kiran|H
+33|Aadhi Pinisetty|H
+34|Gundu Sudarshan|C
+35|Hema|S
+36|Keerthy Suresh|E
+37|Pragathi|S
+38|Rahul Dev|V
+39|Sathyaraj|H
+3a|Satya|C
+3b|Taapsee Pannu|E
+3c|Anasuya|S
+3d|Getup Srinu|C
+3e|Shraddha Das|E
+3f|Nithya Menen|E
+3g|Sai Pallavi|E
+3h|Vijay|H
+3i|Ajith Kumar|H
+3j|Suriya|H
+3k|Vikram|H
+3l|Dhanush|H
+3m|Karthi|H
+3n|Vijay Sethupathi|H
+3o|Vishal|H
+3p|Madhavan|H
+3q|Jyothika|E
+3r|Asin|E
+3s|Hansika Motwani|E
+3t|Amala Paul|E

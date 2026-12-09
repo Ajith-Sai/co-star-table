@@ -2,7 +2,7 @@
 
 A website for playing a Telugu cinema card game with friends. Type a film, the site fact-checks it, a song from the movie plays by itself, and everyone can talk on video inside the page.
 
-- **Instant fact-check.** 123 cards, all actors who are active in films from 2000 on, and 593 Telugu films from 2000 on (cast data from Wikidata). Suggestions appear as you type.
+- **Instant fact-check.** 138 cards, all actors who are active in films from 2000 on (plus popular Tamil heroes and heroines whose dubbed films were hits in Telugu), and 648 films from 2000 on (cast data from Wikidata). Suggestions appear as you type.
 - **Hints.** "Highlight my playable cards" is free but scores 5 instead of 10. "Show me the answer" makes you **draw 2 cards** and scores 2.
 - **Challenges.** Other players accept or challenge an answer, and the table votes.
 - **Songs.** After a correct play, a 10-second clip from that film's soundtrack starts on everyone's screen. No button press needed during a game.
@@ -94,7 +94,7 @@ Cards show a tile with the person's initials until a photo is added. The site ne
 2. **For everyone, from a computer with the repo:** save the pictures in `public/photos/` with those names. Run `node tools/photos.js check` to see which cards are still missing a picture.
 3. **Just for one device:** on **The deck** page press **Add many photos**, choose all the pictures at once, and each one lands on the card whose name matches the file name (spelling does not have to be exact, so `Jagapati Babu.png` finds Jagapathi Babu). Or open one card and press **Add a photo**. These stay in that browser only.
 
-Which people are in the deck: `node tools/trim-deck.js` rebuilds `public/data` from the full export in `tools/full-deck/`. The rules at the top of that script (films from 2000 on, only actors in at least 8 of those films, a short list of names to keep or drop) are the place to add or remove a card.
+Which people are in the deck: `node tools/trim-deck.js` rebuilds `public/data` from the full export in `tools/full-deck/`. The rules at the top of that script (films from 2000 on, only actors in at least 8 of those films, a short list of names to keep or drop) are the place to add or remove a card. `tools/dubbed-hits.txt` holds the Tamil stars (leads only) and the Tamil films that were Telugu hits through dubbing; add a line there to add a star or link a star to a film.
 
 Only use pictures you have the right to use on your site. This site does not fetch pictures from the internet by itself.
 
@@ -123,7 +123,7 @@ public/              the website
   data/              people and films
   photos/            put card photos here
 tools/photos.js      shows which cards still need a photo
-tools/trim-deck.js   builds the deck (2000+ films, famous actors) from tools/full-deck
+tools/trim-deck.js   builds the deck (2000+ films, famous actors) from tools/full-deck and tools/dubbed-hits.txt
 tests/               rule and server tests
 render.yaml          optional Render blueprint
 ```

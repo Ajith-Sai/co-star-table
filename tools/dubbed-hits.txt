@@ -1,0 +1,92 @@
+# Tamil stars (leads only) and the Tamil films that were big hits in Telugu through dubbing.
+# "@Name|Role" adds a new card. "Film|year|Name;Name;..." adds the film, or adds these names to a film that is already in the deck data.
+# Names must match a card exactly. Only people who are really in the film are listed, so a film may have fewer names than its full cast.
+@Vijay|H
+@Ajith Kumar|H
+@Suriya|H
+@Vikram|H
+@Dhanush|H
+@Karthi|H
+@Vijay Sethupathi|H
+@Vishal|H
+@Madhavan|H
+@Jyothika|E
+@Asin|E
+@Hansika Motwani|E
+@Amala Paul|E
+# Rajinikanth
+Chandramukhi|2005|Rajinikanth;Jyothika;Nayanthara
+Sivaji|2007|Rajinikanth;Shriya Saran;Suman
+Lingaa|2014|Rajinikanth;Anushka Shetty
+Petta|2019|Rajinikanth;Trisha;Vijay Sethupathi;Simran
+Darbar|2020|Rajinikanth;Nayanthara
+Annaatthe|2021|Rajinikanth;Nayanthara;Keerthy Suresh;Jagapathi Babu;Prakash Raj
+Jailer|2023|Rajinikanth;Tamannaah;Sunil;Ramya Krishna
+Vettaiyan|2024|Rajinikanth;Rana Daggubati
+# Kamal Haasan
+Dasavathaaram|2008|Kamal Haasan;Asin
+Vikram|2022|Kamal Haasan;Vijay Sethupathi;Suriya
+Indian 2|2024|Kamal Haasan;Siddharth;Rakul Preet Singh;Samuthirakani;Brahmanandam
+Thug Life|2025|Kamal Haasan;Trisha
+# Vijay
+Thuppakki|2012|Vijay;Kajal Aggarwal
+Kaththi|2014|Vijay;Samantha
+Theri|2016|Vijay;Samantha
+Mersal|2017|Vijay;Samantha;Kajal Aggarwal;Nithya Menen
+Bigil|2019|Vijay;Nayanthara
+Master|2021|Vijay;Vijay Sethupathi
+Leo|2023|Vijay;Trisha
+Varisu (Vaarasudu)|2023|Vijay;Rashmika Mandanna;Prakash Raj;Srikanth;Jayasudha;Suman
+The Greatest of All Time|2024|Vijay;Prabhu Deva;Sneha;Trisha
+# Ajith Kumar
+Billa|2007|Ajith Kumar;Nayanthara
+Veeram|2014|Ajith Kumar;Tamannaah
+Yennai Arindhaal|2015|Ajith Kumar;Trisha;Anushka Shetty
+Vedalam|2015|Ajith Kumar;Shruti Haasan
+Vivegam|2017|Ajith Kumar;Kajal Aggarwal
+Viswasam|2019|Ajith Kumar;Nayanthara
+Good Bad Ugly|2025|Ajith Kumar;Trisha
+# Suriya
+Kaakha Kaakha (Gharshana)|2003|Suriya;Jyothika
+Ayutha Ezhuthu (Yuva)|2004|Suriya;Madhavan;Siddharth;Trisha
+Ghajini|2005|Suriya;Asin;Nayanthara
+Singam (Yamudu)|2010|Suriya;Anushka Shetty;Prakash Raj
+Singam II|2013|Suriya;Anushka Shetty;Hansika Motwani;Mukesh Rishi
+24|2016|Suriya;Samantha;Nithya Menen
+Soorarai Pottru (Aakaasam Nee Haddhu Ra)|2020|Suriya;Mohan Babu
+Retro|2025|Suriya;Pooja Hegde
+# Vikram
+Thaandavam|2012|Vikram;Anushka Shetty;Jagapathi Babu;Kota Srinivasa Rao;Sayaji Shinde
+Kanthaswamy (Mallanna)|2009|Vikram;Shriya Saran
+Iru Mugan (Inkokkadu)|2016|Vikram;Nayanthara;Nithya Menen
+Ponniyin Selvan: I|2022|Vikram;Karthi;Trisha
+Ponniyin Selvan: II|2023|Vikram;Karthi;Trisha
+# Dhanush
+3 (Moonu)|2012|Dhanush;Shruti Haasan
+Velaiilla Pattadhari (Raghuvaran B.Tech)|2014|Dhanush;Amala Paul;Samuthirakani
+Maari|2015|Dhanush;Kajal Aggarwal
+Thiruchitrambalam|2022|Dhanush;Nithya Menen
+Captain Miller|2024|Dhanush;Sundeep Kishan
+Kubera|2025|Dhanush;Nagarjuna;Rashmika Mandanna
+# Karthi
+Paiyaa (Awara)|2010|Karthi;Tamannaah
+Naan Mahaan Alla (Naa Peru Shiva)|2010|Karthi;Kajal Aggarwal
+Oopiri|2016|Karthi;Nagarjuna;Tamannaah;Prakash Raj;Jayasudha
+# Vishal
+Pooja|2014|Vishal;Shruti Haasan
+Irumbu Thirai (Abhimanyudu)|2018|Vishal;Samantha
+Sandakozhi 2 (Pandem Kodi 2)|2018|Vishal;Keerthy Suresh
+Mark Antony|2023|Vishal;Sunil
+# Vijay Sethupathi
+Sye Raa Narasimha Reddy|2019|Vijay Sethupathi;Chiranjeevi;Nayanthara;Tamannaah;Jagapathi Babu
+# Madhavan
+Nishabdham|2020|Madhavan;Anushka Shetty
+Savyasachi|2018|Madhavan;Naga Chaitanya;Bhumika Chawla;Vennela Kishore;Satya
+# Jyothika, Asin, Hansika, Amala Paul in Telugu films already in the deck
+Tagore|2003|Jyothika;Chiranjeevi;Shriya Saran;Prakash Raj
+Mass|2004|Jyothika;Nagarjuna;Charmy Kaur
+Chakram|2005|Asin;Prabhas;Charmy Kaur
+Desamuduru|2007|Hansika Motwani;Allu Arjun;Ali
+Kandireega|2011|Hansika Motwani;Ram Pothineni
+Naayak|2013|Amala Paul;Ram Charan;Kajal Aggarwal;Brahmanandam
+Iddarammayilatho|2013|Amala Paul;Allu Arjun;Brahmanandam
