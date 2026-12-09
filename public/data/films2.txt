@@ -1,57 +1,4 @@
-Kurradu|2009|2h0809170e37
-Lakshmi|2006|000c0p242c262m
-Lucky|2012|00040j090f
-Mayajalam|2006|0008090j0p0y172m34100f
-Nava Vasantham|2007|00011p2v0d
-Nee Sukhame Ne Koruthunna|2008|0001101y11
-Nenu|2004|010u
-Ninne Premistha|2000|030b06091k0800
-Nuvvu leka nenu lenu|2002|00030d0r1p1q2s0e37
-Oka Oorilo|2005|031p000e
-Oye!|2009|090d2e
-Pagale Vennela|2006|000m
-Pape Naa Pranam|2000|0103041m
-Taj Mahal|2010|00012s0f170e
-Chandramukhi|2005|1x3q2c
-Lingaa|2014|1x180a00
-Petta|2019|1x283n31
-Darbar|2020|1x2c
-Annaatthe|2021|1x2c360a07
-Jailer|2023|1x1b0d0t
-Vettaiyan|2024|1x2d0q
-Dasavathaaram|2008|253r
-Vikram|2022|253n3j
-Indian 2|2024|252e2w2z00
-Thug Life|2025|2528
-Thuppakki|2012|3h13
-Kaththi|2014|3h1f1c
-Theri|2016|3h1f
-Mersal|2017|3h1f133f39
-Bigil|2019|3h2c
-Master|2021|3h3n
-Leo|2023|3h2825
-Varisu (Vaarasudu)|2023|3h2x070j040z
-The Greatest of All Time|2024|3h2l1y28
-Billa|2007|3i2c
-Veeram|2014|3i1b
-Yennai Arindhaal|2015|3i28181h0z
-Vedalam|2015|3i2738
-Vivegam|2017|3i13
-Viswasam|2019|3i2c0a
-Good Bad Ugly|2025|3i280d3138
-Kaakha Kaakha|2003|3j3q0t
-Ayutha Ezhuthu (Yuva)|2004|3j3p2e283m
-Ghajini|2005|3j3r2c2m
-Singam (Yamudu)|2010|3j180713
-Singam II|2013|3j183s19
-24|2016|3j1f3f0o
-Soorarai Pottru (Aakaasam Nee Haddhu Ra)|2020|3j0i
-Retro|2025|3j2u1d07
-Thaandavam|2012|3k180a010p
-Kanthaswamy (Mallanna)|2009|3k1d1h
-Iru Mugan (Inkokkadu)|2016|3k2c3f
-Ponniyin Selvan: I|2022|3k3m28|Ponniyin Selvan: Part I
-Ponniyin Selvan: II|2023|3k3m28|Ponniyin Selvan: Part Two
+Ponniyin Selvan: II|2023|3k3m2807|Ponniyin Selvan: Part Two
 3 (Moonu)|2012|3l272y
 Velaiilla Pattadhari (Raghuvaran B.Tech)|2014|3l3t2z
 Maari|2015|3l13
@@ -62,7 +9,7 @@ Paiyaa (Awara)|2010|3m1b
 Naan Mahaan Alla (Naa Peru Shiva)|2010|3m133n
 Pooja|2014|3o27
 Irumbu Thirai (Abhimanyudu)|2018|3o1f0z
-Sandakozhi 2 (Pandem Kodi 2)|2018|3o36
+Sandakozhi 2 (Pandem Kodi 2)|2018|3o360f
 Mark Antony|2023|3o0d
 Nishabdham|2020|3p181o
 Aadarsha Kutumbam House No: 47 - AK 47|2026|0c0q0v
@@ -75,10 +22,10 @@ Bhartha Mahasayulaku Wignyapthi|2026|0h3a0k0d
 Biker|2026|260v
 Chakkora : Lunar Love Bird|2026|0v11
 Charukesi|2026|2z39
-Comrade Kalyan|2026|0k3a0f
+Comrade Kalyan|2026|0k3a0f0v
 Dacoit: A Love Story|2026|070d
 Dada|2026|130g2z
-Dharmasthala Niyojakavargam|2026|0z2h
+Dharmasthala Niyojakavargam|2026|0z2h21
 Dhruva Natchathiram Chapter 1: Yuddha Kaandam|2026|3k31
 Drishyam: The Conclusion|2026|1d07
 Father|2026|070d
@@ -108,9 +55,9 @@ Nagabandham - The Secret Treasure|2026|0a1a
 Nari Nari Naduma Murari|2026|0d260k3a0f2312
 Newton's 3rd Law|2026|0a1w2o
 O.M: Operation Mole|2026|3l3g
-Raakaasa|2026|0k1h080v1k
+Raakaasa|2026|0k1h080v1k3d0l
 Ramayana|2026|3g2w13
-Ramba Oorvasi Menaka|2026|0k0u12
+Ramba Oorvasi Menaka|2026|0k0u12160o
 Ranabaali|2026|2i2x
 Rayavalasa|2026|1k2o
 Rowdy Janardhana|2026|362i
@@ -135,7 +82,7 @@ Vishwambhara|2026|28052d
 Vishwanath and Sons|2026|3j0f
 Vrushakarma|2026|1r3a
 Yadbhavam Thadbhavathi|2026|2h0z
-#Single|2025|0k06
+#Single|2025|0k06153a
 12A Railway Colony|2025|0u3d
 Akkada Ammayi Ikkada Abbayi|2025|0v000k
 Andhra King Taluka|2025|1u0q1a
@@ -143,10 +90,10 @@ Arjun S/O Vyjayanthi|2025|2a0j
 Bhairavam|2025|0o040k
 Brahma Anandam|2025|0k000f23
 Chhaava|2025|2x2m
-Coffee with a Killer|2025|0f2o
+Coffee with a Killer|2025|0f2o1630
 Common Man Pellam|2025|0o040z
 Coolie|2025|1x0b27392u
-Court - State Vs. A Nobody|2025|2n2y1v
+Court - State Vs. A Nobody|2025|2n2y1v1j
 Daksha: The Deadly Conspiracy|2025|0i2z
 De De Pyaar De 2|2025|2w3p
 Dhandoraa|2025|1v2b
@@ -181,7 +128,7 @@ Ramam Raghavam|2025|2z0d3a
 Revolver Rita|2025|360d
 Robinhood|2025|1i0k0v
 Sahakutumbaanam|2025|00063a
-Sarangapani Jathakam|2025|080k
+Sarangapani Jathakam|2025|080k2n12
 Shambhala|2025|1k2o
 Shiva Shambho|2025|080z
 Sikandar|2025|2x1339
@@ -205,9 +152,9 @@ Bhimaa|2024|1l120k0f
 Chethilo Cheyyesi Cheppu Bava|2024|0l0z
 Darling|2024|000f2n
 Double Ismart|2024|1u0p093d
-Eagle|2024|0h2b
-Geethanjali Malli Vachindi|2024|3a090d
-Guntur Kaaram|2024|0x0t070a1a0o
+Eagle|2024|0h2b16
+Geethanjali Malli Vachindi|2024|3a090d1630
+Guntur Kaaram|2024|0x0t070a1a0o0d0q0k0v0f
 Honeymoon Express|2024|08092o
 Hrashwo Deergha|2024|09002m
 Janaka Aithe Ganaka|2024|0k061a
@@ -216,23 +163,23 @@ KA|2024|0o1k
 Kanguva|2024|3j3m
 Karataka Dhamanaka|2024|2l08
 Keshava Chandra Ramavath|2024|0y08
-Laggam|2024|062y0f
+Laggam|2024|062y0f11
 Maruthi Nagar Subramanyam|2024|0o0q
-Mathu Vadalara 2|2024|3a0o0k
+Mathu Vadalara 2|2024|3a0o0k0d2y
 Mechanic Rocky|2024|0d12
 Mr. Bachchan|2024|0h0k3a080a
-Naa Saami Ranga|2024|0b0u0q
-Nayanthara: Beyond the Fairy Tale|2024|2c0b1b2d3b
+Naa Saami Ranga|2024|0b0u0q15
+Nayanthara: Beyond the Fairy Tale|2024|2c0b1b2d3b3n1x3j3q3m
 Nee Dhaarey Nee Katha|2024|0l0o
 Nindha|2024|2h08
 Ooru Peru Bhairavakona|2024|2p0v0k
 Operation Valentine|2024|2r232b
-Paarijathaparvam|2024|3e0d
+Paarijathaparvam|2024|3e0d34
 Pratinidhi 2|2024|0f080o
 Prema Yudham|2024|0l0z
 Purushothamudu|2024|0v000t073a1a
 RT4GM|2024|2x0h
-Raayan|2024|3l2p
+Raayan|2024|3l2p07
 Rathnam|2024|3o2z1a
 Sabaash Kundu|2024|2527
 Saindhav|2024|0c1908
@@ -248,7 +195,7 @@ Tillu Square|2024|1a0v
 Toofan|2024|391a
 Usha Parinayam|2024|090k
 Usire Usire|2024|0900
-Utsavam|2024|090f000y060v
+Utsavam|2024|090f000y060v07
 Vedaa|2024|1h1b
 Veeranjaneyulu Vihara Yatra|2024|0012
 Vey Dharuvey|2024|0d0l
@@ -256,11 +203,11 @@ Vidya Vasula Aham|2024|0f08
 Viswam|2024|1l0d1237
 What the Fish|2024|0k20
 Yamadheera|2024|092k
-Zebra|2024|0d3a
-Aadikeshava|2023|0z08
+Zebra|2024|0d3a39
+Aadikeshava|2023|0z082g
 Ala Ila Ela|2023|09002k0p
-Amigos|2023|2a0v
-Annapoorani|2023|2c39
+Amigos|2023|2a0v30
+Annapoorani|2023|2c39|Annapoorani: The Goddess of Food
 Anni Manchi Sakunamule|2023|0610
 Bedurulanka 2012|2023|3a11
 Bholaa Shankar|2023|051b360f1a
@@ -269,8 +216,8 @@ Changure Bangaru Raja|2023|3a0d0o
 Custody|2023|1r0k2v23
 Das Ka Dhamki|2023|0q0o
 Dasara|2023|1c362z
-Devil|2023|3a0o2a
-Extra Ordinary Man|2023|1i0q2y0v0o
+Devil|2023|3a0o2a|Devil: The British Secret Agent
+Extra Ordinary Man|2023|1i0q2y0v0o00230z10032o21
 Gandeevadhari Arjuna|2023|2r2o
 IPL (It's Pure Love)|2023|080z0l
 Ido Prema Lokam|2023|120z
@@ -283,7 +230,7 @@ Katha Venuka Katha|2023|0d0f
 Kisi Ka Bhai Kisi Ki Jaan|2023|2u0c0a
 Kolambi|2023|3f2y
 Kota Bommali PS|2023|0j1a
-Maa Oori Polimera 2|2023|3d2o
+Maa Oori Polimera 2|2023|3d2o30
 Malli Pelli|2023|1k0r0412
 Michael|2023|2p3n2h3c
 Mohankrishnas Gang Leader|2023|0z2g
@@ -305,8 +252,7 @@ Rangabali|2023|3a1a0v
 Rules Ranjann|2023|0k0o
 Sakshi|2023|2k0o
 Samajavaragamana|2023|0k0f12
-Shaakuntalam|2023|1f0i07
-Skanda: The Attacker|2023|1u0j
+Shaakuntalam|2023|1f0i071o
 Slum Dog Husband|2023|090v
 Spark: L.I.F.E.|2023|0k3a0v
 Spy|2023|082d
@@ -317,11 +263,11 @@ Writer Padmabhushan|2023|2y1h
 19 (1) (a)|2022|3f3n
 1945|2021|2d39
 Adho Andha Paravai Pola|2022|3t1h
-Alluri|2022|080z2o
+Alluri|2022|080z2o21
 Andaru Bagundali Andulo Nenu Undali|2022|090812
 Ante Sundharaniki|2022|1c122y
 Attack|2022|2w07
-Bangarraju|2022|0b0t1r230q0v0k1k
+Bangarraju|2022|0b0t1r230q0v0k1k2k34
 Beast|2022|3h2u
 Behind Someone|2022|0z0o
 Bheemla Nayak|2022|142d3f2z0q1a0f08
@@ -330,26 +276,26 @@ Bloody Mary|2022|0o0v
 Cheppalani Undhi|2022|090f08
 Chittam Maharani|2022|0d3a
 Chor Bazaar|2022|1o0d
-Clap|2022|0v07
+Clap|2022|0v0733
 Connect|2022|2c39
 DJ Tillu|2022|0v37
-Darja|2022|3c0d
+Darja|2022|3c0d21
 Dhamaka|2022|0h080q090f
 Dongalunnaru Jagratta|2022|2z1a
 Etharkkum Thunindhavan|2022|3j39
-First Day First Show|2022|080k
+First Day First Show|2022|080k1615
 Focus|2022|0f0p
 Gandharwa|2022|0l2y
 Geetha|2022|080d
 Ghani|2022|2r0a08
 Ginna|2022|2j1k0f
-Godfather|2022|052c
-Godse|2022|0v082k2n
-Good Luck Sakhi|2022|360a0f
+Godfather|2022|052c1a2z0d0v0p3c372l
+Godse|2022|0v082k2n21
+Good Luck Sakhi|2022|360a0f33
 Gurthunda Seethakalam|2022|1b2n
 HIT: The 2nd Case|2022|0q080l1c
 Hero|2022|0a120k0v3a
-Itlu Maredumilli Prajaneekam|2022|0f0k
+Itlu Maredumilli Prajaneekam|2022|0f0k0u23
 James|2022|0j19
 K.G.F: Chapter 2|2022|070q
 Kaathu Vaakula Rendu Kaadhal|2022|3n2c1f
@@ -361,7 +307,7 @@ Maa Nanna Naxalite|2022|0o111o
 Maaran|2022|3l2z
 Macherla Niyojakavargam|2022|1i2z060k1a
 Mahaan|2022|3k31
-Malli Modalaindi|2022|1w1k0k0l
+Malli Modalaindi|2022|1w1k0k0l21
 Ninne Chusthu|2022|0p0z
 Ori Devuda|2022|0c1a
 Pakka Commercial|2022|1l390q
@@ -374,19 +320,19 @@ Rocketry: The Nambi Effect|2022|3p31
 S5|2022|0d09
 Sadha Nannu Nadipe|2022|092k
 Salaam Venky|2022|072v
-Son of India|2022|0i09080k
+Son of India|2022|0i09080k0j
 Stand Up Rahul|2022|0k1a
-Swathi Muthyam|2022|0k12
+Swathi Muthyam|2022|0k120q371o
 Tadka|2022|1d3b1a
-Thank You|2022|071r23
+Thank You|2022|071r230d
 The Ghost|2022|0b2o
 Urvasivo Rakshasivo|2022|0k0d0l
 Viruman|2022|3m07
-Wanted PanduGod|2022|3c08000k
+Wanted PanduGod|2022|3c08000k0d160f35
 Yashoda|2022|1f0q1a23
-A1 Express|2021|2p1a0q0l2n0f
+A1 Express|2021|2p1a0q0l2n0f3a
 Aakashavaani|2021|2z3d
-Aaradugula Bullet|2021|1l2c0701000w
+Aaradugula Bullet|2021|1l2c0701000w0q0p0e1h
 Akhanda|2021|0g0a0j
 Alludu Adhurs|2021|2f070v0k0w
 Annabelle Sethupathi|2021|3n3b0a060k
@@ -395,12 +341,12 @@ April 28 Em Jarigindi|2021|0o08
 Bangaru Bullodu|2021|0u0l0k08
 Chaavu Kaburu Challaga|2021|1a08
 Chalo Premiddam|2021|090l
-Check|2021|1i2w0l1a23
+Check|2021|1i2w0l1a233a
 Check Mate|2021|0y0006
-Drushyam 2|2021|0c120823
+Drushyam 2|2021|0c12082330
 Enemy|2021|3o07
-Gaali Sampath|2021|06083a0f
-Gully Rowdy|2021|2p0k0l
+Gaali Sampath|2021|06083a0f16
+Gully Rowdy|2021|2p0k0l06
 Jai Bhim|2021|3j070q
 Kapatadhaari|2021|1w0k
 Konda Polam|2021|2w1k
@@ -417,30 +363,30 @@ Narappa|2021|0c2v
 Ninnila Ninnila|2021|3f3a0v
 Nootokka Zillala Andagaadu|2021|2y0y
 One Small Story|2021|3e0l0v
-PellisandaD|2021|080k0l06070q
+PellisandaD|2021|080k0l06070q30160f3735
 Pogaru|2021|2x23
 Pushpaka Vimanam|2021|0o12
-Rang De|2021|1i36122y0k0v
+Rang De|2021|1i36122y0k0v30
 Red|2021|1u233a0l0k
-Republic|2021|0a0t
-Seetimaarr|2021|1l1b0q0l
+Republic|2021|0a0t1o0l2o
+Seetimaarr|2021|1l1b0q0l1s
 Skylab|2021|083f
-Sreekaram|2021|260q121a3a
-Sridevi Soda Center|2021|0o0f12
+Sreekaram|2021|260q121a3a10030015
+Sridevi Soda Center|2021|0o0f1230
 Sulthan|2021|3m2x
 Telangana Devudu|2021|0j0z
 The Robbery|2021|0f0y
-Thimmarusu: Assignment Vali|2021|0v0o
+Thimmarusu|2021|0v0o|Thimmarusu: Assignment Vali
 Thirgusomeese|2021|2y2o
 Tuck Jagadish|2021|1c0a120q2y
 Tughlaq Durbar|2021|3n39
 Vivaha Bhojanambu|2021|3a2p
 302|2020|0k2o
-Aakatayi|2020|2m0z000l
+Aakatayi|2020|2m0z000l2k16
 Angulika|2020|2v01
 BomBhaat|2020|2n08
 Disco Raja|2020|0h0d0k12
-HIT|2020|1a0v
+HIT|2020|0v1a2o|HIT: The First Case
 Maa Vintha Gaadha Vinuma|2020|0837
 Mike Testing 143|2020|00120p
 Naatu Kodi|2020|0q010j
@@ -449,7 +395,7 @@ Pattas|2020|3l1y
 Solo Brathuke So Better|2020|06120q0k0o
 Sukumar|2020|0917
 Twist|2020|2h1w
-V|2020|1c08
+V|2020|1c080k122y0d0f3d
 World Famous Lover|2020|2i2n
 1st Rank Raju|2019|0800
 4 Letters|2019|0y0l
@@ -457,18 +403,18 @@ World Famous Lover|2020|2i2n
 ABCD: American-Born Confused Desi|2019|2k0k01
 ASHWAMEDHAM|2019|0z0k2n
 Action|2019|3o1b0p
-Amma Rajyamlo Kadapa Biddalu|2019|0009
+Amma Rajyamlo Kadapa Biddalu|2019|000921
 Arjun Suravaram|2019|0k0l
 Asuran|2019|3l07
 Burra Katha|2019|0l06
-Chanakya|2019|1l0d
+Chanakya|2019|1l0d0f09
 Chikati Gadilo Chithakotudu|2019|0f0l
 Crazy Crazy Feeling|2019|0k0n0l0w0z
 Dear Comrade|2019|2i2x
 Dev|2019|3m2w070t
 Devi 2|2019|2l1b
 Gaddalakonda Ganesh|2019|2r2u1k0f08
-Gang Leader|2019|1c0k3a2n
+Gang Leader|2019|1c0k2n3a3d|Nani's Gang Leader
 Hippi|2019|0v1m3e0k
 Housefull 4|2019|2u2d
 Kaappaan|2019|3j2z
@@ -477,7 +423,7 @@ Khamoshi|2019|2l1b
 Kousalya Krishnamurthy|2019|0k06
 Kurukshetra|2019|2f1y
 Madhanam|2019|0o08
-Manmadhudu 2|2019|0b2w0k0q00
+Manmadhudu 2|2019|0b2w0k0q001f36
 Market Raja MBBS|2019|2y0p2m
 Mathu Vadalara|2019|3a0v0k0o
 Meeku Maathrame Chepta|2019|3c2i
@@ -485,31 +431,31 @@ Mission Mangal|2019|3b3f
 Mithai|2019|2n2o
 NGK|2019|3j3g2w
 NTR Kathanayakudu|2019|0g022a2d1w0007
-Ninnu Veedani Needanu Nene|2019|2p0k1a
+Ninnu Veedani Needanu Nene|2019|2p0k1a370l
 Oh Baby|2019|1f060q371r
 Oka Tupaki Moodu Pittalu|2019|2s0y000m
 Oorantha Anukuntunnaru|2019|040q01
-Prati Roju Pandaage|2019|390q121a0o
+Prati Roju Pandaage|2019|390q121a0o30
 Raghupathi Venkaiah Naidu|2019|0812
 Raju Gari Gadhi 3|2019|090v3d
 Ranarangam|2019|26131a0v0o
 Rangupaduddi|2019|090f
-Rocky: The Revenge|2019|000p
-Ruler|2019|0g07040p
-Sita|2019|132f
+Rocky: The Revenge|2019|000p0j
+Ruler|2019|0g07040p1s160f
+Sita|2019|132f0001081003
 Super Deluxe|2019|3n1f0t
-Tenali Ramakrishna BA.BL|2019|2p0k3s1a
-Thambi|2019|3m39
+Tenali Ramakrishna BA.BL|2019|2p0k3s1a0f150l1k
+Thambi|2019|3m393q
 Tholubommalata|2019|0k2306
 Vantha Rajavathaan Varuven|2019|0t0z
-Voter|2019|0v2j0l37
+Voter|2019|0v2j0l372311
 Where Is the Venkatalakshmi|2019|1k0v
 60 Vayadu Maaniram|2018|072z
 96|2018|3n28
-Aatagallu|2018|0a00
+Aatagallu|2018|0a001o30
 Ammammagarillu|2018|0q0l
 Awe!|2018|133f2n1a2y1c
-Bhaagamathie|2018|1a18
+Bhaagamathie|2018|1a1815
 Chalthe Chalthe|2018|12370q0p
 Chekka Chivantha Vaanam|2018|3n0704
 Chi La Sow|2018|0k2y
@@ -517,28 +463,28 @@ Ego|2018|0o0l0q
 Gulaebaghavali|2018|2l3s
 Happy Wedding|2018|1k121a
 Imaikkaa Nodigal|2018|2c3n
-Jai Simha|2018|0g2c0700
+Jai Simha|2018|0g2c07000w11
 Jamba Lakidi Pamba|2018|0k0l080f0w
 Juvva|2018|090l1a
 Kaala|2018|1x2z0p23
 Kaathadi|2018|2301
-Kadaikutty Singam|2018|3m39
-Krishnarjuna Yudham|2018|1c0v
+Kadaikutty Singam|2018|3m393j
+Krishnarjuna Yudham|2018|1c0v15
 Kurzal 388|2018|2j0l
 Lover|2018|0o2y3a
 Maari 2|2018|3l3g
 Manasuku Nachindhi|2018|2p2n0x
 Naa Peru Surya, Naa Illu India|2018|1g2m0l
-Neevevaro|2018|3b0k
+Neevevaro|2018|3b0k33
 Nela Ticket|2018|0h0a230r00092n0l08
 Nota|2018|2i392n
-Officer|2018|0b0o
-Oollo Pelliki Kukkala Hadavidi|2018|060900
+Officer|2018|0b0o0p
+Oollo Pelliki Kukkala Hadavidi|2018|0609001711
 Palle Gootiki|2018|0f0z
 Pantham|2018|1l23190o08
 Pellante?|2018|090j
-Raa Raa|2018|090f0l
-Raju Gadu|2018|060y
+Raa Raa|2018|090f0l0j10033d3521
+Raju Gadu|2018|060y0q1o
 Saamy Square|2018|3k3601
 Sailaja Reddy Alludu|2018|1r0t121a0k
 Sarkar|2018|3h36
@@ -547,25 +493,25 @@ Sketch|2018|3k1b
 Thaanaa Serndha Koottam|2018|3j360t
 Touch Chesi Chudu|2018|0h1a0p0k0o
 Vada Chennai|2018|3l2z
-Vijetha|2018|1a0837
+Vijetha|2018|1a08371t3021
 Yatra|2018|0a3c0q
 Achayans|2017|073t
-Anando Brahma|2017|3b0k0l
+Anando Brahma|2017|3b0k0l161t
 Anbanavan Asaradhavan Adangadhavan|2017|1b1d
 Angel|2017|0z0p2m
 Anjaniputra|2017|2x0t
 Babu Baga Busy|2017|1k08
 Babumoshai Bandookbaaz|2017|3e1a
 Bairavaa|2017|3h360a
-Balakrishnudu|2017|0o0f0k0t
+Balakrishnudu|2017|0o0f0k0t01162o
 E Ee|2017|0y1k
-Goutham Nanda|2017|1l3s19030o1k08
+Goutham Nanda|2017|1l3s19030o1k080k2g0w
 Gunturodu|2017|2006230q01
 Guru|2017|0c080f
 Idi Maa Prema Katha|2017|2n3d
-Jawaan|2017|1o01
+Jawaan|2017|1o012k30
 Jayadev|2017|080l192m
-Kalavaadiya Pozhuthugal|2017|2l0739
+Kalavaadiya Pozhuthugal|2017|2l07391s
 Keshava|2017|0o0v0k2n
 Kittu Unnadu Jagratha|2017|2k0f0k
 Luck Unnodu|2017|2j3s0k080f0l
@@ -577,45 +523,45 @@ Mixture Potlam|2017|090l0z
 Naam Shabana|2017|3b1a
 Nenjil Thunivirunthal|2017|2p3a
 Nenu Kidnap Ayyanu|2017|0f0y00
-Next Nuvve|2017|0f0v
+Next Nuvve|2017|0f0v110w0l3d
 Okkadu Migiladu|2017|200l
 Oxygen|2017|1l0a0v09
-Radha|2017|2609080v
+Radha|2017|2609080v1h01370w
 Raja the Great|2017|0h0623070809
 Rakshaka Bhatudu|2017|0v00
 Rocket Raja|2017|0f06
 Rogue|2017|091o
 Saranam Gacchami|2017|0l0w2g
-Shamantakamani|2017|082p
+Shamantakamani|2017|082p060z353034
 Singam 3|2017|3j18270r
 Smuggler|2017|0p0z
 The Ghazi Attack|2017|2d3b05
 Theeran Adhigaram Ondru|2017|3m2w
 Thupparivaalan|2017|3o31
-Two Countries|2017|120d
+2 Countries|2017|0d1216|Two Countries
 Velaikkaran|2017|2c071y2y
 Velaiyilla Pattathari 2|2017|3l3t2z
 Vikram Vedha|2017|3p3n
 Villain|2017|3o0j3s
-Vunnadhi Okate Zindagi|2017|1u2n
-Yuddham Sharanam|2017|1r0j0q2n1a
+Vunnadhi Okate Zindagi|2017|1u2n0k
+Yuddham Sharanam|2017|1r0j0q2n1a2o
 Aatadukundam Raa|2016|1a0l001r
 Abhinetri|2016|1b2l
 Achamindri|2016|2y2z
 Amma Kanakku|2016|3t2z
 Aranmanai 2|2016|2e283s
 Attack|2016|200a07
-Babu Bangaram|2016|0c2c230l001a0k0v
+Babu Bangaram|2016|0c2c230l001a0k0v210f15
 Bangalore Naatkal|2016|2d1f07
 Devi|2016|1b2l2f
 Dhana Dhan|2016|010p
 Dharma Durai|2016|3n1b
 Eedu Gold Ehe|2016|040k120l
 Ekkadiki Pothavu Chinnavada|2016|080k1k
-Express Raja|2016|260l0v
+Express Raja|2016|260l0v1539
 Garam|2016|000l
 Ghatana|2016|3f1201
-Hyper|2016|1u390q1a120p0z0l
+Hyper|2016|1u390q1a120p0z0l0v351k15030w30
 Intlo Dayyam Nakemi Bhayam|2016|0u00060w37
 Iraivi|2016|3n2t
 Jyo Achyutananda|2016|081c
@@ -625,14 +571,14 @@ Kalyana Vaibhogame|2016|371h
 Kaththi Sandai|2016|3o1b0a
 Kodi|2016|3l28
 Kotigobba 2|2016|3f07
-Krishna Gaadi Veera Prema Gaadha|2016|1c1a230v
+Krishna Gaadi Veera Prema Gaadha|2016|1c1a230v30151k
 Manalo Okkadu|2016|0r0w
 Manithan|2016|073s
 Mental|2016|000l010j
 Mental Police|2016|000j
 Mister 420|2016|2h0p
 Naruda Donaruda|2016|1w08
-Nayaki|2016|2800
+Nayaki|2016|280030
 Pelli Choopulu|2016|2i2n
 Pulimurugan|2016|0a2t
 Rojulu Marayi|2016|090l
@@ -640,12 +586,12 @@ Run|2016|2p0l0v
 Saagasam|2016|2f01
 Sanam Teri Kasam|2016|1a3e
 Sapthagiri Express|2016|090l0p
-Savitri|2016|0o0k0l
+Savitri|2016|0o0k0l1a303a15
 Shankara|2016|0e37
 Shenbaga Kottai|2016|0t23
 Shourya|2016|0020070p1o
-Srirastu Subhamastu|2016|090837
-Thikka|2016|060k09
+Srirastu Subhamastu|2016|090837070q1o
+Thikka|2016|060k090o0l0f153a
 Thodari|2016|3l36
 Tutak Tutak Tutiya|2016|2l2f1b1a
 Uyire.. Uyire..|2016|3s0o2y
@@ -658,7 +604,7 @@ Anegan|2015|3l1h
 Baby|2015|2d3b
 Bandipotu|2015|08033e0u0l
 Boologam|2015|2807
-Cinema Chupista Maava|2015|000l0q
+Cinema Chupista Maava|2015|000l0q30
 Dhee Ante Dhee|2015|0v0w000j
 Dongata|2015|0b002d202b3b
 Dorakadu|2015|0o121v
@@ -668,13 +614,13 @@ Gaddam Gang|2015|100f2k12
 Heroine|2015|0f0e
 Idhu Enna Maayam|2015|2b36
 JK Enum Nanbanin Vaazhkai|2015|263f07
-James Bond|2015|0u1h030y0l0w0f
-Jil|2015|1l0l0v
+James Bond|2015|0u1h030y0l0w0f35153a
+Jil|2015|1l0l0v15
 Kanchana 2|2015|3b3f
 Lailaa O Lailaa|2015|3t3938
 Lavakusa|2015|0i002h
 Malli Malli Idi Rani Roju|2015|263f
-Mama Manchu Alludu Kanchu|2015|090i0t0u2h
+Mama Manchu Alludu Kanchu|2015|090i0t0u2h0y
 Masss|2015|3j2c2z
 Naanum Rowdy Thaan|2015|3n2c
 Nannbenda|2015|2c0p
@@ -683,18 +629,142 @@ Ori Devudoy|2015|090812
 Ouija: Game Never Ends|2015|3e0p
 Paayum Puli|2015|3o132z1a
 Paddanandi Premalo Mari|2015|0l2h
-Pasanga 2|2015|3j3t
+Pasanga 2|2015|3j3t2z
 Puli|2015|3h273s
 Rajini Murugan|2015|362z
-Rudhramadevi: The Warrior Queen|2015|181g2d070n00
-Sankarabharanam|2015|0f0y
-Shivam|2015|1u12000w0l
-Superstar Kidnap|2015|3e0k201c0u
-Surya vs. Surya|2015|083a
+Sankarabharanam|2015|0f0y230z0q30
+Shivam|2015|1u12000w0l16300y
+Superstar Kidnap|2015|3e0k201c0u0l
+Surya vs. Surya|2015|083a0p0q
 Thanga Magan|2015|3l1f
 Thoongaa Vanam|2015|25072823
-Tiger|2015|2p082k
+Tiger|2015|2p082k3a
 Tippu|2015|2k0y0l
 Top Rankers|2015|100n06
 Tungabhadra|2015|0139
 Vaalu|2015|3s00
+Vajrakaya|2015|040z
+Vasuvum Saravananum Onna Padichavanga|2015|1b0p
+Vinavayya Ramayya|2015|0007
+Youthful Love|2015|090i00
+A K Rao P K Rao|2014|0f0y0k
+Aaha Kalyanam|2014|1c31
+Action Jackson|2014|152l
+Aggiravva|2014|001h
+Amara|2014|231h
+Anjaan|2014|3j1f1a
+Aranmanai|2014|3s01
+Basanti|2014|0p08
+Bhimavaram Bullodu|2014|0d0p0l0w0f1o302q081q1634
+Boochamma Boochodu|2014|000k0l
+Brahma|2014|0p38
+Crazywala|2014|2k0e
+Cut cheste|2014|0y0w
+Damaal Dumeel|2014|0p01
+Dikkulu Choodaku Ramayya|2014|0o0v0l
+Dillunnodu|2014|000e0m
+Ee Varsham Sakshiga|2014|172h
+Erra Buss|2014|002j
+Hum tum|2014|0e0m
+Ice Cream 2|2014|081m
+It's Entertainment|2014|1b072f
+Jabilli Kosam Akasamalle|2014|1n0z
+Jaihind 2|2014|3800
+Jilla|2014|3h1323
+Jump Jilani|2014|0u010f0l0e0q170w3502
+Kalavaram|2014|0839
+Karthikeya|2014|080q3a
+Kshatriya|2014|010w0j
+Lakshmi Raave Maa Intiki|2014|0k12370q
+Love Dot Com|2014|0e0m
+Malligadu Marriage Bureau|2014|0j000l0k0w2q
+Meagamann|2014|3s1h
+Medaram Jathara|2014|1y0z
+Nee Jathaga Nenundali|2014|0q0l
+Nuvve Naa Bangaram|2014|080z
+Pannaiyarum Padminiyum|2014|3n1y
+Poga|2014|170e
+Poojai|2014|3o2739
+Power|2014|0h3s000719010l23
+Prathighatana|2014|0y00
+Prathinidhi|2014|100l010w
+Premalo... ABC|2014|0o0e
+Rough|2014|2w0f000e0w1n
+Rowdy Fellow|2014|0q0l101q0o3a
+The End|2014|0u20
+Un Samayal Arayil|2014|071y
+Velaiyilla Pattathari|2014|3l3t2z
+Via Papikondalu|2014|082k
+Yamaleela 2|2014|0i00090e0q
+Aadu Magaadra Bujji|2013|0o0y
+Abbai class ammayi mass|2013|2h090k
+Alex Pandian|2013|3m180z
+Alias Janiki|2013|082k
+All in All Azhagu Raja|2013|3m1301
+Arrambam|2013|3i2c3b2d1a
+Bachchan|2013|0a1h2m
+Back Bench Student|2013|090r0037
+Biriyani|2013|3m3s23
+Brundaavana|2013|230r
+Bunny vs. Cherry|2013|000l
+Chandi|2013|2v1h0n2k0910
+Chandra|2013|1d0t
+Chashme Baddoor|2013|2e3b
+Chinna CInema|2013|0k2o11
+DK Bose|2013|2p232o
+Haridas|2013|1y2m
+Ishta Sakhi|2013|0o1n00
+Jagan nirdoshi|2013|0v000e1n
+Kamina|2013|0v1h1o
+Lakshmi|2013|2v1h
+Magic Love|2013|1i3f090f2g
+Mahankali|2013|1k2m
+Malini 22|2013|3f1201
+Man of the Match|2013|0e060w
+Mantra 2|2013|0f080q
+Manushulatho Jagratha|2013|0e0l061234
+Myna|2013|3f0o
+Nenem... Chinna Pillana?|2013|090r170w0z
+Operation Duryodhana 2|2013|0a0l0q01
+Operation IPS|2013|2s0l
+Police Game|2013|0001
+R... Rajkumar|2013|2f1h1n
+Raja Rani|2013|2c39
+Ramachari|2013|002t1a
+Ramaiya Vastavaiya|2013|272f
+Samar|2013|3o281m23
+Seetha|2013|1k0003171v1o
+Settai|2013|3s090p
+Sevakudu|2013|0j002m24160e1q35
+Shatruvu|2013|0f00170j
+Siva Kesav|2013|1n0e
+Jagadguru Adi Shankara|2013|050b0i1n0z|Sri Jagadguru Adi Shankara
+Swamy Ra Ra|2013|0n3a
+Thalaivaa|2013|3h3t39
+Tharangam Tharangam|2013|000e
+Theeya Velai Seiyyanum Kumaru|2013|2e3s00
+Toofan|2013|0822071n
+Vasool Raja|2013|002b1n30
+Veera|2013|381h
+Waiting for you|2013|0f11
+Zanjeer|2013|22071n
+Agnatham|2012|0e1o
+Ayyare|2012|061v0e09171621
+Bachelor Party|2012|3f1h
+Barfi!|2012|1z1h
+Ding Dong Bell|2012|0f0l
+Disco|2012|090e1h0f21
+Em babu laddu kavala|2012|0e1v
+Gali Gali Chor Hai|2012|1d1a
+Jayahey|2012|0v1o
+Khiladi 786|2012|3r19
+Ko Ko|2012|2v1n
+Lovely|2012|060k38
+Maattrraan|2012|3j13
+Murattu Kaalai|2012|1y0z
+Mythri|2012|2b0030
+Nandeeswarudu|2012|0a0o0z1t15
+Neeku Naaku Dash Dash|2012|080m
+Oru Kal Oru Kannadi|2012|3s0p
+People's War|2012|0l2q1n
+Poola Rangadu|2012|0d2m090f37012g
