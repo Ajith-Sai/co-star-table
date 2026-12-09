@@ -90,7 +90,7 @@ When a play is correct, the page asks Apple's public search service (iTunes Sear
 
 Cards show a tile with the person's initials until a photo is added. The site never fetches pictures from the web by itself, so the pictures come from you. There are three ways:
 
-1. **For everyone, from your phone or computer (no coding):** collect the pictures, then open `https://github.com/Ajith-Sai/co-star-table/upload/main/public/photos` in a desktop browser, drag the files in, and press **Commit changes**. Render redeploys by itself and the faces show up for every player a minute or two later. Name each file after its card, as listed in `public/photos/names.txt` (for example `mahesh-babu.jpg`).
+1. **For everyone, from your phone or computer (no coding):** collect the pictures, then open `https://github.com/Ajith-Sai/co-star-table/upload/main/public/photos` in a desktop browser, drag the files in, and press **Commit changes**. Then press **Manual Deploy** in the Render dashboard (this service was added from a public link, so Render does not redeploy on its own after a push). The faces show up for every player about a minute later. Name each file after its card, as listed in `public/photos/names.txt` (for example `mahesh-babu.jpg`).
 2. **For everyone, from a computer with the repo:** save the pictures in `public/photos/` with those names. Run `node tools/photos.js check` to see which cards are still missing a picture.
 3. **Just for one device:** on **The deck** page press **Add many photos**, choose all the pictures at once, and each one lands on the card whose name matches the file name (spelling does not have to be exact, so `Jagapati Babu.png` finds Jagapathi Babu). Or open one card and press **Add a photo**. These stay in that browser only.
 
