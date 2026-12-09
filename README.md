@@ -2,7 +2,7 @@
 
 A website for playing a Telugu cinema card game with friends. Type a film, the site fact-checks it, a song from the movie plays by itself, and everyone can talk on video inside the page.
 
-- **Instant fact-check.** 344 cards and 1,583 Telugu films (cast data from Wikidata). Suggestions appear as you type.
+- **Instant fact-check.** 123 cards, all actors who are active in films from 2000 on, and 593 Telugu films from 2000 on (cast data from Wikidata). Suggestions appear as you type.
 - **Hints.** "Highlight my playable cards" is free but scores 5 instead of 10. "Show me the answer" makes you **draw 2 cards** and scores 2.
 - **Challenges.** Other players accept or challenge an answer, and the table votes.
 - **Songs.** After a correct play, a 10-second clip from that film's soundtrack starts on everyone's screen. No button press needed during a game.
@@ -88,10 +88,13 @@ When a play is correct, the page asks Apple's public search service (iTunes Sear
 
 ## Card photos
 
-Cards show a tile with the person's initials until a photo is added. There are two ways to add one:
+Cards show a tile with the person's initials until a photo is added. The site never fetches pictures from the web by itself, so the pictures come from you. There are three ways:
 
-1. **For everyone:** save a picture in `public/photos/` using the file name listed in `public/photos/names.txt` (for example `mahesh-babu.jpg`). It appears for every player straight away. Run `node tools/photos.js check` to see which cards are still missing a picture.
-2. **Just for one device:** on the **The deck** page, open a card and press **Add a photo**. It is stored in that browser only.
+1. **For everyone, from your phone or computer (no coding):** collect the pictures, then open `https://github.com/Ajith-Sai/co-star-table/upload/main/public/photos` in a desktop browser, drag the files in, and press **Commit changes**. Render redeploys by itself and the faces show up for every player a minute or two later. Name each file after its card, as listed in `public/photos/names.txt` (for example `mahesh-babu.jpg`).
+2. **For everyone, from a computer with the repo:** save the pictures in `public/photos/` with those names. Run `node tools/photos.js check` to see which cards are still missing a picture.
+3. **Just for one device:** on **The deck** page press **Add many photos**, choose all the pictures at once, and each one lands on the card whose name matches the file name (spelling does not have to be exact, so `Jagapati Babu.png` finds Jagapathi Babu). Or open one card and press **Add a photo**. These stay in that browser only.
+
+Which people are in the deck: `node tools/trim-deck.js` rebuilds `public/data` from the full export in `tools/full-deck/`. The rules at the top of that script (films from 2000 on, only actors in at least 8 of those films, a short list of names to keep or drop) are the place to add or remove a card.
 
 Only use pictures you have the right to use on your site. This site does not fetch pictures from the internet by itself.
 
@@ -120,6 +123,7 @@ public/              the website
   data/              people and films
   photos/            put card photos here
 tools/photos.js      shows which cards still need a photo
+tools/trim-deck.js   builds the deck (2000+ films, famous actors) from tools/full-deck
 tests/               rule and server tests
 render.yaml          optional Render blueprint
 ```

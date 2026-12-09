@@ -325,7 +325,9 @@ function wireCheck() {
 function deckPage() {
   const roles = [['ALL', 'All']].concat(Object.keys(ROLE).map(k => [k, ROLE[k][0]]));
   return `<h1>The deck</h1><p class="lead">${people.length} cards. Every card is a person, and two cards link when they share a film in the data. Tap a card to see its films.</p>
-<div class="field" style="margin-top:0"><label for="cards-q">Find a card</label><input id="cards-q" type="search" autocomplete="off" placeholder="Name" value="${esc(A.ui.deckQ)}"></div>
+<div class="panel" id="bulk" style="margin-top:0"><div class="row"><label class="btn small">Add many photos<input type="file" id="bulk-photos" accept="image/*" multiple hidden></label><span class="fine" id="bulk-count">${Cards.localCount()} of ${people.length} cards have a photo on this device.</span></div>
+<p class="fine" style="margin:8px 0 0">Pick as many pictures as you like. Each one goes on the card whose name matches the file name, for example <code>mahesh-babu.jpg</code> or <code>Jagapati Babu.png</code>. They stay on this device only.</p><div class="fine" id="bulk-out" role="status" aria-live="polite"></div></div>
+<div class="field"><label for="cards-q">Find a card</label><input id="cards-q" type="search" autocomplete="off" placeholder="Name" value="${esc(A.ui.deckQ)}"></div>
 <div class="chipbar" id="role-bar" role="group" aria-label="Filter by role">${roles.map(([k, l]) => `<button type="button" class="fchip" data-role="${k}" aria-pressed="${k === A.ui.role}">${l}</button>`).join('')}</div>
 <div id="card-detail"></div><div class="grid" id="cards-grid"></div>`;
 }
@@ -451,7 +453,17 @@ document.addEventListener('input', e => {
   else if (t.id === 'cards-q') { A.ui.deckQ = t.value; renderCards(); }
 });
 document.addEventListener('change', async e => {
-  const t = e.target; if (!t.matches || !t.matches('input[data-photo]')) return;
+  const t = e.target;
+  if (t && t.id === 'bulk-photos') {
+    const out = $('#bulk-out'), files = t.files; if (!files || !files.length) return;
+    const r = await Cards.addMany(files, (n, tot) => { out.textContent = `Adding ${n} of ${tot}...`; });
+    t.value = ''; renderCards();
+    const c = $('#bulk-count'); if (c) c.textContent = `${Cards.localCount()} of ${people.length} cards have a photo on this device.`;
+    const bad = r.none.concat(r.amb, r.fail);
+    out.innerHTML = `Added ${r.ok.length} photo${r.ok.length === 1 ? '' : 's'}.` + (bad.length ? ` Could not place ${bad.length}: ${bad.slice(0, 12).map(esc).join(', ')}${bad.length > 12 ? ', ...' : ''}. Rename each one after its card and add it again.` : '');
+    return;
+  }
+  if (!t.matches || !t.matches('input[data-photo]')) return;
   const i = +t.dataset.photo, file = t.files && t.files[0]; if (!file) return;
   try { await Cards.addPhoto(i, file); renderCards(); showDetail(i, false); } catch (err) { alert(err.message); }
 });

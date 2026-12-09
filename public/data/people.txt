@@ -1,344 +1,123 @@
 00|Brahmanandam|C
 01|Kota Srinivasa Rao|V
 02|Kaikala Satyanarayana|K
-03|Allu Rama Lingaiah|C
-04|Chandra Mohan|K
-05|Gummadi Venkateswara Rao|K
-06|Akkineni Nageswara Rao|H
-07|K. Chakravarthy|M
-08|N. T. Rama Rao (Sr.)|H
-09|Jayasudha|S
-0a|Mani Sharma|M
-0b|K. V. Mahadevan|M
-0c|Chiranjeevi|H
-0d|Rajendra Prasad|H
-0e|Prakash Raj|V
-0f|Tanikella Bharani|K
-0g|M. M. Keeravani|M
-0h|Ali|C
-0i|Devi Sri Prasad|M
-0j|Ilaiyaraaja|M
-0k|Jagapathi Babu|V
-0l|K. Raghavendra Rao|D
-0m|Nagarjuna|H
-0n|Venkatesh|H
-0o|S. Rajeswara Rao|M
-0p|Thaman S|M
-0q|Sunil|C
-0r|M. S. Narayana|C
-0s|Raghu Babu|C
-0t|Balakrishna|H
-0u|Dasari Narayana Rao|D
-0v|Chakri|M
-0w|Ravi Teja|H
-0x|S. V. Ranga Rao|K
-0y|Saluri Koteswara Rao|M
-0z|Ghantasala Venkateswara Rao|M
-10|Mohan Babu|H
-11|Relangi Venkata Ramaiah|C
-12|Srikanth|H
-13|Vennela Kishore|C
-14|Posani|C
-15|A. Kodandarami Reddy|D
-16|Chittoor Nagaiah|K
-17|Dharmavarapu Subramanyam|C
-18|Kasinathuni Viswanath|D
-19|Jandhyala Subramanya Sastry|D
-1a|Krishna|H
-1b|Krishnam Raju|H
-1c|Anjali Devi|E
-1d|Gollapudi Maruti Rao|X
-1e|Rao Gopal Rao|V
-1f|Anoop Rubens|M
-1g|Kongara Jaggayya|X
-1h|Savitri|E
-1i|Ajay|V
-1j|E. V. V. Satyanarayana|D
-1k|Sayaji Shinde|V
-1l|Rao Ramesh|K
-1m|Sarath Babu|K
-1n|Sharada|S
-1o|Jr. NTR|H
-1p|Puri Jagannadh|D
-1q|Ramya Krishna|E
-1r|Allari Naresh|H
-1s|Brahmaji|K
-1t|Jaya Prakash Reddy|V
-1u|Mahesh Babu|H
-1v|Kona Venkat|X
-1w|Krishna Bhagavaan|C
-1x|Suman|H
-1y|Vijayashanti|E
-1z|Giri Babu|K
-20|L. B. Sriram|C
-21|Naresh|K
-22|Ram Gopal Varma|D
-23|Vandemataram Srinivas|M
-24|Jamuna|E
-25|Kajal Aggarwal|E
-26|Pawan Kalyan|H
-27|Prabhas|H
-28|S. A. Rajkumar|M
-29|Srinivasa Reddy|C
-2a|Venu Madhav|C
-2b|Anushka Shetty|E
-2c|Mukesh Rishi|V
-2d|Murali Sharma|K
-2e|R. P. Patnaik|M
-2f|Tamannaah|E
-2g|Kanta Rao|K
-2h|Kodi Ramakrishna|D
-2i|Mallikarjuna Rao|X
-2j|Nani|H
-2k|Rama Prabha|S
-2l|Relangi Narasimha Rao|D
-2m|Shriya Saran|E
-2n|Amanchi Venkata Subrahmanyam|X
-2o|Babu Mohan|C
-2p|Mickey J. Meyer|M
-2q|Ramana Reddy|C
-2r|Samantha|E
-2s|Sobhan Babu|H
-2t|Sridevi|E
-2u|Vidyasagar|M
-2v|Allu Arjun|H
-2w|Ashish Vidyarthi|V
-2x|Nithiin|H
-2y|Subhalekha Sudhakar|C
-2z|Tammareddy Chalapathi Rao|X
-30|Trivikram Srinivas|D
-31|Annapoorna|S
-32|Bapu|D
-33|Gopichand|H
-34|J. D. Chakravarthy|X
-35|Srihari|X
-36|Subbaraju|V
-37|Vanisri|E
-38|B. Gopal|D
-39|Mukkamala|K
-3a|Sai Karthik|M
-3b|Tarun Kumar|H
-3c|Ahuti Prasad|K
-3d|J. V. Raghavulu|M
-3e|Krishna Vamsi|D
-3f|Naga Chaitanya|H
-3g|Bhumika Chawla|E
-3h|Jaya Prada|E
-3i|Nirmalamma|S
-3j|Rajiv Kanakala|K
-3k|Ram Pothineni|H
-3l|Sivaji|H
-3m|Suhasini|E
-3n|Sumanth|H
-3o|Jeeva|X
-3p|Muthyala Subbaiah|D
-3q|Rajinikanth|H
-3r|Ravi Babu|D
-3s|Ravi Raja Pinisetty|D
-3t|Sneha|E
-3u|Srinu Vaitla|D
-3v|V. V. Vinayak|D
-3w|Vamsy|D
-3x|Bhanupriya|E
-3y|Ileana|E
-3z|J. V. Somayajulu|X
-40|Manoj Manchu|H
-41|Murali Mohan|K
-42|Nutan Prasad|K
-43|Prudhvi Raj|C
-44|Rallapalli|C
-45|Ram Charan|H
-46|Sampath Raj|V
-47|Soundarya|E
-48|Sri Kommineni|M
-49|Teja|D
-4a|Yaragudipati Venkata Mahalakshmi|S
-4b|Charmy Kaur|E
-4c|Kamal Haasan|H
-4d|M. M. Srilekha|M
-4e|S. V. Krishna Reddy|D
-4f|Sharwanand|H
-4g|Shekar Chandra|M
-4h|Shruti Haasan|E
-4i|Sivaji Ganesan|H
-4j|Sivaji Raja|K
-4k|Trisha|E
-4l|Uttej|C
-4m|Benarjee|X
-4n|Betha Sudhakar|X
-4o|G. V. P. Prakash Kumar|M
-4p|Genelia|E
-4q|Kalyan Malik|M
-4r|Meena|E
-4s|Kalyan Ram|H
-4t|Navdeep|H
-4u|P. L. Narayana|X
-4v|Pasupuleti Ramesh Naidu|M
-4w|Raadhika Sarathkumar|E
-4x|Rahul Ravindran|X
-4y|Ravi Prakash|K
-4z|Roja|E
-50|S. S. Rajamouli|D
-51|Sakshi Ranga Rao|X
-52|Singeetam Srinivasa Rao|D
-53|Suryakantham|S
-54|Anish Kuruvilla|K
-55|Rajasekhar|H
-56|Gopi Sundar|M
-57|Gunasekhar|D
-58|Gundu Hanumantha Rao|C
-59|Krishna Kumari|E
-5a|Nayanthara|E
-5b|Raghuvaran|V
-5c|Rajanala Kaleswara Rao|K
-5d|Rana Daggubati|H
-5e|Siddharth|H
-5f|Sonu Sood|V
-5g|Sowcar Janaki|E
-5h|Srinivas Avasarala|X
-5i|Sudha|S
-5j|Varun Sandesh|H
-5k|Vijay Deverakonda|H
-5l|Vijayakumar|H
-5m|Vishnu Manchu|H
-5n|Aamani|E
-5o|Bhimaneni Srinivasa Rao|D
-5p|Jayanth C. Paranjee|D
-5q|Nagendra Babu|K
-5r|Nara Rohit|H
-5s|Prabhu Deva|X
-5t|Pradeep Rawat|V
-5u|Priyadarshi|C
-5v|Raja Abel|X
-5w|Ravi Varma|V
-5x|Sai Kumar|K
-5y|Shobana|Y
-5z|Sundeep Kishan|H
-60|Suthivelu|C
-61|Telangana Shakuntala|S
-62|Varun Tej|H
-63|A. Karunakaran|D
-64|A. R. Rahman|M
-65|Aarthi Aggarwal|E
-66|Ananth Babu|X
-67|Anil Ravipudi|D
-68|Bhanu Chander|X
-69|Boyapati Srinu|D
-6a|K. Vijaya Bhaskar|D
-6b|Kamalinee Mukherjee|E
-6c|Kovelamudi Bapayya|D
-6d|Mannava Balayya|X
-6e|Mohan Krishna Indraganti|D
-6f|Muppalaneni Shiva|D
-6g|Pooja Hegde|E
-6h|Priyamani|E
-6i|Radhakrishna Jagarlamudi|D
-6j|Raja Ravindra|X
-6k|Rakul Preet Singh|E
-6l|Rambha|E
-6m|Ranganath|X
-6n|Rashmika Mandanna|E
-6o|Rohini|S
-6p|Samuthirakani|K
-6q|Sandeep Chowta|M
-6r|Satyam Rajesh|C
-6s|Simran|E
-6t|Sivannarayana Naripeddi|X
-6u|Srikanth Iyengar|X
-6v|Suresh Krishna|D
-6w|Uday Kiran|H
-6x|Y. Vijaya|S
-6y|Yuvan Shankar Raja|M
-6z|Aadhi Pinisetty|H
-70|Achu Rajamani|M
-71|G. Nageswara Reddy|D
-72|Gundu Sudarshan|C
-73|Hema|S
-74|Jayaram|K
-75|Keerthy Suresh|E
-76|Nagineedu|X
-77|Nagma|E
-78|P. Ravi Shankar|X
-79|Pragathi|S
-7a|R. Sarathkumar|X
-7b|Rahul Dev|V
-7c|Ramana Gogula|M
-7d|Rami Reddy|V
-7e|Sai Dharam Tej|H
-7f|Sathyaraj|H
-7g|Satya|C
-7h|Sekhar Kammula|D
-7i|Shafi|V
-7j|Sri Lakshmi|S
-7k|Sukumar|D
-7l|Surender Reddy|D
-7m|Taapsee Pannu|E
-7n|Vijayachander|X
-7o|Anasuya|S
-7p|Bappi Lahiri|M
-7q|Bheems Ceciroleo|M
-7r|Chammak Chandra|C
-7s|Easwari Rao|S
-7t|Geetha|S
-7u|Getup Srinu|C
-7v|Harish Shankar|D
-7w|K. Vasu|D
-7x|Kamal Kamaraju|X
-7y|Laya|E
-7z|M. S. Raju|D
-80|Nagesh|X
-81|Naveen Chandra|H
-82|Prasad Babu|X
-83|S. P. Balasubrahmanyam|M
-84|Sachin Khedekar|X
-85|Sameer Hasan|X
-86|Saptagiri|C
-87|Shraddha Das|E
-88|Sumalata|Y
-89|Supreeth|X
-8a|Surya|H
-8b|Tabu|E
-8c|Tulasi|S
-8d|V. Samudra|D
-8e|Vijaya Bapineedu|D
-8f|Yandamuri Veerendranath|X
-8g|YVS Chowdary|D
-8h|Amala Akkineni|E
-8i|Chaitanya Krishna|X
-8j|Charan Raj|X
-8k|Chatrapathi Sekhar|X
-8l|Duvvasi Mohan|C
-8m|Gopichand Malineni|D
-8n|Hamsalekha|M
-8o|Harris Jayaraj|M
-8p|Hebah Patel|E
-8q|Jayachitra|Y
-8r|Jhansi|S
-8s|K. M. Radha Krishnan|M
-8t|K. R. Vijaya|Y
-8u|Kaveri|E
-8v|Koratala Siva|D
-8w|Madhavapeddi Suresh|M
-8x|Madhavi|E
-8y|Mahesh Manjrekar|X
-8z|Meera Jasmine|E
-90|Mime Gopi|C
-91|Nadhiya|S
-92|Narsing Yadav|X
-93|Nithya Menen|E
-94|P. Vasu|D
-95|Parvati Melton|E
-96|Raasi|Y
-97|Rahul Ramakrishna|C
-98|Rajita|Y
-99|Revathi|E
-9a|Sai Pallavi|E
-9b|Sangeeta|S
-9c|Satya Krishnan|Y
-9d|Shamna Kasim|E
-9e|Silk Smitha|Y
-9f|Suman Setty|X
-9g|Vakkantham Vamsi|D
-9h|Venu Thottempudi|H
-9i|Surekha Vani|S
-9j|Hari Teja|S
+03|Chandra Mohan|K
+04|Jayasudha|S
+05|Chiranjeevi|H
+06|Rajendra Prasad|H
+07|Prakash Raj|V
+08|Tanikella Bharani|K
+09|Ali|C
+0a|Jagapathi Babu|V
+0b|Nagarjuna|H
+0c|Venkatesh|H
+0d|Sunil|C
+0e|M. S. Narayana|C
+0f|Raghu Babu|C
+0g|Balakrishna|H
+0h|Ravi Teja|H
+0i|Mohan Babu|H
+0j|Srikanth|H
+0k|Vennela Kishore|C
+0l|Posani|C
+0m|Dharmavarapu Subramanyam|C
+0n|Krishnam Raju|H
+0o|Ajay|V
+0p|Sayaji Shinde|V
+0q|Rao Ramesh|K
+0r|Sarath Babu|K
+0s|Jr. NTR|H
+0t|Ramya Krishna|E
+0u|Allari Naresh|H
+0v|Brahmaji|K
+0w|Jaya Prakash Reddy|V
+0x|Mahesh Babu|H
+0y|Krishna Bhagavaan|C
+0z|Suman|H
+10|Giri Babu|K
+11|L. B. Sriram|C
+12|Naresh|K
+13|Kajal Aggarwal|E
+14|Pawan Kalyan|H
+15|Prabhas|H
+16|Srinivasa Reddy|C
+17|Venu Madhav|C
+18|Anushka Shetty|E
+19|Mukesh Rishi|V
+1a|Murali Sharma|K
+1b|Tamannaah|E
+1c|Nani|H
+1d|Shriya Saran|E
+1e|Amanchi Venkata Subrahmanyam|X
+1f|Samantha|E
+1g|Allu Arjun|H
+1h|Ashish Vidyarthi|V
+1i|Nithiin|H
+1j|Subhalekha Sudhakar|C
+1k|Annapoorna|S
+1l|Gopichand|H
+1m|J. D. Chakravarthy|X
+1n|Srihari|X
+1o|Subbaraju|V
+1p|Tarun Kumar|H
+1q|Ahuti Prasad|K
+1r|Naga Chaitanya|H
+1s|Bhumika Chawla|E
+1t|Rajiv Kanakala|K
+1u|Ram Pothineni|H
+1v|Sivaji|H
+1w|Sumanth|H
+1x|Sneha|E
+1y|Ileana|E
+1z|Manoj Manchu|H
+20|Prudhvi Raj|C
+21|Ram Charan|H
+22|Sampath Raj|V
+23|Charmy Kaur|E
+24|Sharwanand|H
+25|Shruti Haasan|E
+26|Trisha|E
+27|Genelia|E
+28|Kalyan Ram|H
+29|Navdeep|H
+2a|Nayanthara|E
+2b|Rana Daggubati|H
+2c|Siddharth|H
+2d|Sonu Sood|V
+2e|Sudha|S
+2f|Varun Sandesh|H
+2g|Vijay Deverakonda|H
+2h|Vishnu Manchu|H
+2i|Nagendra Babu|K
+2j|Prabhu Deva|X
+2k|Pradeep Rawat|V
+2l|Priyadarshi|C
+2m|Ravi Varma|V
+2n|Sundeep Kishan|H
+2o|Telangana Shakuntala|S
+2p|Varun Tej|H
+2q|Aarthi Aggarwal|E
+2r|Kamalinee Mukherjee|E
+2s|Pooja Hegde|E
+2t|Priyamani|E
+2u|Rakul Preet Singh|E
+2v|Rashmika Mandanna|E
+2w|Rohini|S
+2x|Samuthirakani|K
+2y|Satyam Rajesh|C
+2z|Uday Kiran|H
+30|Aadhi Pinisetty|H
+31|Gundu Sudarshan|C
+32|Hema|S
+33|Keerthy Suresh|E
+34|Pragathi|S
+35|Rahul Dev|V
+36|Sathyaraj|H
+37|Satya|C
+38|Taapsee Pannu|E
+39|Anasuya|S
+3a|Getup Srinu|C
+3b|Shraddha Das|E
+3c|Surya|H
+3d|Nithya Menen|E
+3e|Sai Pallavi|E

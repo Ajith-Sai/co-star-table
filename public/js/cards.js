@@ -4,7 +4,7 @@
    2. a photo someone adds on their own device from the deck page (stored in that browser only). */
 (function () {
 'use strict';
-const {esc, clean} = Search;
+const {esc, clean, squeeze} = Search;
 const D = Engine.D, ROLE = Engine.ROLE;
 const slug = name => clean(name).replace(/ /g, '-');
 let server = {}, local = {}, db = null;
@@ -57,6 +57,30 @@ async function addPhoto(i, file) {
   if (local[slug(p.name)]) URL.revokeObjectURL(local[slug(p.name)]);
   local[slug(p.name)] = URL.createObjectURL(blob);
 }
+/* Several files at once: each file is matched to a card by its name (spelling-forgiving, so "jagapati babu.png" finds Jagapathi Babu).
+   Files that match no card, or match two equally well, are reported back and left alone. */
+function matchFile(fileName) {
+  const base = squeeze(fileName.replace(/\.[^.]+$/, '').replace(/[0-9]+/g, ' ')), ft = base.split(' ').filter(Boolean), fc = base.replace(/ /g, '');
+  let best = [], bs = 0;
+  for (const p of D.people) {
+    const pc = p.sk.replace(/ /g, '');
+    const s = base === p.sk ? 1000 : (pc.length >= 6 && fc.includes(pc)) ? 500 + pc.length : p.skw.every(w => ft.includes(w)) ? 100 + pc.length : 0;
+    if (s > bs) { bs = s; best = [p]; } else if (s && s === bs) best.push(p);
+  }
+  return best.length === 1 ? {p: best[0]} : {amb: best.length > 1};
+}
+async function addMany(files, progress) {
+  const out = {ok: [], none: [], amb: [], fail: []};
+  const list = Array.from(files); let n = 0;
+  for (const f of list) {
+    progress && progress(++n, list.length);
+    const m = matchFile(f.name);
+    if (!m.p) { (m.amb ? out.amb : out.none).push(f.name); continue; }
+    try { await addPhoto(m.p.i, f); out.ok.push(m.p.name); } catch (e) { out.fail.push(f.name); }
+  }
+  return out;
+}
+const localCount = () => D.people.filter(hasLocal).length;
 async function removePhoto(i) {
   const k = slug(D.people[i].name);
   await tx('readwrite', s => s.delete(k));
@@ -75,5 +99,5 @@ function html(i, o = {}) {
 }
 /* a photo that fails to load just disappears and the initials tile shows instead */
 document.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'IMG' && t.classList.contains('face')) t.remove(); }, true);
-window.Cards = {slug, load, photoOf, hasLocal, hasServer, addPhoto, removePhoto, html};
+window.Cards = {slug, load, photoOf, hasLocal, hasServer, addPhoto, addMany, localCount, removePhoto, html};
 })();
