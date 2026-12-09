@@ -57,7 +57,9 @@ const art = {
   'Oka Cinema': '== Cast ==\n* [[Prabhas]] as Hero\n',                                       // one deck actor only: not written
   'Wrong Vijay': '== Cast ==\n* [[Vijay (director)|Vijay]] as himself\n* [[Prabhas]] as Raju\n',   // the other Vijay must not become the card
 };
-const cats = {'Category:2015 Telugu-language films': ['Srimanthudu', 'Baahubali: The Beginning', 'Eega (film)', 'Oka Cinema'], 'Category:2021 Tamil-language films': ['Master (2021 film)'], 'Category:2014 Tamil-language films': ['Kaththi (film)', 'Wrong Vijay'], 'Category:2016 Tamil-language films': ['Theri'], 'Category:2017 Tamil-language films': ['Mersal']};
+for (let i = 0; i < 3; i++) art['Prabhas Film ' + i] = '== Cast ==\n* [[Prabhas]] as Hero\n* [[Prabhas Sreenu]] as Friend\n* [[Mahesh Babu]] as Villain\n';
+for (let i = 0; i < 6; i++) art['Comedy Film ' + i] = '== Cast ==\n* [[Mahesh Babu]] as A\n* [[Jagapathi Babu]] as B\n* [[Prabhas Sreenu]] as Comedian\n';   // Prabhas Sreenu, a different actor, mostly in films without Prabhas
+const cats = {'Category:2015 Telugu-language films': ['Srimanthudu', 'Baahubali: The Beginning', 'Eega (film)', 'Oka Cinema', ...Array.from({length: 3}, (_, i) => 'Prabhas Film ' + i), ...Array.from({length: 6}, (_, i) => 'Comedy Film ' + i)], 'Category:2021 Tamil-language films': ['Master (2021 film)'], 'Category:2014 Tamil-language films': ['Kaththi (film)', 'Wrong Vijay'], 'Category:2016 Tamil-language films': ['Theri'], 'Category:2017 Tamil-language films': ['Mersal']};
 const srv = http.createServer((req, res) => {
   const q = new URL(req.url, 'http://x').searchParams; res.setHeader('content-type', 'application/json');
   if (q.get('list') === 'categorymembers') return res.end(JSON.stringify({batchcomplete: true, query: {categorymembers: (cats[q.get('cmtitle')] || []).map(title => ({title}))}}));
@@ -70,7 +72,8 @@ srv.listen(0, async () => {
   const b36 = k => k.toString(36).padStart(2, '0'), id = n => b36(people.indexOf(n));
   fs.writeFileSync(path.join(deck, 'people.txt'), people.map((n, k) => `${b36(k)}|${n}|H`).join('\n') + '\n');
   const known = [['Srimanthudu', 2015, ['Mahesh Babu', 'Jagapathi Babu']], ['Baahubali: The Beginning', 2015, ['Prabhas', 'Rana Daggubati']], ['Eega', 2015, ['Nani', 'Samantha']],
-    ['Master', 2021, ['Vijay', 'Vijay Sethupathi']], ['Kaththi', 2014, ['Vijay', 'Samantha']], ['Theri', 2016, ['Vijay', 'Samantha']], ['Mersal', 2017, ['Vijay', 'Samantha']]];
+    ['Master', 2021, ['Vijay', 'Vijay Sethupathi']], ['Kaththi', 2014, ['Vijay', 'Samantha']], ['Theri', 2016, ['Vijay', 'Samantha']], ['Mersal', 2017, ['Vijay', 'Samantha']],
+    ...Array.from({length: 3}, (_, i) => ['Prabhas Film ' + i, 2015, ['Prabhas', 'Mahesh Babu']]), ...Array.from({length: 6}, (_, i) => ['Comedy Film ' + i, 2015, ['Mahesh Babu', 'Jagapathi Babu']])];
   const lines = known.map(([t, y, who]) => `${t}|${y}|${who.map(id).join('')}`);
   ['films1.txt', 'films2.txt', 'films3.txt'].forEach((f, k) => fs.writeFileSync(path.join(deck, f), (k === 0 ? lines.join('\n') + '\n' : '')));
   const out = path.join(dir, 'wiki-films.txt'), rep = path.join(dir, 'wiki-report.txt');
@@ -86,6 +89,7 @@ srv.listen(0, async () => {
     ck(/Prabhas/.test(find('Baahubali: The Beginning') || '') && /Samantha/.test(find('Baahubali: The Beginning') || ''), 'a film gets its extra actor from Wikipedia (Samantha in Baahubali): ' + find('Baahubali: The Beginning'));
     ck(find('Master') && /Vijay/.test(find('Master')) && /Vijay Sethupathi/.test(find('Master')), 'Vijay and Vijay Sethupathi are both found in Master: ' + find('Master'));
     ck(find('Kaththi') && /Vijay;Samantha|Samantha;Vijay/.test(find('Kaththi')), '"(film)" is dropped from the title and the card name is used: ' + find('Kaththi'));
+    ck(find('Comedy Film 0') === 'Comedy Film 0|2015|Mahesh Babu;Jagapathi Babu', 'a look-alike name (Prabhas Sreenu) does not turn into the Prabhas card: ' + find('Comedy Film 0'));
     ck(!find('Oka Cinema'), 'a film with one deck actor is not written');
     ck(!find('Wrong Vijay'), 'the other Vijay ("Vijay (director)") does not become the card');
     ck(/Information|CC BY-SA/.test(fs.readFileSync(rep, 'utf8')), 'report carries the license line');

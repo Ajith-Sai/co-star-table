@@ -1,1 +1,1 @@
-Touch this file (change this line) and push to run the Wikipedia import again. Last requested: 2026-12-09
+Re-run requested: 2026-12-09 (precision check for look-alike names)

@@ -30,6 +30,8 @@ const THIS_YEAR = new Date().getFullYear();
 const [Y0, Y1] = (process.env.WIKI_YEARS || `2000-${THIS_YEAR}`).split('-').map(Number);
 const LANGS = (process.env.WIKI_LANGS || 'Telugu,Tamil').split(',');
 const DELAY = +(process.env.WIKI_DELAY_MS || 250), BATCH = 50;
+const MIN_PRECISION = 0.4;
+const DENY = new Set(['Prabhas Sreenu', 'Srikanth (actor, born 1979)']);   // checked by hand: different people with a name that contains a card's name
 const T0 = Date.now(), log = [];
 const say = m => { const s = `[${((Date.now() - T0) / 1000).toFixed(0)}s] ${m}`; console.log(s); log.push(s); };
 const writeReport = extra => fs.writeFileSync(REP, ['Wikipedia import report (' + new Date().toISOString().slice(0, 10) + ')',
@@ -109,10 +111,17 @@ async function eachArticle(titles, fn) {
     if (!roster.has(n)) continue;
     for (const t of a.links) if (compat(n, t)) { if (!votes.has(n)) votes.set(n, new Map()); const m = votes.get(n); m.set(t, (m.get(t) || 0) + 1); }
   }
-  const cand = [];
+  // How often each link target shows up in an anchored article at all. A name that fits a card but mostly appears in films the card is NOT in
+  // is another person ("Prabhas Sreenu" is not "Prabhas"), so such a target needs most of its appearances to be in films the card is in.
+  const seen = new Map(); for (const [a] of anchors) a.links.forEach(t => seen.set(t, (seen.get(t) || 0) + 1));
+  const cand = [], rejected = [];
   for (const [n, m] of votes) for (const [t, v] of m) {
     const exact = clean(bareName(t)) === clean(n) || (ALIAS[n] || []).some(x => clean(x) === clean(bareName(t))), one = clean(n).split(' ').length === 1;
-    if ((exact && v >= 1) || v >= (one ? 3 : 2)) cand.push({n, t, v, exact, tok: clean(n).split(' ').length});
+    if (DENY.has(t)) { rejected.push(`${n} <- ${t} (${v}): on the deny list`); continue; }
+    if (!((exact && v >= 1) || v >= (one ? 3 : 2))) continue;
+    const precision = v / (seen.get(t) || v);
+    if (!exact && precision < MIN_PRECISION) { rejected.push(`${n} <- ${t} (${v} of ${seen.get(t)} appearances): a different person?`); continue; }
+    cand.push({n, t, v, exact, tok: clean(n).split(' ').length});
   }
   cand.sort((x, y) => y.v - x.v || y.tok - x.tok);
   const owner = new Map();                                   // link target -> card (the card that votes for it most; the more specific name wins a tie)
@@ -138,5 +147,5 @@ async function eachArticle(titles, fn) {
   const unmatched = names.filter(n => !accepted.has(n));
   const known = ['Srimanthudu', 'Baahubali: The Beginning', 'Magadheera', 'RRR (film)', 'Pushpa: The Rise', 'Arjun Reddy', 'Eega', 'Rangasthalam', 'Vikram (2022 film)', 'Mersal'];
   const sample = known.map(k => { const a = parsed.find(p => p.title === k || p.ft === k); if (!a) return `  ${k}: article not found`; const w = new Set(); a.links.forEach(t => { const c = owner.get(t); if (c) w.add(c.n); }); return `  ${a.title} (${a.year}): ${w.size ? [...w].join(', ') : 'no deck cards'} [${a.links.length} cast links]`; });
-  writeReport(['Cards matched (Wikipedia link names, votes):', ...[...accepted].map(([n, ts]) => `  ${n}: ${ts.slice(0, 3).join('; ')}`), '', 'Cards not matched (Wikipedia-only data is missing for these): ' + (unmatched.join(', ') || 'none'), '', 'Sample casts as read:', ...sample]);
+  writeReport(['Cards matched (Wikipedia link names, votes):', ...[...accepted].map(([n, ts]) => `  ${n}: ${ts.slice(0, 3).join('; ')}`), '', 'Names that fit a card but were left out:', ...(rejected.length ? rejected.map(r => '  ' + r) : ['  none']), '', 'Cards not matched (Wikipedia-only data is missing for these): ' + (unmatched.join(', ') || 'none'), '', 'Sample casts as read:', ...sample]);
 })().catch(e => { say('FAILED: ' + e.message); try { writeReport(['The import did not finish, so the deck was left as it was.']); } catch (_) {} process.exit(1); });
