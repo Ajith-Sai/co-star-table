@@ -1,0 +1,53 @@
+# Adds IMDb cast data to the deck. IMDb's free datasets are about 1.3 GB, too big for the web server, so this runs here instead.
+# It runs when tools/imdb-run.txt changes (edit that file to run it again) or from the Actions tab ("Run workflow").
+# IMDb data is for personal, non-commercial use: https://developer.imdb.com/non-commercial-datasets/
+name: IMDb import
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/imdb-run.txt']
+permissions:
+  contents: write
+jobs:
+  imdb:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Download IMDb datasets
+        run: |
+          mkdir -p "$RUNNER_TEMP/imdb"
+          for f in title.basics name.basics title.principals; do
+            curl -fsSL --retry 4 --retry-delay 5 -o "$RUNNER_TEMP/imdb/$f.tsv.gz" "https://datasets.imdbws.com/$f.tsv.gz"
+          done
+          ls -l "$RUNNER_TEMP/imdb"
+      - name: Match cards and write tools/imdb-films.txt
+        id: imp
+        continue-on-error: true
+        run: node --max-old-space-size=4096 tools/imdb-import.js "$RUNNER_TEMP/imdb"
+      - name: Rebuild the deck and run the engine test
+        id: build
+        if: steps.imp.outcome == 'success'
+        run: |
+          node tools/trim-deck.js
+          node tests/engine.test.js
+          touch "$RUNNER_TEMP/build-ok"
+      - name: Commit the results
+        if: always()
+        run: |
+          if [ ! -f "$RUNNER_TEMP/build-ok" ]; then
+            git checkout -- public/data 2>/dev/null || true
+            git ls-files --error-unmatch tools/imdb-films.txt >/dev/null 2>&1 || rm -f tools/imdb-films.txt
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A tools/imdb-films.txt tools/imdb-report.txt public/data
+          if git diff --cached --quiet; then echo "Nothing to commit"; else
+            git commit -m "IMDb import (automated)"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

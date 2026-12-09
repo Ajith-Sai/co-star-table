@@ -188,7 +188,7 @@ Vedalam|2015|3i27
 Vivegam|2017|3i13
 Viswasam|2019|3i2c
 Good Bad Ugly|2025|3i28
-Kaakha Kaakha (Gharshana)|2003|3j3q
+Kaakha Kaakha|2003|3j3q
 Ayutha Ezhuthu (Yuva)|2004|3j3p2e28
 Ghajini|2005|3j3r2c
 Singam (Yamudu)|2010|3j1807

@@ -47,7 +47,7 @@ Vivegam|2017|Ajith Kumar;Kajal Aggarwal
 Viswasam|2019|Ajith Kumar;Nayanthara
 Good Bad Ugly|2025|Ajith Kumar;Trisha
 # Suriya
-Kaakha Kaakha (Gharshana)|2003|Suriya;Jyothika
+Kaakha Kaakha|2003|Suriya;Jyothika
 Ayutha Ezhuthu (Yuva)|2004|Suriya;Madhavan;Siddharth;Trisha
 Ghajini|2005|Suriya;Asin;Nayanthara
 Singam (Yamudu)|2010|Suriya;Anushka Shetty;Prakash Raj
