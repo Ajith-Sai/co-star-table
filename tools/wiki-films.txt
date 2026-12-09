@@ -1,8 +1,8 @@
 '96|2018|Vijay Sethupathi;Trisha
 10 Endrathukulla|2015|Vikram;Samantha
 100% Love|2011|Naga Chaitanya;Tamannaah
-10th Class Diaries|2022|Srikanth;Srinivasa Reddy;Rohini
-118|2019|Kalyan Ram;Subbaraju;Prabhas
+10th Class Diaries|2022|Srinivasa Reddy;Rohini
+118|2019|Kalyan Ram;Subbaraju
 123|2002|Prabhu Deva;Jyothika
 12A Railway Colony|2025|Allari Naresh;Getup Srinu
 12B|2001|Simran;Jyothika
@@ -24,7 +24,7 @@ A1 Express|2021|Rao Ramesh;Murali Sharma;Sundeep Kishan;Posani;Priyadarshi;Raghu
 Aa Naluguru|2004|Rajendra Prasad;Kota Srinivasa Rao;Subhalekha Sudhakar;Raghu Babu;Annapoorna
 Aadanthe Ado Type|2003|Sivaji;Brahmanandam;Ali;Giri Babu;Chandra Mohan;Krishna Bhagavaan;M. S. Narayana;Ahuti Prasad;L. B. Sriram;Bhumika Chawla
 Aadavallu Meeku Johaarlu|2022|Rashmika Mandanna;Sharwanand
-Aadavari Matalaku Arthale Verule|2007|Venkatesh;Trisha;Srikanth;Kota Srinivasa Rao;Sunil
+Aadavari Matalaku Arthale Verule|2007|Venkatesh;Trisha;Kota Srinivasa Rao;Sunil
 Aadhavan|2009|Suriya;Nayanthara
 Aadhi|2002|Jr. NTR;Ahuti Prasad;Ali;L. B. Sriram;M. S. Narayana;Rajiv Kanakala;Venu Madhav;Raghu Babu
 Aadi Lakshmi|2006|Srikanth;Sudha;Ali;Raghu Babu
@@ -46,7 +46,7 @@ Aarya|2007|Madhavan;Prakash Raj
 Aasal|2010|Ajith Kumar;Pradeep Rawat;Sampath Raj
 Aatadista|2008|Nithiin;Kajal Aggarwal;Jayasudha;Venu Madhav
 Aatagallu|2018|Jagapathi Babu;Brahmanandam;Subbaraju;Satyam Rajesh
-Aata|2007|Siddharth;Ileana;Sarath Babu;Brahmanandam;Sunil;Jaya Prakash Reddy;Sayaji Shinde;Dharmavarapu Subramanyam;Prabhas
+Aata|2007|Siddharth;Ileana;Sarath Babu;Brahmanandam;Sunil;Jaya Prakash Reddy;Sayaji Shinde;Dharmavarapu Subramanyam
 Aathi|2006|Vijay;Trisha;Prakash Raj
 Aayiram Vilakku|2011|Sathyaraj;Suman
 Aayutha Ezhuthu|2004|Suriya;Madhavan;Siddharth;Trisha
@@ -136,7 +136,6 @@ Anumanaspadam|2007|Tanikella Bharani;Jaya Prakash Reddy;M. S. Narayana
 Apparao Driving School|2004|Rajendra Prasad;Suman;Jaya Prakash Reddy;Brahmanandam;Raghu Babu;M. S. Narayana;Annapoorna
 Appudappudu|2003|Jayasudha;Kaikala Satyanarayana;Sudha;Giri Babu;Ali;M. S. Narayana;L. B. Sriram
 April Fool|2014|Jagapathi Babu;Bhumika Chawla
-April Maadhathil|2002|Srikanth;Sneha
 Aranmanai 2|2016|Siddharth;Trisha;Hansika Motwani
 Aravinda Sametha Veera Raghava|2018|Jr. NTR;Pooja Hegde;Jagapathi Babu;Sunil;Rao Ramesh;Subhalekha Sudhakar;Naresh;Brahmaji;Srinivasa Reddy
 Ari: My Name Is Nobody|2025|Subhalekha Sudhakar;Anasuya;Suman;Srinivasa Reddy
@@ -175,20 +174,18 @@ Baadshah|2013|Jr. NTR;Kajal Aggarwal;Navdeep;Brahmanandam
 Baahubali 2: The Conclusion|2017|Prabhas;Rana Daggubati;Anushka Shetty;Tamannaah;Ramya Krishna;Sathyaraj;Subbaraju
 Baahubali: The Beginning|2015|Prabhas;Rana Daggubati;Anushka Shetty;Tamannaah;Sathyaraj;Ramya Krishna
 Baahubali: The Epic|2025|Prabhas;Rana Daggubati;Anushka Shetty;Tamannaah;Ramya Krishna;Sathyaraj;Subbaraju
-Baava|2010|Siddharth;Rajendra Prasad;Brahmanandam;Ali;Tanikella Bharani;Ahuti Prasad;Raghu Babu;Srinivasa Reddy;Satyam Rajesh;Prabhas
-Babu Bangaram|2016|Venkatesh;Nayanthara;Sampath Raj;Posani;Brahmanandam;Murali Sharma;Vennela Kishore;Brahmaji;Prudhvi Raj;Raghu Babu;Prabhas
+Baava|2010|Siddharth;Rajendra Prasad;Brahmanandam;Ali;Tanikella Bharani;Ahuti Prasad;Raghu Babu;Srinivasa Reddy;Satyam Rajesh
+Babu Bangaram|2016|Venkatesh;Nayanthara;Sampath Raj;Posani;Brahmanandam;Murali Sharma;Vennela Kishore;Brahmaji;Prudhvi Raj;Raghu Babu
 Bachi|2000|Jagapathi Babu;Prakash Raj;Kota Srinivasa Rao;Ali;Dharmavarapu Subramanyam;Prudhvi Raj
 Badrinath|2011|Allu Arjun;Tamannaah;Prakash Raj
 Badri|2000|Pawan Kalyan;Prakash Raj;Kota Srinivasa Rao;Brahmanandam;Ali;M. S. Narayana
 Badri|2001|Vijay;Bhumika Chawla
-Bagheera|2023|Prabhu Deva;Srikanth
 Bahumati|2007|Ali;Kota Srinivasa Rao;Dharmavarapu Subramanyam;Giri Babu;Brahmanandam;Sunil;M. S. Narayana
 Bairavaa|2017|Vijay;Keerthy Suresh;Jagapathi Babu
 Baladoor|2008|Ravi Teja;Anushka Shetty
 Balakrishnudu|2017|Ramya Krishna;Ajay;Kota Srinivasa Rao;Vennela Kishore;Raghu Babu;Srinivasa Reddy;Ravi Varma
 Balupu|2013|Ravi Teja;Shruti Haasan;Prakash Raj
 Balu|2005|Pawan Kalyan;Shriya Saran;Brahmanandam;Jayasudha;Sunil;Suman;M. S. Narayana;Tanikella Bharani;Dharmavarapu Subramanyam
-Bambara Kannaley|2005|Srikanth;Aarthi Aggarwal
 Bangalore Naatkal|2016|Rana Daggubati;Prakash Raj;Samantha
 Bangarraju|2022|Naga Chaitanya;Ramya Krishna;Nagarjuna;Sampath Raj;Rao Ramesh;Brahmaji;Vennela Kishore;Nagendra Babu;Gundu Sudarshan
 Bangaru Babu|2009|Jagapathi Babu;Sayaji Shinde;Sonu Sood;Jayasudha;Jaya Prakash Reddy;Dharmavarapu Subramanyam;M. S. Narayana;L. B. Sriram;Gundu Sudarshan;Sudha;Hema
@@ -198,7 +195,7 @@ Beeruva|2015|Sundeep Kishan;Mukesh Rishi;Naresh;Ajay
 Bejawada|2011|Naga Chaitanya;Amala Paul
 Bendu Apparao R.M.P|2009|Allari Naresh;Krishna Bhagavaan;Ahuti Prasad;Raghu Babu;L. B. Sriram;Dharmavarapu Subramanyam;Telangana Shakuntala;Srinivasa Reddy;Ali
 Bengal Tiger|2015|Ravi Teja;Tamannaah
-Bhaagamathie|2018|Anushka Shetty;Murali Sharma;Prabhas
+Bhaagamathie|2018|Anushka Shetty;Murali Sharma
 Bhadrachalam|2001|Srihari;Kota Srinivasa Rao;Brahmanandam;M. S. Narayana
 Bhagavanth Kesari|2023|Balakrishna;Kajal Aggarwal
 Bhageeratha|2005|Ravi Teja;Shriya Saran;Prakash Raj
@@ -236,14 +233,13 @@ Bommana Brothers Chandana Sisters|2008|Allari Naresh;Krishna Bhagavaan;Kota Srin
 Bommarillu|2006|Genelia;Prakash Raj;Siddharth;Jayasudha;Kota Srinivasa Rao;Sunil;Dharmavarapu Subramanyam;Ravi Varma;Brahmanandam;Tanikella Bharani
 Boni|2009|Sumanth;Jaya Prakash Reddy;Sudha;Tanikella Bharani;Chandra Mohan;Ahuti Prasad;Satyam Rajesh;Naresh;Venu Madhav
 Bootcut Balaraju|2024|Sunil;Vennela Kishore;Brahmaji
-Bose|2004|Srikanth;Sneha
 Boss|2006|Nagarjuna;Nayanthara;Sayaji Shinde;Brahmanandam;Sunil;Ali;Dharmavarapu Subramanyam;Giri Babu;Chandra Mohan;Tanikella Bharani;M. S. Narayana;Venu Madhav;Raghu Babu;Hema;Shriya Saran
 Boys|2003|Siddharth;Genelia
 Brahma Anandam|2025|Brahmanandam;Vennela Kishore
 Brahmanandam Drama Company|2008|Sivaji;Brahmanandam;Kamalinee Mukherjee
 Brahmi Gadi Katha|2011|Varun Sandesh;Brahmanandam
 Brahmotsavam|2016|Mahesh Babu;Samantha;Kajal Aggarwal
-Brindavanam|2010|Jr. NTR;Kajal Aggarwal;Samantha;Prakash Raj;Srihari;Kota Srinivasa Rao;Mukesh Rishi;Pragathi;Ajay;Tanikella Bharani;Brahmanandam;Hema;Venu Madhav;Brahmaji;Ahuti Prasad;Raghu Babu;Prabhas
+Brindavanam|2010|Jr. NTR;Kajal Aggarwal;Samantha;Prakash Raj;Srihari;Kota Srinivasa Rao;Mukesh Rishi;Pragathi;Ajay;Tanikella Bharani;Brahmanandam;Hema;Venu Madhav;Brahmaji;Ahuti Prasad;Raghu Babu
 Brother of Bommali|2014|Allari Naresh;Brahmanandam;Ali;Vennela Kishore;Srinivasa Reddy;Jaya Prakash Reddy
 Bruce Lee: The Fighter|2015|Ram Charan;Rakul Preet Singh;Sampath Raj
 Budget Padmanabham|2001|Jagapathi Babu;Ramya Krishna;Ravi Teja
@@ -279,7 +275,7 @@ Chinnodu|2006|Sumanth;Charmy Kaur;Rahul Dev;Chandra Mohan;Rajiv Kanakala;Brahman
 Chintakayala Ravi|2008|Venkatesh;Anushka Shetty;Giri Babu;Chandra Mohan;Brahmanandam;Sunil;Ali;Dharmavarapu Subramanyam;M. S. Narayana;Venu Madhav;Raghu Babu;Ajay;Srinivasa Reddy;Satyam Rajesh;Pragathi;Prakash Raj;Rajiv Kanakala;Jr. NTR
 Chiranjeevulu|2001|Ravi Teja;Sivaji;Brahmaji
 Chirutha|2007|Ram Charan;Prakash Raj;Ashish Vidyarthi;Tanikella Bharani;Sayaji Shinde;Raghu Babu;Brahmanandam;Ali;Dharmavarapu Subramanyam;M. S. Narayana;Venu Madhav;Srinivasa Reddy;Pragathi;Satyam Rajesh
-Chitralahari|2019|Sunil;Vennela Kishore;Posani;Brahmaji;Rao Ramesh;Prabhas
+Chitralahari|2019|Sunil;Vennela Kishore;Posani;Brahmaji;Rao Ramesh
 Choosoddaam Randi|2000|Jagapathi Babu;Srikanth;Kota Srinivasa Rao;Brahmanandam;Ali;M. S. Narayana;Tanikella Bharani;Giri Babu;Annapoorna
 Chor Bazaar|2022|Subbaraju;Sunil
 Chukkalanti Ammayi Chakkanaina Abbayi|2013|Tarun Kumar;Dharmavarapu Subramanyam
@@ -319,7 +315,7 @@ Deiva Thirumagal|2011|Vikram;Anushka Shetty;Amala Paul
 Denikaina Ready|2012|Vishnu Manchu;Hansika Motwani;Brahmanandam;Suman;Kota Srinivasa Rao;Dharmavarapu Subramanyam;Vennela Kishore;M. S. Narayana;Subbaraju;Pragathi;Satyam Rajesh;Raghu Babu;L. B. Sriram;Prabhas
 Desamuduru|2007|Allu Arjun;Hansika Motwani
 Devadasu|2006|Ram Pothineni;Ileana;Sayaji Shinde
-Devadas|2018|Nagarjuna;Rashmika Mandanna;Nani;Naresh;Murali Sharma;Rao Ramesh;Vennela Kishore;Prabhas;Satya
+Devadas|2018|Nagarjuna;Rashmika Mandanna;Nani;Naresh;Murali Sharma;Rao Ramesh;Vennela Kishore;Satya
 Devara: Part 1|2024|Jr. NTR;Prakash Raj;Srikanth
 Devaraya|2012|Srikanth;Jaya Prakash Reddy;M. S. Narayana
 Devi 2|2019|Prabhu Deva;Tamannaah
@@ -330,7 +326,7 @@ Devudu Chesina Manushulu|2012|Ravi Teja;Ileana;Prakash Raj
 Devullu|2000|Suman;Srikanth;Rajendra Prasad;Ali;M. S. Narayana;Tanikella Bharani;Prudhvi Raj;Ramya Krishna
 Dev|2019|Karthi;Rakul Preet Singh;Prakash Raj;Ramya Krishna
 Deyyam|2021|Ahuti Prasad;Tanikella Bharani
-Dhada|2011|Naga Chaitanya;Kajal Aggarwal;Srikanth;Brahmanandam;Ashish Vidyarthi;Rahul Dev;Mukesh Rishi;Venu Madhav;Tanikella Bharani
+Dhada|2011|Naga Chaitanya;Kajal Aggarwal;Brahmanandam;Ashish Vidyarthi;Rahul Dev;Mukesh Rishi;Venu Madhav;Tanikella Bharani
 Dham|2003|Jagapathi Babu;Brahmanandam;Ali;Venu Madhav
 Dhana 51|2005|Sumanth;Tanikella Bharani;Dharmavarapu Subramanyam;Ali
 Dhanalakshmi I Love You|2002|Allari Naresh;Naresh
@@ -342,7 +338,7 @@ Dhill|2001|Vikram;Ashish Vidyarthi
 Dhool|2003|Vikram;Jyothika
 Dhruva|2016|Ram Charan;Rakul Preet Singh;Navdeep;Posani;Sayaji Shinde
 Diary|2009|Sivaji;Shraddha Das
-Dictator|2016|Balakrishna;Suman;Sayaji Shinde;Vennela Kishore;Rajiv Kanakala;Raghu Babu;Prudhvi Raj;Posani;Ajay;Prabhas;Hema;Ravi Varma;Gundu Sudarshan;Shraddha Das
+Dictator|2016|Balakrishna;Suman;Sayaji Shinde;Vennela Kishore;Rajiv Kanakala;Raghu Babu;Prudhvi Raj;Posani;Ajay;Hema;Ravi Varma;Gundu Sudarshan;Shraddha Das
 Dil|2003|Nithiin;Prakash Raj;Sudha;M. S. Narayana;L. B. Sriram;Venu Madhav;Raghu Babu;Ahuti Prasad
 Disco|2012|Ashish Vidyarthi;M. S. Narayana;Ali;Raghu Babu;Prudhvi Raj
 Don Seenu|2010|Ravi Teja;Shriya Saran;Srihari;Sayaji Shinde
@@ -363,7 +359,7 @@ Dynamite|2015|Vishnu Manchu;J. D. Chakravarthy
 Eagle|2024|Ravi Teja;Navdeep;Srinivasa Reddy
 Eduruleni Manishi|2001|Nagarjuna;Kaikala Satyanarayana;Kota Srinivasa Rao;Brahmanandam;Ali;Chandra Mohan;Venu Madhav;L. B. Sriram;Sudha
 Ee Maaya Peremito|2018|Rajendra Prasad;Murali Sharma;Posani;Satyam Rajesh
-Eedo Rakam Aado Rakam|2016|Vishnu Manchu;Rajendra Prasad;Posani;Sunil;Vennela Kishore;Prabhas;Hema
+Eedo Rakam Aado Rakam|2016|Vishnu Manchu;Rajendra Prasad;Posani;Sunil;Vennela Kishore;Hema
 Eega|2012|Nani;Samantha
 Eeswar|2002|Prabhas;Brahmanandam
 Ek Mini Katha|2021|Shraddha Das;Brahmaji;Posani
@@ -373,17 +369,17 @@ Endukante Premanta|2012|Ram Pothineni;Tamannaah
 Enemy|2021|Vishal;Prakash Raj
 Engeyum Kadhal|2011|Hansika Motwani;Suman;Prakash Raj;Prabhu Deva
 Ennavalle|2001|Madhavan;Sneha
-Entha Manchivaadavuraa|2020|Kalyan Ram;Naresh;Sarath Babu;Vennela Kishore;Tanikella Bharani;Prabhas;Subhalekha Sudhakar;Ravi Varma
+Entha Manchivaadavuraa|2020|Kalyan Ram;Naresh;Sarath Babu;Vennela Kishore;Tanikella Bharani;Subhalekha Sudhakar;Ravi Varma
 Evadi Gola Vaadidhi|2005|Brahmanandam;Dharmavarapu Subramanyam;Jaya Prakash Reddy;Ali;Krishna Bhagavaan;L. B. Sriram;Telangana Shakuntala
 Evandoi Srivaru|2006|Srikanth;Sneha;Sarath Babu;Krishna Bhagavaan;Chandra Mohan;Sunil;Prudhvi Raj;Venu Madhav;Sudha;M. S. Narayana;Dharmavarapu Subramanyam;Hema
-Express Raja|2016|Sharwanand;Prabhas;Brahmaji;Posani;Sathyaraj
+Express Raja|2016|Sharwanand;Brahmaji;Posani;Sathyaraj
 Extra Ordinary Man|2023|Nithiin;Rao Ramesh;Rohini;Brahmanandam;Sampath Raj;Brahmaji;Ajay;Suman;Giri Babu;Chandra Mohan;Ravi Varma;Prudhvi Raj
 E|2006|Nayanthara;Ashish Vidyarthi
 F2: Fun and Frustration|2019|Venkatesh;Varun Tej;Tamannaah
 F3|2022|Venkatesh;Varun Tej;Tamannaah
 Family Circus|2001|Jagapathi Babu;Rajendra Prasad;Kota Srinivasa Rao;Brahmanandam;M. S. Narayana;Sunil;Tanikella Bharani;Dharmavarapu Subramanyam;Giri Babu;Gundu Sudarshan
 Fidaa|2017|Varun Tej;Sai Pallavi;Satyam Rajesh
-First Day First Show|2022|Tanikella Bharani;Vennela Kishore;Srinivasa Reddy;Prabhas
+First Day First Show|2022|Tanikella Bharani;Vennela Kishore;Srinivasa Reddy
 Fitting Master|2009|Allari Naresh;Sayaji Shinde
 Fools|2003|Giri Babu;Kaikala Satyanarayana;Chandra Mohan;Brahmanandam;L. B. Sriram;Jayasudha
 Friends|2001|Vijay;Suriya
@@ -427,7 +423,7 @@ Gopala Gopala|2015|Venkatesh;Pawan Kalyan;Shriya Saran;Posani;Brahmanandam;Ashis
 Gopi – Goda Meeda Pilli|2006|Allari Naresh;Jagapathi Babu;Brahmanandam;Ali;Sunil;Venu Madhav;Tanikella Bharani;Gundu Sudarshan;Hema
 Goppinti Alludu|2000|Balakrishna;Simran;Kaikala Satyanarayana;Kota Srinivasa Rao;Tanikella Bharani;Jaya Prakash Reddy;Ahuti Prasad;L. B. Sriram;Sudha;Hema
 Gorintaku|2008|Aarthi Aggarwal;Telangana Shakuntala;Chandra Mohan;Venu Madhav;Brahmaji
-Gossip|2026|Prudhvi Raj;Ravi Varma
+Gossip|2026|Ravi Varma;Prudhvi Raj
 Goutham Nanda|2017|Gopichand;Hansika Motwani;Mukesh Rishi;Chandra Mohan;Ajay;Vennela Kishore;Sudha;Tanikella Bharani;Annapoorna;Jaya Prakash Reddy
 Govindudu Andarivadele|2014|Ram Charan;Kajal Aggarwal;Srikanth;Kamalinee Mukherjee;Prakash Raj
 Gowri|2004|Sumanth;Charmy Kaur;Brahmanandam;Naresh;Sharwanand;Ahuti Prasad;Tanikella Bharani;Venu Madhav;Srinivasa Reddy;Raghu Babu
@@ -460,7 +456,7 @@ Holi|2002|Uday Kiran;Brahmanandam;Sunil;L. B. Sriram;Sudha;Jaya Prakash Reddy;Gi
 Homam|2008|Jagapathi Babu;J. D. Chakravarthy;Pradeep Rawat;Ahuti Prasad;M. S. Narayana;Brahmaji
 Honeymoon Express|2024|Tanikella Bharani;Ali;Ravi Varma
 Hungama|2005|Ali;Venu Madhav;Kota Srinivasa Rao;Tanikella Bharani;Brahmanandam;M. S. Narayana;Dharmavarapu Subramanyam;Sunil;Raghu Babu
-Hyper|2016|Ram Pothineni;Sathyaraj;Rao Ramesh;Murali Sharma;Naresh;Sayaji Shinde;Suman;Posani;Brahmaji;Hema;Annapoorna;Prabhas;Chandra Mohan;Jaya Prakash Reddy;Satyam Rajesh
+Hyper|2016|Ram Pothineni;Sathyaraj;Rao Ramesh;Murali Sharma;Naresh;Sayaji Shinde;Suman;Posani;Brahmaji;Hema;Annapoorna;Chandra Mohan;Jaya Prakash Reddy;Satyam Rajesh
 ISmart Shankar|2019|Ram Pothineni;Sayaji Shinde;Ashish Vidyarthi;Getup Srinu
 Ichata Vahanamulu Niluparadu|2021|Vennela Kishore;Priyadarshi
 Iddarammayilatho|2013|Allu Arjun;Amala Paul;Brahmanandam;Ali;Pragathi;Tanikella Bharani;Subbaraju;Rao Ramesh;Srinivasa Reddy
@@ -499,7 +495,7 @@ Jailer 2|2026|Rajinikanth;Ramya Krishna
 Jailer|2023|Rajinikanth;Ramya Krishna;Tamannaah;Sunil
 Jai|2004|Navdeep;Tanikella Bharani;Venu Madhav
 Jalsa|2008|Pawan Kalyan;Ileana;Mukesh Rishi;Prakash Raj;Brahmanandam;Ali;Sunil;Tanikella Bharani;Sivaji;Dharmavarapu Subramanyam;Ravi Varma;Satyam Rajesh;Mahesh Babu
-James Bond|2015|Allari Naresh;Ashish Vidyarthi;Chandra Mohan;Krishna Bhagavaan;Hema;Posani;Jaya Prakash Reddy;Raghu Babu;Prabhas;Satya
+James Bond|2015|Allari Naresh;Ashish Vidyarthi;Chandra Mohan;Krishna Bhagavaan;Hema;Posani;Jaya Prakash Reddy;Raghu Babu;Satya
 Jana Nayagan|2026|Vijay;Pooja Hegde
 Janaka Aithe Ganaka|2024|Vennela Kishore;Rajendra Prasad;Murali Sharma
 Janatha Garage|2016|Jr. NTR;Samantha;Nithya Menen
@@ -509,7 +505,7 @@ Jathi Ratnalu|2021|Priyadarshi;Murali Sharma;Brahmanandam;Vennela Kishore;Brahma
 Jawaan|2017|Subbaraju;Kota Srinivasa Rao;Nagendra Babu;Satyam Rajesh
 Jaya Janaki Nayaka|2017|Rakul Preet Singh;Jagapathi Babu;Suman
 Jayam Manadera|2000|Venkatesh;Jaya Prakash Reddy;Brahmanandam;Ali;Tanikella Bharani;M. S. Narayana;L. B. Sriram;Ahuti Prasad;Hema
-Jayammu Nischayammu Raa|2016|Srinivasa Reddy;Ravi Varma;Posani;Krishna Bhagavaan;Prabhas
+Jayammu Nischayammu Raa|2016|Srinivasa Reddy;Ravi Varma;Posani;Krishna Bhagavaan
 Jayam|2002|Nithiin;Gopichand;Dharmavarapu Subramanyam
 Jayannth & the Jingo Pen|2026|Tanikella Bharani;Satyam Rajesh
 Jayeebhava|2009|Kalyan Ram;Hansika Motwani;Mukesh Rishi;Venu Madhav;Jaya Prakash Reddy;Ashish Vidyarthi;Ali;Brahmanandam;Raghu Babu;Sudha;Pragathi;Hema
@@ -518,7 +514,7 @@ Jhummandi Naadam|2010|Manoj Manchu;Taapsee Pannu;Mohan Babu;Suman
 Jigel|2025|Posani;Sayaji Shinde;Raghu Babu
 Jilebi|2023|Rajendra Prasad;Murali Sharma
 Jilla|2014|Vijay;Kajal Aggarwal
-Jil|2015|Gopichand;Posani;Brahmaji;Prabhas
+Jil|2015|Gopichand;Posani;Brahmaji
 Ji|2005|Ajith Kumar;Trisha
 Jodi|2019|Vennela Kishore;Naresh;Satya
 John Apparao 40 Plus|2008|Krishna Bhagavaan;Simran;Sayaji Shinde;Venu Madhav;Ali;Jaya Prakash Reddy;Raghu Babu;Satyam Rajesh;Prudhvi Raj
@@ -553,24 +549,23 @@ Kamli|2006|Tanikella Bharani;L. B. Sriram
 Kanchana 2|2015|Taapsee Pannu;Nithya Menen
 Kanchanamala Cable TV|2005|Srikanth;Tanikella Bharani;Kaikala Satyanarayana;Sunil;Krishna Bhagavaan;M. S. Narayana;Raghu Babu;Brahmanandam;Ali;Venu Madhav
 Kandireega|2011|Ram Pothineni;Hansika Motwani;Sonu Sood;Giri Babu;Chandra Mohan;Jaya Prakash Reddy;Sudha;M. S. Narayana;Dharmavarapu Subramanyam;Srinivasa Reddy;Raghu Babu;Pragathi;Hema;Brahmaji;Brahmanandam
-Kannai Nambathey|2023|Srikanth;Bhumika Chawla
 Kannappa|2025|Vishnu Manchu;Mohan Babu
 Kannathil Muthamittal|2002|Madhavan;Simran
 Kanthaswamy|2009|Vikram;Shriya Saran
-Kantri|2008|Jr. NTR;Hansika Motwani;Prakash Raj;Ashish Vidyarthi;Kota Srinivasa Rao;Mukesh Rishi;Sayaji Shinde;Brahmanandam;Ali;Sunil;Murali Sharma;Subbaraju;Brahmaji;Raghu Babu;Jaya Prakash Reddy;Prudhvi Raj;Srinivasa Reddy;Prabhas;M. S. Narayana;Hema
+Kantri|2008|Jr. NTR;Hansika Motwani;Prakash Raj;Ashish Vidyarthi;Kota Srinivasa Rao;Mukesh Rishi;Sayaji Shinde;Brahmanandam;Ali;Sunil;Murali Sharma;Subbaraju;Brahmaji;Raghu Babu;Jaya Prakash Reddy;Prudhvi Raj;Srinivasa Reddy;M. S. Narayana;Hema
 Karthikeya|2014|Tanikella Bharani;Rao Ramesh;Satya
 Karuppu|2026|Suriya;Trisha
 Kasada Tabara|2021|Sundeep Kishan;Sampath Raj
 Kasko|2009|Pradeep Rawat;Brahmanandam;Jaya Prakash Reddy;Satyam Rajesh;Srinivasa Reddy;M. S. Narayana;Raghu Babu
 Katamarayudu|2017|Pawan Kalyan;Shruti Haasan
 Katha Screenplay Darsakatvam Appalaraju|2011|Sunil;Brahmanandam
-Kathai Thiraikathai Vasanam Iyakkam|2014|Amala Paul;Prakash Raj;Srikanth;Taapsee Pannu;Vijay Sethupathi;Vishal
+Kathai Thiraikathai Vasanam Iyakkam|2014|Amala Paul;Prakash Raj;Taapsee Pannu;Vijay Sethupathi;Vishal
 Kathanam|2019|Anasuya;Vennela Kishore
 Kathanayakudu|2008|Rajinikanth;Jagapathi Babu
 Katha|2009|Genelia;Prakash Raj;Raghu Babu
 Kaththi Sandai|2016|Vishal;Tamannaah;Jagapathi Babu
 Kaththi|2014|Vijay;Samantha
-Kavacham|2018|Kajal Aggarwal;Posani;Mukesh Rishi;Satyam Rajesh;Ajay;Prabhas
+Kavacham|2018|Kajal Aggarwal;Posani;Mukesh Rishi;Satyam Rajesh;Ajay
 Kavya's Diary|2009|Charmy Kaur;Satyam Rajesh
 Kedi|2006|Tamannaah;Ileana
 Kedi|2010|Nagarjuna;Sayaji Shinde;Brahmanandam;Sunil;Tanikella Bharani;Anushka Shetty
@@ -598,14 +593,14 @@ Kondaveeti Simhasanam|2002|Mohan Babu;Annapoorna;Telangana Shakuntala;Kota Srini
 Konda|2022|L. B. Sriram;Prudhvi Raj
 Korean Kanakaraju|2026|Varun Tej;Satya;Sunil
 Kota Bommali PS|2023|Srikanth;Murali Sharma
-Kotha Janta|2014|Posani;Rao Ramesh;Rohini;Ahuti Prasad;Prabhas;Satyam Rajesh
+Kotha Janta|2014|Posani;Rao Ramesh;Rohini;Ahuti Prasad;Satyam Rajesh
 Kousalya Supraja Rama|2008|Srikanth;Kota Srinivasa Rao;Sivaji;Tanikella Bharani;Brahmanandam;Dharmavarapu Subramanyam;Ali;Krishna Bhagavaan;Venu Madhav;L. B. Sriram;Raghu Babu;Hema
 Kovilpatti Veeralakshmi|2003|Simran;Sonu Sood
 Krack|2021|Ravi Teja;Shruti Haasan;Samuthirakani
-Krishna Gaadi Veera Prema Gaadha|2016|Nani;Sampath Raj;Murali Sharma;Brahmaji;Satyam Rajesh;Prabhas;Annapoorna
+Krishna Gaadi Veera Prema Gaadha|2016|Nani;Sampath Raj;Murali Sharma;Brahmaji;Satyam Rajesh;Annapoorna
 Krishna Rama|2023|Rajendra Prasad;Ravi Varma
 Krishnam Vande Jagadgurum|2012|Rana Daggubati;Nayanthara;Murali Sharma;Kota Srinivasa Rao;L. B. Sriram;Annapoorna;Raghu Babu;Satyam Rajesh;Hema;Brahmanandam;Posani;Venkatesh
-Krishnarjuna Yudham|2018|Nani;Brahmaji;Prabhas
+Krishnarjuna Yudham|2018|Nani;Brahmaji
 Krishnarjuna|2008|Nagarjuna;Vishnu Manchu
 Krishna|2008|Ravi Teja;Trisha
 Kshanam|2016|Anasuya;Vennela Kishore;Satyam Rajesh
@@ -637,7 +632,7 @@ Leela Mahal Centre|2004|Suman;Brahmanandam;Dharmavarapu Subramanyam;Raghu Babu;M
 Legend|2014|Balakrishna;Jagapathi Babu
 Leo|2023|Vijay;Trisha
 Lesa Lesa|2003|Trisha;Madhavan
-Lie|2017|Nithiin;Srikanth;Ajay;Prudhvi Raj;Brahmaji;Rajiv Kanakala
+Lie|2017|Nithiin;Ajay;Prudhvi Raj;Brahmaji;Rajiv Kanakala
 Life Is Beautiful|2012|Shriya Saran;Vijay Deverakonda
 Liger|2022|Ramya Krishna;Vijay Deverakonda
 Lingaa|2014|Rajinikanth;Anushka Shetty;Jagapathi Babu
@@ -648,7 +643,7 @@ Love Story|2021|Naga Chaitanya;Sai Pallavi
 Love Today|2004|Uday Kiran;Sunil;Srinivasa Reddy;Tanikella Bharani
 Luckunnodu|2017|Vishnu Manchu;Hansika Motwani
 M. Kumaran Son of Mahalakshmi|2004|Asin;Prakash Raj
-MLA|2018|Kalyan Ram;Kajal Aggarwal;Jaya Prakash Reddy;Brahmanandam;Posani;Vennela Kishore;Prabhas;Ajay;Samuthirakani
+MLA|2018|Kalyan Ram;Kajal Aggarwal;Jaya Prakash Reddy;Brahmanandam;Posani;Vennela Kishore;Ajay;Samuthirakani
 Maa Alludu Very Good|2003|Rajendra Prasad;Allari Naresh;Ramya Krishna;Brahmanandam;M. S. Narayana;L. B. Sriram;Krishna Bhagavaan;Raghu Babu
 Maa Annayya|2000|Brahmaji;Sudha;Chandra Mohan
 Maa Nanna Chiranjeevi|2010|Jagapathi Babu;Brahmanandam;Ali;M. S. Narayana;Jaya Prakash Reddy;Satyam Rajesh;Gundu Sudarshan;Telangana Shakuntala
@@ -658,12 +653,12 @@ Maa Ramudu Andarivadu|2026|Suman;Tanikella Bharani
 Maari 2|2018|Dhanush;Sai Pallavi
 Maasi|2012|Kota Srinivasa Rao;Pradeep Rawat;Telangana Shakuntala
 Maattrraan|2012|Suriya;Kajal Aggarwal
+Maayavi|2005|Suriya;Jyothika
 Madhumasam|2007|Sumanth;Sneha;Sudha;Giri Babu;Naresh;Ahuti Prasad;Venu Madhav;Dharmavarapu Subramanyam;L. B. Sriram
-Madhumati|2013|Telangana Shakuntala;Prabhas
 Madhu|2006|Priyamani;Ashish Vidyarthi
 Madhyanam Hathya|2004|J. D. Chakravarthy;Brahmaji
 Maestro|2021|Tamannaah;Nithiin
-Magadheera|2009|Ram Charan;Kajal Aggarwal;Srihari;Chiranjeevi;Prabhas
+Magadheera|2009|Ram Charan;Kajal Aggarwal;Srihari;Chiranjeevi
 Magalir Mattum|2017|Jyothika;Madhavan
 Magizhchi|2010|Prakash Raj;Sampath Raj
 Maha Samudram|2021|Siddharth;Sharwanand
@@ -674,7 +669,6 @@ Mahanubhavudu|2017|Sharwanand;Vennela Kishore;Raghu Babu
 Maharathi|2007|Balakrishna;Sneha;Pradeep Rawat;Jaya Prakash Reddy;Naresh;Venu Madhav;Ali;Satyam Rajesh;Srinivasa Reddy
 Maharshi|2019|Mahesh Babu;Allari Naresh;Pooja Hegde
 Mahatma|2009|Srikanth;Brahmanandam;Jaya Prakash Reddy;Ahuti Prasad
-Maha|2022|Hansika Motwani;Srikanth
 Maisamma IPS|2007|Sayaji Shinde;Pradeep Rawat;Raghu Babu;M. S. Narayana;L. B. Sriram
 Majaa|2005|Vikram;Asin
 Majili|2019|Naga Chaitanya;Samantha;Subbaraju;Rao Ramesh;Posani
@@ -692,7 +686,6 @@ Mana Shankara Vara Prasad Garu|2026|Chiranjeevi;Venkatesh;Nayanthara
 Manamantha|2016|Chandra Mohan;Brahmanandam;Vennela Kishore;L. B. Sriram;Brahmaji
 Manam|2014|Nagarjuna;Naga Chaitanya;Samantha;Shriya Saran;Brahmanandam;Ali;M. S. Narayana;Jaya Prakash Reddy;Posani;Srinivasa Reddy
 Manasantha Nuvve|2001|Uday Kiran;Chandra Mohan;Tanikella Bharani;Sunil;Sudha
-Manasellam|2003|Srikanth;Trisha
 Manasu Paddanu Kaani|2000|Ramya Krishna;Brahmanandam;Nagendra Babu;Tanikella Bharani;Ali;M. S. Narayana
 Manasuku Nachindi|2018|Sundeep Kishan;Priyadarshi;Mahesh Babu
 Manithan|2016|Prakash Raj;Hansika Motwani
@@ -728,7 +721,6 @@ Michael|2023|Sundeep Kishan;Vijay Sethupathi;Varun Sandesh
 Middle Class Abbayi|2017|Nani;Sai Pallavi;Bhumika Chawla;Naresh;Priyadarshi;Posani;Vennela Kishore;Subhalekha Sudhakar
 Mirai|2025|Manoj Manchu;Jagapathi Babu;Shriya Saran
 Mirapakay|2011|Ravi Teja;Prakash Raj
-Mirchi Lanti Kurradu|2015|Rao Ramesh;Prabhas
 Mirchi|2013|Prabhas;Anushka Shetty
 Miss India|2020|Keerthy Suresh;Jagapathi Babu;Rajendra Prasad;Naresh
 Missamma|2003|Bhumika Chawla;Sivaji
@@ -770,7 +762,7 @@ Naa Ishtam|2012|Rana Daggubati;Genelia
 Naa Nuvve|2018|Kalyan Ram;Tamannaah;Vennela Kishore
 Naa Oopiri|2005|Sudha;M. S. Narayana
 Naa Rakumarudu|2014|M. S. Narayana;Krishna Bhagavaan;Gundu Sudarshan
-Naa Saami Ranga|2024|Nagarjuna;Allari Naresh;Rao Ramesh;Prabhas
+Naa Saami Ranga|2024|Nagarjuna;Allari Naresh;Rao Ramesh
 Naaga|2003|Jr. NTR;Sunil;Tanikella Bharani;Sudha;Srinivasa Reddy;Venu Madhav;L. B. Sriram;M. S. Narayana;Anasuya
 Naan Mahaan Alla|2010|Karthi;Kajal Aggarwal
 Naandhi|2021|Allari Naresh;Priyadarshi
@@ -781,8 +773,8 @@ Nagaram|2008|Srikanth;Jagapathi Babu;Pradeep Rawat;Brahmanandam;Ali;Ajay;Jaya Pr
 Nagavalli|2010|Venkatesh;Anushka Shetty
 Nakshatram|2017|Sundeep Kishan;Prakash Raj;J. D. Chakravarthy;Raghu Babu;Brahmaji;Shriya Saran
 Namo Venkatesa|2010|Venkatesh;Trisha;Brahmanandam;Mukesh Rishi;Kota Srinivasa Rao;Giri Babu;Chandra Mohan;Telangana Shakuntala;Jaya Prakash Reddy;Subbaraju;Ali;M. S. Narayana;Dharmavarapu Subramanyam;Srinivasa Reddy;Sudha;Pragathi;Raghu Babu;Prudhvi Raj
-Nanban|2012|Vijay;Srikanth;Ileana;Sathyaraj
-Nandeeswarudu|2012|Jagapathi Babu;Suman;Ajay;Rajiv Kanakala;Prabhas
+Nanban|2012|Vijay;Ileana;Sathyaraj
+Nandeeswarudu|2012|Jagapathi Babu;Suman;Ajay;Rajiv Kanakala
 Nani's Gang Leader|2019|Nani;Vennela Kishore;Priyadarshi;Satya;Getup Srinu
 Nannaku Prematho|2016|Jr. NTR;Jagapathi Babu;Rajendra Prasad;Rakul Preet Singh;Rajiv Kanakala;Ashish Vidyarthi;Vennela Kishore
 Narappa|2021|Venkatesh;Priyamani
@@ -802,7 +794,7 @@ Neeli Megha Shyama|2025|Tanikella Bharani;Subhalekha Sudhakar
 Neetho|2022|Ravi Varma;Rajiv Kanakala
 Neevevaro|2018|Aadhi Pinisetty;Taapsee Pannu
 Nela Ticket|2018|Ravi Teja;Jagapathi Babu
-Nene Raju Nene Mantri|2017|Rana Daggubati;Kajal Aggarwal;Navdeep;Pradeep Rawat;Tanikella Bharani;Jaya Prakash Reddy;Posani;Ajay;Prabhas
+Nene Raju Nene Mantri|2017|Rana Daggubati;Kajal Aggarwal;Navdeep;Pradeep Rawat;Tanikella Bharani;Jaya Prakash Reddy;Posani;Ajay
 Nenu Local|2017|Nani;Keerthy Suresh
 Nenu Meeku Telusa?|2008|Manoj Manchu;Brahmanandam;Sunil;Tanikella Bharani;Ali
 Nenu Naa Rakshasi|2011|Rana Daggubati;Ileana;Subbaraju;Kota Srinivasa Rao;Ali;Nagendra Babu;Sayaji Shinde;Ahuti Prasad;Raghu Babu;Venu Madhav;Srinivasa Reddy
@@ -825,7 +817,7 @@ Ninu Veedani Needanu Nene|2019|Sundeep Kishan;Vennela Kishore;Murali Sharma;Prag
 Nireekshana|2005|Nagendra Babu;M. S. Narayana;Tanikella Bharani;Dharmavarapu Subramanyam;Satyam Rajesh;Ali
 Nishabdham|2020|Anushka Shetty;Madhavan;Subbaraju
 Nootokka Jillala Andagadu|2021|Rohini;Krishna Bhagavaan
-Nuvva Nena|2012|Allari Naresh;Sharwanand;Shriya Saran;Brahmanandam;Ali;Srinivasa Reddy;Prabhas
+Nuvva Nena|2012|Allari Naresh;Sharwanand;Shriya Saran;Brahmanandam;Ali;Srinivasa Reddy
 Nuvvante Naakishtam|2005|Allari Naresh;Ali;Krishna Bhagavaan;L. B. Sriram;Chandra Mohan;Hema;M. S. Narayana;Satyam Rajesh;Suman
 Nuvve Kavali|2000|Giri Babu;Sunil;M. S. Narayana;Sudha;Annapoorna
 Nuvve.. Nuvve...|2002|Tarun Kumar;Shriya Saran;Prakash Raj
@@ -892,7 +884,7 @@ Pammal K. Sambandam|2002|Kamal Haasan;Simran;Sneha
 Panchakshari|2010|Anushka Shetty;Chandra Mohan;Pradeep Rawat;Giri Babu;Telangana Shakuntala;Brahmanandam;Raghu Babu;Sudha
 Panchatanthiram|2002|Simran;Ramya Krishna;Kamal Haasan
 Panchathantram|2022|Brahmanandam;Samuthirakani
-Pandaga Chesko|2015|Ram Pothineni;Rakul Preet Singh;Sampath Raj;Brahmanandam;Rao Ramesh;Raghu Babu;Vennela Kishore;M. S. Narayana;Brahmaji;Satyam Rajesh;Jaya Prakash Reddy;Prabhas
+Pandaga Chesko|2015|Ram Pothineni;Rakul Preet Singh;Sampath Raj;Brahmanandam;Rao Ramesh;Raghu Babu;Vennela Kishore;M. S. Narayana;Brahmaji;Satyam Rajesh;Jaya Prakash Reddy
 Pandavulu Pandavulu Tummeda|2014|Varun Sandesh;Hansika Motwani;Mohan Babu;Vishnu Manchu;Manoj Manchu;Vennela Kishore;Brahmanandam;Ali;M. S. Narayana;Mukesh Rishi;Giri Babu;Chandra Mohan;Raghu Babu;Telangana Shakuntala
 Pandem|2005|Jagapathi Babu;Ahuti Prasad;M. S. Narayana;Prudhvi Raj;Ravi Varma
 Pandurangadu|2008|Balakrishna;Sneha
@@ -901,13 +893,12 @@ Panjaa|2011|Pawan Kalyan;Sampath Raj;Brahmanandam;Tanikella Bharani;Ali
 Pannaiyarum Padminiyum|2014|Vijay Sethupathi;Sneha
 Parama Veera Chakra|2011|Balakrishna;Jayasudha
 Paramasivan|2006|Ajith Kumar;Prakash Raj
-Parthiban Kanavu|2003|Srikanth;Sneha
 Partner|2023|Aadhi Pinisetty;Hansika Motwani
 Party|2006|Allari Naresh;Brahmanandam
 Parugu|2008|Allu Arjun;Prakash Raj;Sunil;Jaya Prakash Reddy;Srinivasa Reddy;Jayasudha;Ali
 Paruthiveeran|2007|Karthi;Priyamani
 Pasanga 2|2015|Suriya;Amala Paul;Samuthirakani
-Pataas|2015|Kalyan Ram;Srinivasa Reddy;M. S. Narayana;Jaya Prakash Reddy;Posani;Prudhvi Raj;Prabhas
+Pataas|2015|Kalyan Ram;Srinivasa Reddy;M. S. Narayana;Jaya Prakash Reddy;Posani;Prudhvi Raj
 Patel S. I. R.|2017|Jagapathi Babu;Subbaraju;Posani;Raghu Babu;Subhalekha Sudhakar
 Pattas|2020|Dhanush;Sneha
 Pattathu Yaanai|2013|Vishal;Murali Sharma
@@ -925,13 +916,13 @@ Perazhagan|2004|Suriya;Jyothika
 Petta|2019|Rajinikanth;Vijay Sethupathi;Simran;Trisha
 Photo|2006|Jayasudha;Tanikella Bharani;Dharmavarapu Subramanyam;L. B. Sriram;M. S. Narayana;Brahmanandam;Ali;Venu Madhav;Raghu Babu
 Pilisthe Palukutha|2003|Sunil;Dharmavarapu Subramanyam;L. B. Sriram;M. S. Narayana;Chandra Mohan;Hema
-Pilla Nuvvu Leni Jeevitham|2014|Jagapathi Babu;Brahmanandam;Prakash Raj;Raghu Babu;Sayaji Shinde;Giri Babu;Chandra Mohan;Ahuti Prasad;Jaya Prakash Reddy;Prudhvi Raj;Prabhas;Satyam Rajesh;Hema
+Pilla Nuvvu Leni Jeevitham|2014|Jagapathi Babu;Brahmanandam;Prakash Raj;Raghu Babu;Sayaji Shinde;Giri Babu;Chandra Mohan;Ahuti Prasad;Jaya Prakash Reddy;Prudhvi Raj;Satyam Rajesh;Hema
 Pithamagan|2003|Vikram;Suriya;Simran
 Pitta Kathalu|2021|Shruti Haasan;Amala Paul;Jagapathi Babu;Pragathi
 Poikkal Kudhirai|2022|Prabhu Deva;Prakash Raj
 Pokiri|2006|Mahesh Babu;Ileana;Prakash Raj;Ashish Vidyarthi;Sayaji Shinde;Brahmanandam;Ali;Venu Madhav;Subbaraju;Ajay;Sudha;Satyam Rajesh
 Pokkiri|2007|Vijay;Asin;Prakash Raj
-Police Police|2010|Srikanth;Kamalinee Mukherjee;Ahuti Prasad;Brahmaji
+Police Police|2010|Kamalinee Mukherjee;Ahuti Prasad;Brahmaji
 Political Rowdy|2005|Mohan Babu;Prakash Raj
 Ponniyin Selvan: II|2023|Vikram;Karthi;Trisha;Prakash Raj
 Ponniyin Selvan: I|2022|Vikram;Karthi;Trisha;Prakash Raj
@@ -993,9 +984,9 @@ Raja|2002|Ajith Kumar;Jyothika
 Rajinimurugan|2016|Keerthy Suresh;Samuthirakani
 Raju Gadu|2018|Rajendra Prasad;Rao Ramesh;Subbaraju;Krishna Bhagavaan
 Raju Gari Gadhi 2|2017|Nagarjuna;Samantha;Vennela Kishore;Rao Ramesh;Naresh;Annapoorna;Ravi Varma
-Raju Gari Gadhi|2015|Prabhas;Raghu Babu;Rajiv Kanakala;Posani
+Raju Gari Gadhi|2015|Raghu Babu;Rajiv Kanakala;Posani
 Raju Maharaju|2009|Mohan Babu;Sharwanand;Ramya Krishna;Brahmanandam;Giri Babu;Chandra Mohan;M. S. Narayana;Sunil;Jayasudha;Jaya Prakash Reddy;Raghu Babu;L. B. Sriram;Dharmavarapu Subramanyam
-Rakhi|2006|Jr. NTR;Ileana;Chandra Mohan;Brahmanandam;Sunil;Brahmaji;Kota Srinivasa Rao;Sarath Babu;Ravi Varma;Sayaji Shinde;Tanikella Bharani;M. S. Narayana;Dharmavarapu Subramanyam;Satyam Rajesh;Krishna Bhagavaan;Prakash Raj;Prabhas
+Rakhi|2006|Jr. NTR;Ileana;Chandra Mohan;Brahmanandam;Sunil;Brahmaji;Kota Srinivasa Rao;Sarath Babu;Ravi Varma;Sayaji Shinde;Tanikella Bharani;M. S. Narayana;Dharmavarapu Subramanyam;Satyam Rajesh;Krishna Bhagavaan;Prakash Raj
 Raksha|2008|Jagapathi Babu;Pradeep Rawat;Jayasudha;Subbaraju;Rajiv Kanakala
 Rakthacharithram 2|2010|Suriya;Priyamani;Tanikella Bharani;Subhalekha Sudhakar;Pragathi;Kota Srinivasa Rao
 Rakthacharithram|2010|Kota Srinivasa Rao;Ashish Vidyarthi;Tanikella Bharani;Pragathi;Subhalekha Sudhakar;Suriya
@@ -1025,8 +1016,6 @@ Rendu|2006|Madhavan;Anushka Shetty
 Republic|2021|Ramya Krishna;Jagapathi Babu;Subbaraju;Posani;Ravi Varma
 Rey|2015|Shraddha Das;Naresh;Ali;Venu Madhav;Jaya Prakash Reddy;Brahmanandam;Rao Ramesh;Tanikella Bharani;M. S. Narayana;Raghu Babu;Kota Srinivasa Rao
 Ride|2009|Nani;Brahmanandam;Ahuti Prasad;Sudha;Satyam Rajesh;Hema;Dharmavarapu Subramanyam;Navdeep
-Rocky: The Revenge|2019|Srikanth;Sayaji Shinde
-Roja Kootam|2002|Srikanth;Bhumika Chawla
 Romantic|2021|Ramya Krishna;Ram Pothineni
 Romeo|2014|Subbaraju;Pragathi;Ali;Ravi Teja
 Roommates|2006|Allari Naresh;Srinivasa Reddy;Raghu Babu;Naresh;Nagendra Babu;Ali;L. B. Sriram;Prudhvi Raj;Hema;Annapoorna
@@ -1036,10 +1025,10 @@ Rowdy Fellow|2014|Rao Ramesh;Giri Babu;Posani;Ahuti Prasad;Ajay;Satya
 Rowdy|2014|Vishnu Manchu;Mohan Babu;Jayasudha;Tanikella Bharani
 Rudhramadevi|2015|Anushka Shetty;Allu Arjun;Rana Daggubati;Krishnam Raju;Prakash Raj;Nithya Menen;Suman;Ajay;Jaya Prakash Reddy;Venu Madhav;Vennela Kishore;Krishna Bhagavaan
 Ruler|2019|Balakrishna;Bhumika Chawla;Prakash Raj;Jayasudha;Sayaji Shinde;Srinivasa Reddy;Raghu Babu
-Run Raja Run|2014|Sharwanand;Sampath Raj;Kota Srinivasa Rao;Vennela Kishore;Ali;Prabhas
+Run Raja Run|2014|Sharwanand;Sampath Raj;Kota Srinivasa Rao;Vennela Kishore;Ali
 Run|2016|Sundeep Kishan;Posani;Brahmaji
 S Saraswathi|2026|Prakash Raj;Priyamani
-S/O Satyamurthy|2015|Allu Arjun;Samantha;Nithya Menen;Sneha;Tanikella Bharani;Prakash Raj;Rajendra Prasad;Rao Ramesh;Kota Srinivasa Rao;Vennela Kishore;Ali;Brahmanandam;M. S. Narayana;Sampath Raj;Satya;Prabhas
+S/O Satyamurthy|2015|Allu Arjun;Samantha;Nithya Menen;Sneha;Tanikella Bharani;Prakash Raj;Rajendra Prasad;Rao Ramesh;Kota Srinivasa Rao;Vennela Kishore;Ali;Brahmanandam;M. S. Narayana;Sampath Raj;Satya
 S5 No Exit|2022|Ali;Sunil
 SR Kalyanamandapam|2021|Tanikella Bharani;Sudha
 Saaho|2019|Prabhas;Vennela Kishore;Murali Sharma;Tanikella Bharani;Ravi Varma
@@ -1073,12 +1062,12 @@ Sankranti|2005|Venkatesh;Srikanth;Sharwanand;Sneha;Aarthi Aggarwal
 Santosh Subramaniam|2008|Genelia;Prakash Raj
 Santosham|2002|Nagarjuna;Shriya Saran;Prabhu Deva;Kota Srinivasa Rao;Brahmanandam;Sunil;Sarath Babu;Chandra Mohan;Ahuti Prasad;Sudha;Tanikella Bharani;L. B. Sriram
 Saptagiri Express|2016|Posani;Sayaji Shinde
-Sapthagiri LLB|2017|Raghu Babu;Kota Srinivasa Rao;Chandra Mohan;Jaya Prakash Reddy;L. B. Sriram;Prabhas
+Sapthagiri LLB|2017|Raghu Babu;Kota Srinivasa Rao;Chandra Mohan;Jaya Prakash Reddy;L. B. Sriram
 Sarada Saradaga|2006|Rajendra Prasad;Srikanth;Brahmanandam;Ali;Sunil;M. S. Narayana;Dharmavarapu Subramanyam;Giri Babu;Venu Madhav
 Saradaga Ammayitho|2013|Varun Sandesh;Suman
 Saradaga Kasepu|2010|Allari Naresh;Ahuti Prasad;Krishna Bhagavaan
 Sarangapani Jathakam|2025|Priyadarshi;Naresh;Tanikella Bharani;Vennela Kishore
-Sardaar Gabbar Singh|2016|Kajal Aggarwal;Pawan Kalyan;Brahmanandam;Ali;Tanikella Bharani;Mukesh Rishi;Rao Ramesh;Pradeep Rawat;Posani;Brahmaji;Raghu Babu;Prabhas;Krishna Bhagavaan
+Sardaar Gabbar Singh|2016|Kajal Aggarwal;Pawan Kalyan;Brahmanandam;Ali;Tanikella Bharani;Mukesh Rishi;Rao Ramesh;Pradeep Rawat;Posani;Brahmaji;Raghu Babu;Krishna Bhagavaan
 Sardukupodaam Randi|2000|Jagapathi Babu;Prakash Raj;M. S. Narayana;Brahmanandam;Tanikella Bharani;L. B. Sriram;Annapoorna
 Sarileru Neekevvaru|2020|Rashmika Mandanna;Prakash Raj;Rajendra Prasad;Mahesh Babu
 Sarkaru Vaari Paata|2022|Mahesh Babu;Keerthy Suresh;Samuthirakani
@@ -1095,7 +1084,7 @@ Satyabhama|2024|Kajal Aggarwal;Prakash Raj;Ravi Varma
 Satyameva Jayate|2009|Sivaji;Sayaji Shinde
 Satyam|2003|Sumanth;Genelia;Kota Srinivasa Rao;Satyam Rajesh;Tanikella Bharani
 Satyam|2008|Vishal;Nayanthara;Brahmanandam;Tanikella Bharani
-Savitri|2016|Posani;Murali Sharma;Ajay;Vennela Kishore;Satyam Rajesh;Satya;Prabhas
+Savitri|2016|Posani;Murali Sharma;Ajay;Vennela Kishore;Satyam Rajesh;Satya
 Savyasachi|2018|Madhavan;Naga Chaitanya;Bhumika Chawla;Vennela Kishore;Rao Ramesh;Brahmaji;Satya
 Scene|2026|Suriya;Jyothika
 Seema Sastri|2007|Allari Naresh;Ali;Krishna Bhagavaan;M. S. Narayana;Jaya Prakash Reddy;L. B. Sriram;Brahmanandam;Dharmavarapu Subramanyam;Raghu Babu;Venu Madhav
@@ -1114,7 +1103,7 @@ Shamantakamani|2017|Sundeep Kishan;Rajendra Prasad;Suman;Tanikella Bharani;Hema;
 Shankar Dada M.B.B.S.|2004|Chiranjeevi;Srikanth
 Shankar Dada Zindabad|2007|Chiranjeevi;Srikanth;Sayaji Shinde
 Shatruvu|2013|Srikanth;Raghu Babu
-Sher|2015|Kalyan Ram;Mukesh Rishi;Ashish Vidyarthi;Raghu Babu;Sayaji Shinde;Brahmanandam;Ali;M. S. Narayana;Posani;Rao Ramesh;Rohini;Prudhvi Raj;Prabhas;Getup Srinu
+Sher|2015|Kalyan Ram;Mukesh Rishi;Ashish Vidyarthi;Raghu Babu;Sayaji Shinde;Brahmanandam;Ali;M. S. Narayana;Posani;Rao Ramesh;Rohini;Prudhvi Raj;Getup Srinu
 Shirdi Sai|2012|Nagarjuna;Srikanth;Srihari
 Shiva Shankar|2004|Mohan Babu;Jaya Prakash Reddy;Ahuti Prasad;Brahmanandam;Ali;L. B. Sriram;Venu Madhav;Raghu Babu
 Shivam|2015|Ram Pothineni;Brahmanandam;Jaya Prakash Reddy;Posani;Srinivasa Reddy;Satyam Rajesh;Krishna Bhagavaan;Naresh
@@ -1132,7 +1121,7 @@ Simharasi|2001|Giri Babu;Brahmanandam;M. S. Narayana;Venu Madhav
 Simha|2010|Balakrishna;Nayanthara;Brahmanandam;Kota Srinivasa Rao;Dharmavarapu Subramanyam;Venu Madhav;Krishna Bhagavaan;L. B. Sriram
 Singam II|2013|Suriya;Anushka Shetty;Hansika Motwani
 Singam|2010|Suriya;Anushka Shetty;Prakash Raj
-Single|2025|Vennela Kishore;Rajendra Prasad;Prabhas;Satya
+Single|2025|Vennela Kishore;Rajendra Prasad;Satya
 Siruthai|2011|Karthi;Tamannaah
 Sita|2019|Kajal Aggarwal;Sonu Sood;Brahmanandam;Kota Srinivasa Rao;Tanikella Bharani;Giri Babu;Chandra Mohan
 Siva Manasulo Sruthi|2012|Vennela Kishore;Rohini;Subbaraju
@@ -1156,10 +1145,9 @@ Sontham|2002|Sunil;M. S. Narayana;Dharmavarapu Subramanyam;Tanikella Bharani;Nar
 Soukhyam|2015|Gopichand;Mukesh Rishi;Pradeep Rawat;Jaya Prakash Reddy;Posani;Prudhvi Raj;Raghu Babu;Satyam Rajesh;Pragathi;Gundu Sudarshan
 Sound Party|2023|Ali;Prudhvi Raj;Vennela Kishore
 Souryam|2008|Gopichand;Anushka Shetty;Ajay;Ali;Dharmavarapu Subramanyam;Sudha;Tanikella Bharani;M. S. Narayana;Sarath Babu;Prudhvi Raj;Raghu Babu
-Sowkarpettai|2016|Srikanth;Suman
 Spyder|2017|Mahesh Babu;Rakul Preet Singh
 Sravanamasam|2005|Nagendra Babu;Suman;Posani;Kota Srinivasa Rao;Tanikella Bharani;Brahmanandam;Ali;Sunil;M. S. Narayana;L. B. Sriram;Dharmavarapu Subramanyam;Venu Madhav;Giri Babu;Chandra Mohan;Telangana Shakuntala;Hema
-Sreekaram|2021|Sharwanand;Rao Ramesh;Naresh;Murali Sharma;Satya;Giri Babu;Chandra Mohan;Brahmanandam;Prabhas
+Sreekaram|2021|Sharwanand;Rao Ramesh;Naresh;Murali Sharma;Satya;Giri Babu;Chandra Mohan;Brahmanandam
 Sreeram|2002|Uday Kiran;Ashish Vidyarthi;Brahmanandam;Sunil;Sudha;Chandra Mohan;Tanikella Bharani;Dharmavarapu Subramanyam;Satyam Rajesh;M. S. Narayana
 Sree|2005|Manoj Manchu;Tamannaah
 Sri Anjaneyam|2004|Nithiin;Charmy Kaur;Prakash Raj;Ramya Krishna;Brahmanandam;Chandra Mohan;Giri Babu;L. B. Sriram;Prudhvi Raj;Subbaraju
@@ -1172,7 +1160,7 @@ Sri Sri|2016|Naresh;Murali Sharma;Posani
 Sridevi Soda Center|2021|Naresh;Satyam Rajesh;Raghu Babu;Ajay
 Srimannarayana|2012|Balakrishna;Kota Srinivasa Rao;Ahuti Prasad;Jaya Prakash Reddy;Rao Ramesh;Dharmavarapu Subramanyam;M. S. Narayana;Krishna Bhagavaan;Sudha
 Srimanthudu|2015|Mahesh Babu;Shruti Haasan;Jagapathi Babu;Rajendra Prasad;Ali;Subbaraju;Mukesh Rishi;Sampath Raj;Vennela Kishore;Ravi Varma
-Srinivasa Kalyanam|2018|Prakash Raj;Rajendra Prasad;Jayasudha;Naresh;Ajay;Prabhas;Satyam Rajesh;Giri Babu;Chandra Mohan;Annapoorna;Subhalekha Sudhakar
+Srinivasa Kalyanam|2018|Prakash Raj;Rajendra Prasad;Jayasudha;Naresh;Ajay;Satyam Rajesh;Giri Babu;Chandra Mohan;Annapoorna;Subhalekha Sudhakar
 Sriramachandrulu|2003|Rajendra Prasad;Sivaji;Brahmanandam;M. S. Narayana;Venu Madhav;Raghu Babu
 Srirastu Subhamastu|2016|Prakash Raj;Rao Ramesh;Tanikella Bharani;Subbaraju
 Srivalli|2017|Rajiv Kanakala;Hema
@@ -1187,7 +1175,7 @@ Super Deluxe|2019|Vijay Sethupathi;Samantha;Ramya Krishna
 Super Machi|2021|Rajendra Prasad;Naresh;Posani;Pragathi;Ajay;Satya;Prudhvi Raj
 Superstar Kidnap|2015|Vennela Kishore;Posani;Nani;Allari Naresh;Shraddha Das;Manoj Manchu
 Super|2005|Nagarjuna;Sonu Sood;Anushka Shetty
-Supreme|2016|Rajendra Prasad;Posani;Ali;Tanikella Bharani;Vennela Kishore;Jaya Prakash Reddy;Raghu Babu;Srinivasa Reddy;Prudhvi Raj;Prabhas;Satyam Rajesh;Gundu Sudarshan
+Supreme|2016|Rajendra Prasad;Posani;Ali;Tanikella Bharani;Vennela Kishore;Jaya Prakash Reddy;Raghu Babu;Srinivasa Reddy;Prudhvi Raj;Satyam Rajesh;Gundu Sudarshan
 Sura|2010|Vijay;Tamannaah
 Surya vs Surya|2015|Sayaji Shinde;Tanikella Bharani;Rao Ramesh;Satya
 Suryam|2004|Vishnu Manchu;Mukesh Rishi;Sunil;Kota Srinivasa Rao;Giri Babu;Brahmanandam;Ali;Venu Madhav;Raghu Babu;Subbaraju;Mohan Babu
@@ -1207,7 +1195,7 @@ Tappu Chesi Pappu Koodu|2002|Srikanth;Mohan Babu
 Tata Birla Madhyalo Laila|2006|Sivaji;Krishna Bhagavaan;Tanikella Bharani
 Teen Maar|2011|Pawan Kalyan;Trisha;Sonu Sood;Ali;Tanikella Bharani;Sudha;Mukesh Rishi;Pragathi;M. S. Narayana
 Temper|2015|Jr. NTR;Kajal Aggarwal;Prakash Raj;Posani;Subbaraju;Kota Srinivasa Rao;Ali;Rao Ramesh;Tanikella Bharani;Jaya Prakash Reddy;Vennela Kishore;Raghu Babu
-Tenali Ramakrishna BA. BL|2019|Sundeep Kishan;Hansika Motwani;Raghu Babu;Murali Sharma;Vennela Kishore;Prabhas;Posani;Annapoorna
+Tenali Ramakrishna BA. BL|2019|Sundeep Kishan;Hansika Motwani;Raghu Babu;Murali Sharma;Vennela Kishore;Posani;Annapoorna
 Test|2025|Madhavan;Nayanthara;Siddharth
 Thaanaa Serndha Koottam|2018|Suriya;Ramya Krishna;Keerthy Suresh
 Thaandavam|2012|Vikram;Jagapathi Babu;Anushka Shetty
@@ -1229,7 +1217,7 @@ Theeya Velai Seiyyanum Kumaru|2013|Siddharth;Hansika Motwani
 Thenali|2000|Kamal Haasan;Jyothika
 Theri|2016|Vijay;Samantha
 They Call Him OG|2025|Pawan Kalyan;Prakash Raj
-Thikka|2016|Rajendra Prasad;Ajay;Ali;Vennela Kishore;Posani;Raghu Babu;Prabhas;Satya
+Thikka|2016|Rajendra Prasad;Ajay;Ali;Vennela Kishore;Posani;Raghu Babu;Satya
 Thiladaanam|2000|Brahmaji;Tanikella Bharani
 Thimmarusu|2021|Ajay;Brahmaji
 Thiruchitrambalam|2022|Nithya Menen;Prakash Raj
@@ -1278,7 +1266,6 @@ Vaanchinathan|2001|Ramya Krishna;Prakash Raj
 Vaaranam Aayiram|2008|Suriya;Simran
 Vada Chennai|2018|Samuthirakani;Dhanush
 Vakeel Saab|2021|Pawan Kalyan;Prakash Raj;Shruti Haasan
-Valari|2024|Srikanth;Subbaraju
 Vambuchanda|2008|Sathyaraj;Uday Kiran
 Vamsi|2000|Mahesh Babu;Kota Srinivasa Rao;Jaya Prakash Reddy;M. S. Narayana;Ali;Venu Madhav;L. B. Sriram;Brahmanandam;Tanikella Bharani
 Vamsoddharakudu|2000|Balakrishna;Krishnam Raju;Ramya Krishna;Srihari;Brahmaji;Brahmanandam;M. S. Narayana;Giri Babu

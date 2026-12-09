@@ -2,7 +2,7 @@ Baahubali: The Beginning|2015|15181b2d390t2y
 RRR|2022|0s1d1t222z
 Baahubali 2: The Conclusion|2017|0t15181b2d391o
 Eega|2012|1c1f
-Magadheera|2009|00050d0q0r131n223515
+Magadheera|2009|00050d0q0r131n2235
 Kalki 2898 AD|2024|000615252i36
 Sivaji|2007|0z1d1x|Sivaji: The Boss
 Arjun Reddy|2017|2i2n
@@ -24,7 +24,7 @@ Iddarammayilatho|2013|001g3t08370q091o16
 Arya 2|2009|000o0p13191g2b3e1k1716
 Rudhramadevi|2015|181g2d0n073f0z0o0w170k0y00|Rudhramadevi: The Warrior Queen
 Simhadri|2003|00010m0s0t17191s380o1635
-S/O Satyamurthy|2015|0006070k1f1g3f1y0q0108090e233a15
+S/O Satyamurthy|2015|0006070k1f1g3f1y0q0108090e233a
 Gopala Gopala|2015|0c0f0k0l141a1d1h002109
 Mahanati|2018|0607080i121f1r2i36
 Radhe Shyam|2022|0a0n151a2n2u39
@@ -42,7 +42,7 @@ Once Upon a Warrior|2011|00272e0809
 Ala Vaikunthapurramloo|2020|0006080d0k0v1a1g2b2u2y2z
 O Baby! Yentha Sakkagunnave|2019|061f
 Chhatrapati|2005|010o0w1115171d2m162s
-Nanban|2012|1z393h0j
+Nanban|2012|1z393h
 Julai|2012|000106080e0m0q0v1g1z2f35370l0k0f0907
 Maryada Ramanna|2010|0d0v0h
 Race Gurram|2014|00071g270819090e0l0w37010p161t100f
@@ -56,7 +56,7 @@ Naa Peru Surya|2018|001g
 Vinaya Vidheya Rama|2019|191y21222o35
 ISmart Shankar|2019|0p1h1u3d
 Sarileru Neekevvaru|2020|0607080f0k0l0o0q0v0w0x1a1b1o1t2x3a
-Devadas|2018|0b1c2x120q1a0k153a
+Devadas|2018|0b1c2x120q1a0k3a
 Sita Ramam|2022|070d0k1a1s1w2n2x2y
 Devara: Part 1|2024|070j0o0s1a3d
 Nuvvostanante Nenoddantana|2005|07080d0m0w1n282e2l03
@@ -75,7 +75,7 @@ Sainikudu|2006|01070o0x282q0m2o21
 Varsham|2004|03070d0m151l280o
 Shakti|2011|000s1z2f090y0p370m170e
 Happy|2006|001g2908
-Sardar Gabbar Singh|2016|0013140908190q2m0l0v0f150y
+Sardar Gabbar Singh|2016|0013140908190q2m0l0v0f0y
 Spyder|2017|0x2n2w0p
 Duvvada Jagannadham|2017|031g2u0q1o1a0l080k|DJ: Duvvada Jagannadham
 Rangasthalam|2018|070a121f222y333c2u
@@ -88,7 +88,7 @@ Billa|2009|040n15183s09
 Mirchi|2013|0015181o2339
 Aa Naluguru|2004|01060f1j1k
 Bhale Dongalu|2008|00030a1p1z2m170d0e0m1k2g3524
-Brindavanam|2010|00010s131f071n19370o0835170v1q0f15
+Brindavanam|2010|00010s131f071n19370o0835170v1q0f
 Kadhalil Sodhappuvadhu Yeppadi|2012|2e3t
 Ek Niranjan|2009|0009152f0d17
 Munna|2007|0107151z38080l2g0v170f1d
@@ -134,7 +134,7 @@ Priyamaina Neeku|2001|031p1v1y090817
 Saleem|2009|000i1z2j09100f08
 Shirdi Sai|2012|0b0j0p1n2t080r0009
 Shock|2006|00010f0h1o2k3q
-Rakhi|2006|0001030s1z0d0v0r2o0p080e0m300y0715|Rakhi: Highly Inflammable
+Rakhi|2006|0001030s1z0d0v0r2o0p080e0m300y07|Rakhi: Highly Inflammable
 Legend|2014|000g0a0o0v
 Bruce Lee - The Fighter|2015|00222w230q190w
 Ami Thumi|2017|0k08
@@ -150,7 +150,7 @@ Premam|2016|1r270b16210v3a0c
 Ism|2016|08090a0k0w2a0l
 Dwaraka|2017|2i071a1k
 Nenu Local|2017|1c360q0l0f0k
-LIE|2017|1i0v0o0j211t
+LIE|2017|1i0v0o211t
 Next Enti|2018|1b2p0r2b
 MCA|2017|0l121c1s1t2n3g0k1j|Middle Class Abbayi;MCA Middle Class Abbayi
 Hello|2017|0a0o0t0k
@@ -169,7 +169,7 @@ Mirai|2025|0a151d202d3d
 My heart's gone somewhere|2012|1c1f
 Chirutha|2007|0007090e1h22080p0m0f17163730
 Balupu|2013|000h27070v0q
-Aata|2007|000d1z2e0w0r0p0m15
+Aata|2007|000d1z2e0w0r0p0m
 Allari Bullodu|2005|00010y1i280m0d2q092g0817
 Allari Pidugu|2005|010g2419381o0f0307001q0821
 Allari Ramudu|2002|000s2s120e
@@ -183,7 +183,7 @@ Bujjigadu|2008|010i15281o0o0e090d300w0v1q2g3537|Bujjigaadu: Made in Chennai
 Chandamama|2007|131q2b2k3034
 Chukkallo Chandrudu|2006|2e0d081q2l
 D for Dopidi|2013|2h2p08
-Dhada|2011|1r133800170m0j1h1908
+Dhada|2011|1r133800170m1h1908
 Dhoni|2012|0007081a
 Don|2007|010b18
 Dongala Mutha|2011|000h070d1o0v24
@@ -210,7 +210,7 @@ Narasimhudu|2005|000s2s090y082m381h2g300w17
 Sye|2004|080o171i1t292m
 Tagore|2003|0105070d0p1d3q0e1q170m
 Takkari Donga|2002|0x3808
-Nuvva Nena|2012|001d260u091615
+Nuvva Nena|2012|001d260u0916
 Gunde Jaari Gallanthayyinde|2013|090f1i1q3f
 Johnny|2003|14090v0e
 Astram|2006|2j180r380f
@@ -372,7 +372,7 @@ Sahasam|2013|090z1l3b
 Lion|2015|03040g28072m01
 Bengal Tiger|2015|000h1b0l
 Loafer|2015|00090l192r
-Supreme|2016|060l0k09080w0f1621153034
+Supreme|2016|060l0k09080w0f16213034
 Nenu Sailaja|2016|121u2m2y3637390y13
 Krishnashtami|2016|000d0o08
 Kshanam|2016|0k303c2o
@@ -384,7 +384,7 @@ Om Namo Venkatesaya|2017|00080b0k0q18232g340a0f0o213d
 Katamarayudu|2017|1416270o0q09
 Guntur Talkies|2016|12343e0f
 Jaguar|2016|000a0f1b
-Nene Raju Nene Mantri|2017|0o0w132b2d2m1k080l15
+Nene Raju Nene Mantri|2017|0o0w132b2d2m1k080l
 Shatamanam Bhavati|2017|04070826
 Savyasachi|2018|1r3p1s0k3a0q0v
 Saakshyam|2018|0a0q2u0k0l0v0y351k0f
@@ -545,7 +545,7 @@ Maisamma IPS|2008|000p2m0f0e11
 Vijayaramaraju|2000|03010w1n
 Ninu Choodaka Nenundalenu|2002|03170e
 Appatlo Okadundevaadu|2016|0o0v
-Dictator|2016|0g0z0p0k1t0f210l0o15352o343e
+Dictator|2016|0g0z0p0k1t0f210l0o352o343e
 Tuntari|2016|0k09
 Shankar Dada Zindabad|2007|00052l0j0p0r0m
 Siddu from Sikakulam|2008|030u3e0m0w0e172q111q102g0y30
@@ -567,26 +567,26 @@ Maska|2009|001u3s192m09170y0d070r12030m2q0e
 Seema Tapakai|2011|000e0k0p0q0u0w112g0y
 Chinnadana Nee Kosam|2014|1i12092y14
 Eduruleni Manishi|2001|000102030b1109172g
-Pandaga Chesko|2015|001u2w0q230f0k0e0v300w15
+Pandaga Chesko|2015|001u2w0q230f0k0e0v300w
 Manoharam|2000|030a0l0719110e0v
-Pataas|2015|002a0e0w0l162115
+Pataas|2015|002a0e0w0l1621
 Suryam|2004|012j0i09100f00190d171o
 Kabadi Kabadi|2003|0a000y0e080f0w34
 Loukyam|2014|00030f0l0y191l21232w3034373810
 Ninnu Choodalani|2001|020s0e2g
-Sher|2015|00191h2a0p0e090f0l0q2y21153d
-Pilla Nuvvu Leni Jeevitam|2014|030a070f000p101q0w21153035
+Sher|2015|00191h2a0p0e090f0l0q2y213d
+Pilla Nuvvu Leni Jeevitam|2014|030a070f000p101q0w213035
 Laddu Babu|2014|010u101s
 Nannaku Prematho|2016|0a0s2w061t1h0k
 Beeruva|2015|2p0o1219
 Subramanyam For Sale|2015|00010z2k0o0q12
-Run Raja Run|2014|010k23260915
+Run Raja Run|2014|010k232609
 Dohchay|2015|001r0l
 Eluka Majaka|2016|000k
 Soukhyam|2015|001l192m0f0y0w0l21303734
 Vijayadasami|2007|00042a0z
-Eedo Rakam Aado Rakam|2016|2j060l0k0d1535
-Jayammu Nischayammu Raa|2016|0l0y162o15
+Eedo Rakam Aado Rakam|2016|2j060l0k0d35
+Jayammu Nischayammu Raa|2016|0l0y162o
 Oka Pellam Muddu Rendo Pellam Vaddu|2004|00060y08170d
 Okka Ammayi Thappa|2016|2p3f090o
 Ammo Bomma|2001|06000z081k0e
@@ -601,7 +601,7 @@ Ammayi Kosam|2001|0h09070e
 Inttelligent|2018|1h0p38000w0l0f21
 Patel S. I. R.|2017|0a0f1o0l1j
 PSV Garuda Vega|2017|3e090l0p2o
-MLA|2018|002a130k0w0o0l152z
+MLA|2018|002a130k0w0o0l2z
 Andagadu|2005|0603170e2g35
 Chuttalabbai|2016|00090l1k0f1a
 Bhadrachalam|2001|00010l1n0e
@@ -619,7 +619,7 @@ Silly Fellows|2018|000u0d0w
 Tholi Prema|2018|2n2r3012
 Chal Mohan Ranga|2018|0q121i373a
 O Chinadana|2002|0108000w
-Srinivasa Kalyanam|2018|041i07120o06153010031k1j
+Srinivasa Kalyanam|2018|041i07120o063010031k1j
 Goodachari|2018|070a0k
 Souryam|2008|181l0o090m0f0r2g080e21
 Sreeram|2002|1h320e2g000d03080m30
@@ -652,11 +652,11 @@ Veede|2003|090h0m0p2q2s
 Veera|2011|000h133b072k
 Family Circus|2001|060a0d0m0010010e0834
 24 Kisses|2018|0q122o
-Kavacham|2018|13190l0o3015
+Kavacham|2018|13190l0o30
 Venky Mama|2019|070c0f0q1r34
 Achari America Yatra|2018|00012j2m
-Chitralahari|2019|0d0k0l0v0q15
-Entha Manchivaadavuraa|2020|080k0r121j1t2a2o15
+Chitralahari|2019|0d0k0l0v0q
+Entha Manchivaadavuraa|2020|080k0r121j1t2a2o
 Orey Bujjiga|2020|0l121k303a
 Bunny n Cherry|2013|0003
 Virata Parvam|2022|2d2v3g
@@ -679,7 +679,7 @@ Aha Naa Pellanta|2011|000u1n0m0e
 Amma Cheppindi|2006|260y082k0z11
 Anumanaspadam|2007|080e0w
 Athade Oka Sainyam|2004|0007090a0d0z160e
-Baava|2010|002e060f08091q163015
+Baava|2010|002e060f08091q1630
 Betting Bangaraju|2010|010u0f0y1011
 Bhookailas|2007|000108090e0f0w0y170d110m34
 Brahmanandam Drama Company|2008|001v2t090f
@@ -704,7 +704,7 @@ Jaffa|2013|00090k0f17
 Jayam|2002|1i1l0m
 Graduate|2011|0003
 Kaasi|2004|001m17
-Kantri|2008|000107090d0e0f0p0s0y16191a1h1o21353s0v0w15
+Kantri|2008|000107090d0e0f0p0s0y16191a1h1o21353s0v0w
 Kathi Kantha Rao|2010|010m0u0y17
 Kedi|2010|000b0p180d08
 Kithakithalu|2006|000d0e0m0u0w0y101e34090f
@@ -764,7 +764,3 @@ Singam II|2013|3j183s19
 24|2016|3j1f3f0o2g
 Soorarai Pottru (Aakaasam Nee Haddhu Ra)|2020|3j0i
 Retro|2025|3j2u1d07
-Thaandavam|2012|3k180a010p
-Kanthaswamy (Mallanna)|2009|3k1d1h
-Iru Mugan (Inkokkadu)|2016|3k2c3f
-Ponniyin Selvan: I|2022|3k3m2807|Ponniyin Selvan: Part I

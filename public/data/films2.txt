@@ -1,3 +1,7 @@
+Thaandavam|2012|3k180a010p
+Kanthaswamy (Mallanna)|2009|3k1d1h
+Iru Mugan (Inkokkadu)|2016|3k2c3f
+Ponniyin Selvan: I|2022|3k3m2807|Ponniyin Selvan: Part I
 Ponniyin Selvan: II|2023|3k3m2807|Ponniyin Selvan: Part Two
 3 (Moonu)|2012|3l272y
 Velaiilla Pattadhari (Raghuvaran B.Tech)|2014|3l3t2z
@@ -82,7 +86,7 @@ Vishwambhara|2026|28052d
 Vishwanath and Sons|2026|3j0f
 Vrushakarma|2026|1r3a
 Yadbhavam Thadbhavathi|2026|2h0z
-#Single|2025|0k06153a
+#Single|2025|0k063a
 12A Railway Colony|2025|0u3d
 Akkada Ammayi Ikkada Abbayi|2025|0v000k
 Andhra King Taluka|2025|1u0q1a
@@ -168,7 +172,7 @@ Maruthi Nagar Subramanyam|2024|0o0q
 Mathu Vadalara 2|2024|3a0o0k0d2y
 Mechanic Rocky|2024|0d12
 Mr. Bachchan|2024|0h0k3a080a
-Naa Saami Ranga|2024|0b0u0q15
+Naa Saami Ranga|2024|0b0u0q
 Nayanthara: Beyond the Fairy Tale|2024|2c0b1b2d3b3n1x3j3q3m
 Nee Dhaarey Nee Katha|2024|0l0o
 Nindha|2024|2h08
@@ -283,7 +287,7 @@ Darja|2022|3c0d21
 Dhamaka|2022|0h080q090f
 Dongalunnaru Jagratta|2022|2z1a
 Etharkkum Thunindhavan|2022|3j39
-First Day First Show|2022|080k1615
+First Day First Show|2022|080k16
 Focus|2022|0f0p
 Gandharwa|2022|0l2y
 Geetha|2022|080d
@@ -371,7 +375,7 @@ Red|2021|1u233a0l0k
 Republic|2021|0a0t1o0l2o
 Seetimaarr|2021|1l1b0q0l1s
 Skylab|2021|083f
-Sreekaram|2021|260q121a3a10030015
+Sreekaram|2021|260q121a3a100300
 Sridevi Soda Center|2021|0o0f1230
 Sulthan|2021|3m2x
 Telangana Devudu|2021|0j0z
@@ -440,11 +444,11 @@ Raghupathi Venkaiah Naidu|2019|0812
 Raju Gari Gadhi 3|2019|090v3d
 Ranarangam|2019|26131a0v0o
 Rangupaduddi|2019|090f
-Rocky: The Revenge|2019|000p0j
+Rocky: The Revenge|2019|000p
 Ruler|2019|0g07040p1s160f
 Sita|2019|132f0001081003
 Super Deluxe|2019|3n1f0t
-Tenali Ramakrishna BA.BL|2019|2p0k3s1a0f150l1k
+Tenali Ramakrishna BA.BL|2019|2p0k3s1a0f0l1k
 Thambi|2019|3m393q
 Tholubommalata|2019|0k2306
 Vantha Rajavathaan Varuven|2019|0t0z
@@ -455,7 +459,7 @@ Where Is the Venkatalakshmi|2019|1k0v
 Aatagallu|2018|0a001o30
 Ammammagarillu|2018|0q0l
 Awe!|2018|133f2n1a2y1c
-Bhaagamathie|2018|1a1815
+Bhaagamathie|2018|1a18
 Chalthe Chalthe|2018|12370q0p
 Chekka Chivantha Vaanam|2018|3n0704
 Chi La Sow|2018|0k2y
@@ -469,7 +473,7 @@ Juvva|2018|090l1a
 Kaala|2018|1x2z0p23
 Kaathadi|2018|2301
 Kadaikutty Singam|2018|3m393j
-Krishnarjuna Yudham|2018|1c0v15
+Krishnarjuna Yudham|2018|1c0v
 Kurzal 388|2018|2j0l
 Lover|2018|0o2y3a
 Maari 2|2018|3l3g
@@ -551,17 +555,17 @@ Achamindri|2016|2y2z
 Amma Kanakku|2016|3t2z
 Aranmanai 2|2016|2e283s
 Attack|2016|200a07
-Babu Bangaram|2016|0c2c230l001a0k0v210f15
+Babu Bangaram|2016|0c2c230l001a0k0v210f
 Bangalore Naatkal|2016|2d1f07
 Devi|2016|1b2l2f
 Dhana Dhan|2016|010p
 Dharma Durai|2016|3n1b
 Eedu Gold Ehe|2016|040k120l
 Ekkadiki Pothavu Chinnavada|2016|080k1k
-Express Raja|2016|260l0v1539
+Express Raja|2016|260l0v39
 Garam|2016|000l
 Ghatana|2016|3f1201
-Hyper|2016|1u390q1a120p0z0l0v351k15030w30
+Hyper|2016|1u390q1a120p0z0l0v351k030w30
 Intlo Dayyam Nakemi Bhayam|2016|0u00060w37
 Iraivi|2016|3n2t
 Jyo Achyutananda|2016|081c
@@ -571,7 +575,7 @@ Kalyana Vaibhogame|2016|371h
 Kaththi Sandai|2016|3o1b0a
 Kodi|2016|3l28
 Kotigobba 2|2016|3f07
-Krishna Gaadi Veera Prema Gaadha|2016|1c1a230v30151k
+Krishna Gaadi Veera Prema Gaadha|2016|1c1a230v301k
 Manalo Okkadu|2016|0r0w
 Manithan|2016|073s
 Mental|2016|000l010j
@@ -586,12 +590,12 @@ Run|2016|2p0l0v
 Saagasam|2016|2f01
 Sanam Teri Kasam|2016|1a3e
 Sapthagiri Express|2016|090l0p
-Savitri|2016|0o0k0l1a303a15
+Savitri|2016|0o0k0l1a303a
 Shankara|2016|0e37
 Shenbaga Kottai|2016|0t23
 Shourya|2016|0020070p1o
 Srirastu Subhamastu|2016|090837070q1o
-Thikka|2016|060k090o0l0f153a
+Thikka|2016|060k090o0l0f3a
 Thodari|2016|3l36
 Tutak Tutak Tutiya|2016|2l2f1b1a
 Uyire.. Uyire..|2016|3s0o2y
@@ -614,8 +618,8 @@ Gaddam Gang|2015|100f2k12
 Heroine|2015|0f0e
 Idhu Enna Maayam|2015|2b36
 JK Enum Nanbanin Vaazhkai|2015|263f07
-James Bond|2015|0u1h030y0l0w0f35153a
-Jil|2015|1l0l0v15
+James Bond|2015|0u1h030y0l0w0f353a
+Jil|2015|1l0l0v
 Kanchana 2|2015|3b3f
 Lailaa O Lailaa|2015|3t3938
 Lavakusa|2015|0i002h
@@ -760,11 +764,3 @@ Jayahey|2012|0v1o
 Khiladi 786|2012|3r19
 Ko Ko|2012|2v1n
 Lovely|2012|060k38
-Maattrraan|2012|3j13
-Murattu Kaalai|2012|1y0z
-Mythri|2012|2b0030
-Nandeeswarudu|2012|0a0o0z1t15
-Neeku Naaku Dash Dash|2012|080m
-Oru Kal Oru Kannadi|2012|3s0p
-People's War|2012|0l2q1n
-Poola Rangadu|2012|0d2m090f37012g
