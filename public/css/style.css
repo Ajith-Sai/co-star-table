@@ -13,7 +13,7 @@ img{max-width:100%}
 .skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:#241800;padding:8px 12px;border-radius:8px;z-index:100}
 .skip:focus{left:8px}
 .wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 16px}
-main{flex:1 0 auto}
+main{flex:1 0 auto;overflow-x:clip}
 
 /* header */
 .top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
