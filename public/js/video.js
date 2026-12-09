@@ -14,6 +14,7 @@ const ICON = {
 };
 
 let ctx = null, dock = null, cfg = {iceServers: [{urls: 'stun:stun.l.google.com:19302'}]};
+let vsz = 1, canSize = false;
 let local = null, inCall = false, busy = false, err = '', min = false, hasCam = true, bigUid = '';
 const meta = {cam: true, mic: true};
 const peers = new Map(), orphans = new Map(), remoteMeta = new Map(), tiles = new Map();
@@ -25,11 +26,12 @@ function setConfig(c) { if (c && Array.isArray(c.iceServers) && c.iceServers.len
 
 function build() {
   dock = document.createElement('aside'); dock.id = 'dock'; dock.hidden = true; dock.setAttribute('aria-label', 'Video call');
-  dock.innerHTML = '<div class="dh"><b>Video call</b><small id="dk-count"></small><button type="button" class="pill" id="dk-min" aria-label="Minimise the call window" style="min-height:30px;padding:2px 10px">–</button></div><div class="tiles" id="dk-tiles"></div><div id="dk-err" class="derr" hidden></div><div class="dc" id="dk-ctl"></div>';
+  dock.innerHTML = '<div class="dh"><b>Video call</b><small id="dk-count"></small><span class="seg" id="dk-size" role="group" aria-label="Call window size, set by the table creator" hidden></span><button type="button" class="pill" id="dk-min" aria-label="Minimise the call window" style="min-height:30px;padding:2px 10px">–</button></div><div class="tiles" id="dk-tiles"></div><div id="dk-err" class="derr" hidden></div><div class="dc" id="dk-ctl"></div>';
   document.body.appendChild(dock);
   dock.addEventListener('click', e => {
     const b = e.target.closest('button,.tile'); if (!b) return;
     if (b.id === 'dk-min') { min = !min; paint(); }
+    else if (b.dataset.k === 'size') ctx.size(+b.dataset.n);
     else if (b.dataset.k === 'join') join();
     else if (b.dataset.k === 'leave') leave();
     else if (b.dataset.k === 'mic') toggle('mic');
@@ -37,7 +39,7 @@ function build() {
     else if (b.classList.contains('tile')) { bigUid = bigUid === b.dataset.uid ? '' : b.dataset.uid; paint(); }
   });
 }
-function bodyClasses() { const on = dock && !dock.hidden; document.body.classList.toggle('dock-open', !!on && inCall && !min); document.body.classList.toggle('dock-min', !!on && !(inCall && !min)); }
+function bodyClasses() { const on = dock && !dock.hidden; document.body.classList.toggle('vs0', vsz === 0); document.body.classList.toggle('vs2', vsz === 2); document.body.classList.toggle('dock-open', !!on && inCall && !min); document.body.classList.toggle('dock-min', !!on && !(inCall && !min)); }
 function show(on) { if (!dock) return; dock.hidden = !on; if (!on) err = ''; bodyClasses(); }
 const nameOf = uid => { const p = players.find(x => x.uid === uid); return p ? p.name : 'Guest'; };
 
@@ -45,7 +47,8 @@ function paint() {
   if (!dock || dock.hidden) return;
   const members = players.filter(p => p.vc && p.uid !== ctx.uid());
   const count = members.length + (inCall ? 1 : 0);
-  dock.classList.toggle('live', inCall); dock.classList.toggle('min', min);
+  dock.classList.toggle('live', inCall); dock.classList.toggle('min', min); dock.classList.toggle('vs0', vsz === 0); dock.classList.toggle('vs2', vsz === 2);
+  const sz = $('#dk-size'); sz.hidden = !canSize; sz.innerHTML = canSize ? ['S', 'M', 'L'].map((l, i) => `<button type="button" data-k="size" data-n="${i}" aria-pressed="${vsz === i}" aria-label="${['Small', 'Medium', 'Large'][i]} call window for everyone">${l}</button>`).join('') : '';
   $('#dk-count').textContent = count ? `${count} in the call` : 'nobody yet';
   $('#dk-min').textContent = min ? '+' : '–'; $('#dk-min').setAttribute('aria-label', min ? 'Open the call window' : 'Minimise the call window');
   bodyClasses();
@@ -204,7 +207,7 @@ function sync(list) {
   }
   paint();
 }
-function onView(V) { sync(V.players); }
+function onView(V) { vsz = V.vs === 0 || V.vs === 2 ? V.vs : 1; canSize = !V.local && V.seat >= 0 && V.seat === V.host; sync(V.players); paint(); }
 function sendSignal(post) { return (to, data) => { sigQ = sigQ.then(() => post(to, data)).catch(() => {}); return sigQ; }; }
 function reset() { leave(true); players = []; err = ''; tiles.forEach(t => t.el.remove()); tiles.clear(); show(false); }
 

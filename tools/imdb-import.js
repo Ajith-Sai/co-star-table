@@ -67,12 +67,12 @@ async function main() {
   });
   say(`IMDb movies from ${FROM_YEAR - ANCHOR_SLACK} on: ${movies.size}. Deck films found on IMDb: ${anchor.size} of ${D.films.length}.`);
 
-  // 2. title.principals: who acted in each of those movies
+  // 2. title.principals: who is credited in each of those movies (actors, directors, composers)
   const cast = new Map();              // tconst -> [nconst numbers]
   await eachLine(find('title.principals'), line => {
     const a = line.indexOf('\t'); if (a < 0) return;
     const tc = line.slice(0, a); if (!movies.has(tc)) return;
-    const f = line.split('\t'), cat = f[3]; if (cat !== 'actor' && cat !== 'actress') return;
+    const f = line.split('\t'), cat = f[3]; if (cat !== 'actor' && cat !== 'actress' && cat !== 'director' && cat !== 'composer') return;   // directors and music directors are cards too
     const n = +f[2].slice(2); if (!(n > 0)) return;
     const arr = cast.get(tc); if (arr) arr.push(n); else cast.set(tc, [n]);
   });

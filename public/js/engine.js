@@ -1,4 +1,4 @@
-/* Co-Star Table game engine.
+/* Cast-a-Trophy game engine.
    One file, two homes: the Node server runs it for online tables, the browser runs it for same-phone games.
    No DOM, no network. State in, state out. */
 (function (root, factory) {
@@ -7,10 +7,10 @@
 })(typeof self !== 'undefined' ? self : this, function () {
 'use strict';
 
-const HAND = 6, MAXP = 10, REVIEW_MS = 10000, VOTE_MS = 25000, PTS = [10, 5, 2], WIN_BONUS = 15, HINT2_DRAW = 2;
+const HAND = 6, MAXP = 10, REVIEW_MS = 10000, VOTE_MS = 25000, CHECK_MS = 12000, PTS = [10, 5, 2, -3], WIN_BONUS = 15;   // points for a correct play: no hint, 1 highlight, 2 clue, 3 film name
 const ROLE = {H:['Hero','h'],E:['Heroine','e'],C:['Comedian','c'],V:['Villain','v'],S:['Side actress','s'],K:['Character actor','k'],D:['Director','d'],M:['Music director','m'],X:['Actor','x'],Y:['Actress','y']};
 const D = {people: [], films: []};
-const hooks = {};   // the server sets hooks.wrong / hooks.dispute to log verdicts the players may disagree with
+const hooks = {};   // hooks.wrong / hooks.dispute / hooks.webok log verdicts the players may disagree with; hooks.check starts the Wikipedia lookup (server, or the page in same-phone mode)
 
 /* ---------- data ---------- */
 function loadData(texts) {
@@ -29,6 +29,18 @@ function loadData(texts) {
   films.forEach(f => f.m.forEach(p => people[p].films.push(f.i)));
   D.people = people; D.films = films;
   return D;
+}
+const sg = n => (n > 0 ? '+' : '') + n;
+const LEAD = 'HEVCKSXY';   // who makes a good clue: leads first, then the villain, comedian and the rest
+/* A third person from the film, to hint at it without naming it: the best-known lead that is neither card in play. */
+function clueFor(S, fi, c) {
+  let best = -1, br = 99, bf = -1;
+  for (const i of D.films[fi].m) {
+    if (i === c || i === S.face) continue;
+    const r = LEAD.indexOf(D.people[i].role), rr = r < 0 ? 50 : r, fm = D.people[i].films.length;
+    if (rr < br || (rr === br && fm > bf)) { best = i; br = rr; bf = fm; }
+  }
+  return best;
 }
 const filmLabel = f => f.y ? `${f.t} (${f.y})` : f.t;
 function shared(a, b) {
@@ -50,7 +62,7 @@ const rid = n => { let s = ''; const c = 'abcdefghjkmnpqrstuvwxyz23456789'; for 
 
 /* ================= state ================= */
 function newState(code, mode) {
-  return {v: 3, code, mode, ph: 'lobby', rd: 0, rev: 0, pl: [], draw: [], disc: [], face: -1, tn: 0, hl: 0, ha: null, hd: [], cl: null, vt: null, rv: null, lg: [], note: '', w: -1, lf: -1, dl: 0, ev: null, evn: 0};
+  return {v: 3, code, mode, ph: 'lobby', rd: 0, rev: 0, pl: [], draw: [], disc: [], face: -1, tn: 0, hl: 0, ha: null, hd: [], cl: null, vt: null, rv: null, lg: [], cn: 0, vs: 1, note: '', w: -1, lf: -1, dl: 0, ev: null, evn: 0};
 }
 const lg = (S, t) => { S.lg.unshift(t); S.lg.length = Math.min(S.lg.length, 10); };
 function addPlayer(S, name, pid) {
@@ -83,10 +95,10 @@ function emitSong(S, f) { S.evn++; S.ev = {id: S.evn, f}; }
 function finalizeOk(S) {
   const cl = S.cl, me = S.pl[cl.p], face = S.face;
   me.hand.splice(me.hand.indexOf(cl.c), 1); S.disc.push(face); S.face = cl.c;
-  const pts = PTS[cl.tier] || PTS[0]; me.pts += pts; S.lf = cl.f;
+  const pts = PTS[cl.tier] === undefined ? PTS[0] : PTS[cl.tier]; me.pts += pts; S.lf = cl.f;
   if (cl.f >= 0 && !cl.sg) emitSong(S, cl.f);
-  lg(S, `${me.name} played ${D.people[cl.c].name} on ${D.people[face].name} (+${pts}).`);
-  S.note = `${me.name} scored +${pts} with ${D.people[cl.c].name}.` + (S.note ? ' ' + S.note : '');
+  lg(S, `${me.name} played ${D.people[cl.c].name} on ${D.people[face].name} (${sg(pts)}).`);
+  S.note = `${me.name} scored ${sg(pts)} with ${D.people[cl.c].name}.` + (S.note ? ' ' + S.note : '');
   S.vt = null; S.rv = null;
   if (!me.hand.length) { me.pts += WIN_BONUS; S.ph = 'over'; S.w = cl.p; S.dl = 0; lg(S, `${me.name} emptied their hand (+${WIN_BONUS}).`); }
   else advance(S);
@@ -96,6 +108,29 @@ function finalizeBad(S) {
   S.note = `${me.name} took the card back and drew 1.` + (S.note ? ' ' + S.note : '');
   lg(S, `${me.name} claimed ${D.people[cl.c].name} on ${D.people[S.face].name}: not accepted, drew 1.`);
   advance(S);
+}
+function startCheck(S) {
+  S.ph = 'check'; S.rv = null; S.vt = null;
+  if (hooks.check) hooks.check(S, S.cl);
+}
+const webFlag = v => v === 1 ? 1 : v === 0 ? 0 : -1;
+const webText = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f<>]/g, '').slice(0, n);
+function cleanWeb(r) {
+  r = r && typeof r === 'object' ? r : {};
+  const url = typeof r.url === 'string' && /^https:\/\/en\.wikipedia\.org\/wiki\/[^\s"'<>]{1,200}$/.test(r.url) ? r.url : '';
+  return {st: r.st === 'yes' || r.st === 'no' ? r.st : 'unk', pg: webText(r.pg, 90), url, a: webFlag(r.a), b: webFlag(r.b), n: webText(r.n, 120)};
+}
+/* The lookup is done (or timed out). Both found: the play counts. Otherwise it is the old verdict: a listed film we say no to is "wrong", an unlisted film goes to the table. */
+function finishCheck(S, r) {
+  const cl = S.cl, loc = S.mode === 'local'; cl.web = cleanWeb(r);
+  if (cl.web.st === 'yes') {
+    cl.ok = true; cl.k = 'ok'; cl.wk = 1; S.ph = 'review'; S.rv = {}; S.note = 'Confirmed on Wikipedia.';
+    if (cl.f >= 0) { emitSong(S, cl.f); cl.sg = true; }
+    if (hooks.webok) hooks.webok(S, cl);
+    if (!loc) checkAcks(S);
+  } else if (cl.k === 'bad') {
+    cl.drew = drawN(S, cl.p, 1); S.ph = 'review'; S.rv = {}; if (hooks.wrong) hooks.wrong(S, cl.c, cl.f);
+  } else startVote(S, 'unl', cl.p, -1);
 }
 const allVoted = S => S.pl.every((p, i) => !p.on || p.left || S.vt.v[i]);
 function startVote(S, k, claimIdx, chIdx) {
@@ -131,6 +166,7 @@ function act(S, pi, a) {
   const turnOk = S.ph === 'turn' && (loc || (pi >= 0 && pi === S.tn));
   const who = loc ? S.tn : pi;
   const isHost = loc || (pi >= 0 && pi === hostSeat(S));
+  if (t === 'vsize') { if (!isHost || ![0, 1, 2].includes(a.n) || (S.vs === undefined ? 1 : S.vs) === a.n) return false; S.vs = a.n; return true; }   // the table creator sets how big the video window is, for everyone
   if (t === 'start') { if (S.ph !== 'lobby' || !isHost || P.length < 2) return false; deal(S); lg(S, 'Round 1 started.'); return true; }
   if (t === 'again') {
     if (S.ph !== 'over' || !isHost) return false;
@@ -142,38 +178,37 @@ function act(S, pi, a) {
     if (pi !== -1) return false;
     if (S.ph === 'review') { cl.k === 'ok' ? finalizeOk(S) : finalizeBad(S); return true; }
     if (S.ph === 'vote') { resolveVote(S); return true; }
+    if (S.ph === 'check') { finishCheck(S, {st: 'unk', n: 'Wikipedia did not answer in time.'}); return true; }
     return false;
+  }
+  if (t === 'webres') {      /* the answer of the Wikipedia lookup; only the server (or, in a same-phone game, the page itself) sends it */
+    if (pi !== -1 || S.ph !== 'check' || !cl || a.id !== cl.id) return false;
+    finishCheck(S, a.r); return true;
   }
   if (t === 'claim') {
     if (!turnOk) return false;
     if (!Number.isInteger(a.c) || !P[who].hand.includes(a.c) || !Number.isInteger(a.f) || a.f < -1 || a.f >= D.films.length) return false;
     const ok = a.f >= 0 ? D.films[a.f].set.has(a.c) && D.films[a.f].set.has(S.face) : null;
-    S.note = ''; S.hd = [];
-    S.cl = {p: who, c: a.c, f: a.f, ok, k: a.f < 0 ? 'unl' : ok ? 'ok' : 'bad', tier: S.hl, drew: [], sg: false};
-    if (a.f < 0) startVote(S, 'unl', who, -1);
-    else if (ok) { S.ph = 'review'; S.rv = {}; emitSong(S, a.f); S.cl.sg = true; if (!loc) checkAcks(S); }
-    else { S.cl.drew = drawN(S, who, 1); S.ph = 'review'; S.rv = {}; if (hooks.wrong) hooks.wrong(S, a.c, a.f); }
+    const q = typeof a.q === 'string' ? a.q.replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 60) : '';
+    S.note = ''; S.hd = []; S.cn = (S.cn || 0) + 1;
+    S.cl = {id: S.cn, p: who, c: a.c, f: a.f, q, ok, k: a.f < 0 ? 'unl' : ok ? 'ok' : 'bad', tier: S.hl, drew: [], sg: false, web: null, wk: 0};
+    if (a.f < 0 && !q) startVote(S, 'unl', who, -1);                      // nothing to look up: the table decides
+    else if (a.f < 0 || !ok) startCheck(S);                               // our list says no, or does not know the film: ask Wikipedia before giving the verdict
+    else { S.ph = 'review'; S.rv = {}; emitSong(S, a.f); S.cl.sg = true; if (!loc) checkAcks(S); }
     return true;
   }
   if (t === 'nomatch') {
     if (!turnOk) return false;
     drawN(S, who, 1); S.note = `${P[who].name} had no match and drew 1.`; lg(S, S.note); advance(S); return true;
   }
-  if (t === 'hint') {
-    if (!turnOk) return false;
+  if (t === 'hint') {       /* 1 highlight the cards that play (5 pts) · 2 a clue: another star from the film (2 pts) · 3 the film's name (costs 3 pts) */
+    if (!turnOk || (a.k !== 1 && a.k !== 2 && a.k !== 3) || S.hl >= a.k) return false;
     const pl = playableOf(S, who);
-    if (a.k === 1) { if (pl.length) S.hl = Math.max(S.hl, 1); return true; }
-    if (a.k === 2) {
-      if (S.ha) return false;
-      if (pl.length) {
-        pl.sort((x, y) => x.f[0] - y.f[0]);
-        S.ha = {c: pl[0].c, f: pl[0].f[0]}; S.hl = 2;
-        S.hd = drawN(S, who, HINT2_DRAW);
-        S.note = `${P[who].name} asked for the answer and drew ${S.hd.length}.`; lg(S, S.note);
-      } else S.ha = {c: -1, f: -1};
-      return true;
-    }
-    return false;
+    if (!pl.length) { if (S.ha) return false; S.ha = {c: -1, f: -1, x: -1}; return true; }      // nothing to play: nothing to give away, and no penalty
+    if (a.k >= 2 && !S.ha) { pl.sort((x, y) => x.f[0] - y.f[0]); S.ha = {c: pl[0].c, f: pl[0].f[0], x: clueFor(S, pl[0].f[0], pl[0].c)}; }
+    S.hl = a.k;
+    if (a.k >= 2) { S.note = `${P[who].name} asked for ${a.k === 2 ? 'a clue' : 'the film name'}.`; lg(S, S.note); }
+    return true;
   }
   if (t === 'ack') {
     if (S.ph !== 'review' || cl.k !== 'ok' || loc || pi < 0 || pi === cl.p) return false;
@@ -203,15 +238,15 @@ function act(S, pi, a) {
 function view(S, seat) {
   const loc = S.mode === 'local';
   const V = {r: S.rev, ph: S.ph, code: S.code, rd: S.rd, tn: S.tn, f: S.face, dn: S.draw.length, hl: S.hl, w: S.w, lf: S.lf, note: S.note || '', lg: S.lg.slice(0, 8),
-    seat: loc ? -1 : seat, host: hostSeat(S), dl: S.dl ? Math.max(0, S.dl - Date.now()) : 0, ev: S.ev, vt: S.vt, rv: S.rv, local: loc,
+    seat: loc ? -1 : seat, host: hostSeat(S), vs: S.vs === undefined ? 1 : S.vs, dl: S.dl ? Math.max(0, S.dl - Date.now()) : 0, ev: S.ev, vt: S.vt, rv: S.rv, local: loc,
     players: S.pl.map((p, i) => { const q = {uid: p.uid, name: p.name, pts: p.pts, on: p.on && !p.left ? 1 : 0, n: p.hand.length, vc: p.vc ? 1 : 0}; if (loc || i === seat) q.hand = p.hand.slice(); return q; }),
-    ha: (loc || seat === S.tn) ? S.ha : null, hd: (loc || seat === S.tn) ? S.hd : []};
+    ha: (loc || seat === S.tn) && S.ha ? {none: S.ha.c < 0 ? 1 : 0, x: S.hl >= 2 ? S.ha.x : -1, f: S.hl >= 3 ? S.ha.f : -1, yr: S.hl >= 2 && S.ha.x < 0 && S.ha.f >= 0 ? D.films[S.ha.f].y : ''} : null, hd: []};
   if (S.cl) {
     const c = S.cl, mine = loc || seat === c.p;
-    V.cl = {p: c.p, c: c.c, f: c.f, ok: c.ok === null ? -1 : +c.ok, k: c.k, tier: c.tier, disputed: c.disputed ? 1 : 0, nd: c.drew.length, drew: mine ? c.drew.slice() : []};
+    V.cl = {id: c.id, q: c.q || '', web: c.web, wk: c.wk ? 1 : 0, p: c.p, c: c.c, f: c.f, ok: c.ok === null ? -1 : +c.ok, k: c.k, tier: c.tier, disputed: c.disputed ? 1 : 0, nd: c.drew.length, drew: mine ? c.drew.slice() : []};
   }
   return V;
 }
 
-return {hooks, HAND, MAXP, REVIEW_MS, VOTE_MS, PTS, WIN_BONUS, HINT2_DRAW, ROLE, D, loadData, filmLabel, shared, verdict, cleanName, shuffle, rid, newState, addPlayer, hostSeat, deal, drawN, playableOf, act, view, lg};
+return {hooks, HAND, MAXP, REVIEW_MS, VOTE_MS, CHECK_MS, PTS, WIN_BONUS, ROLE, D, loadData, filmLabel, shared, verdict, cleanName, shuffle, rid, newState, addPlayer, hostSeat, deal, drawN, playableOf, act, view, lg};
 });

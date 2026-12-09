@@ -11,6 +11,7 @@ function client(name){ const c={name,V:null,sig:[],closed:false,evs:0};
   c.act=a=>post('/api/act',{code:c.code,pid:c.pid,a,dv:DV});
   return c; }
 (async()=>{
+  const mock=await new Promise(ok=>require('./mockwiki.js').start(PORT+1,ok));
   const A=client('Ajith'),B=client('Bala'),C=client('Chandu');
   DV=(await get('/api/health')).j.dv; ck(/^[0-9a-f]{10}$/.test(DV),'server reports a data version');
   let r=await post('/api/create',{name:'Ajith'}); ck(r.st===200&&r.j.code&&r.j.pid,'create'); A.code=B.code=C.code=r.j.code; A.pid=r.j.pid; A.uid=r.j.uid;
@@ -32,16 +33,36 @@ function client(name){ const c={name,V:null,sig:[],closed:false,evs:0};
   // hint 2 draws two
   const pl=act.V.players[act.V.seat].hand.map(c=>({c,f:E.shared(c,act.V.f)})).filter(x=>x.f.length);
   let pair;
-  if(pl.length){ await act.act({t:'hint',k:2}); await sleep(250); ck(act.V.ha&&act.V.ha.c>=0&&act.V.hd.length===2&&act.V.players[act.V.seat].hand.length===8,'hint2: answer + draw 2'); const other=cl.find(x=>x!==act); ck(!other.V.ha&&other.V.players[act.V.seat].n===8,'others see 8 cards, no answer'); pair=act.V.ha; }
+  if(pl.length){ await act.act({t:'hint',k:3}); await sleep(250); ck(act.V.hl===3&&act.V.ha&&act.V.ha.f>=0&&!('c' in act.V.ha)&&act.V.players[act.V.seat].hand.length===6,'hint 3: film name shown, nothing drawn, answer card not sent'); const other=cl.find(x=>x!==act); ck(!other.V.ha&&other.V.players[act.V.seat].n===6,'others see no hint'); const f0=act.V.ha.f, hc=pl.find(x=>x.f.includes(f0)); pair={c:hc.c,f:f0}; }
   else { await act.act({t:'nomatch'}); await sleep(250); }
   if(pair){ r=await act.act({t:'claim',c:pair.c,f:pair.f}); await sleep(300); ck(act.V.ph==='review'&&act.V.cl.ok===1,'review after correct claim'); ck(act.V.ev&&act.V.ev.f===pair.f&&B.V.ev&&B.V.ev.id===act.V.ev.id,'song event reaches everyone');
     ck(act.V.dl>5000,'review timer running'); const oth=cl.filter(x=>x!==act);
     await oth[0].act({t:'ack'}); await sleep(200); ck(act.V.ph==='review','still review after 1 of 2 acks'); await oth[1].act({t:'ack'}); await sleep(300);
-    ck(act.V.ph==='turn'&&act.V.players[act.V.seat].pts===2,'accepted: +2 points (hint 2 tier)'); ck(act.V.f===pair.c,'face updated'); }
-  // wrong claim + dispute flow
-  { const cur=cl[A.V.tn]; const card=cur.V.players[cur.V.seat].hand[0]; const wrong=E.D.films.find(f=>!f.set.has(card)||!f.set.has(cur.V.f));
-    await cur.act({t:'claim',c:card,f:wrong.i}); await sleep(250); ck(cur.V.ph==='review'&&cur.V.cl.k==='bad'&&cur.V.cl.drew.length===1,'wrong claim: claimant sees drew'); const o=cl.find(x=>x!==cur); ck(o.V.cl.drew.length===0&&o.V.cl.nd===1,'others do not see which card');
+    ck(act.V.ph==='turn'&&act.V.players[act.V.seat].pts===-3,'accepted: the film name costs 3 points'); ck(act.V.f===pair.c,'face updated'); }
+  // Wikipedia check (fake Wikipedia on PORT+1; the server must be started with WIKI_API=http://127.0.0.1:PORT+1/w/api.php)
+  const simple=E.D.films.filter(f=>/^[A-Za-z]{6,}$/.test(f.t));
+  const nm=i=>E.D.people[i].name;
+  let wi=0; const turn=()=>{ const cur=cl[A.V.tn]; const card=cur.V.players[cur.V.seat].hand[0]; const face=cur.V.f; const wrong=simple.filter(f=>!f.set.has(card)||!f.set.has(face))[wi++*7]; return {cur,card,face,wrong}; };   // a new film each time: the server remembers Wikipedia's answers
+  const allSee=ph=>cl.every(x=>x.V.ph===ph);
+  { const {cur,card,face,wrong}=turn(); mock.pages=[{title:wrong.t+' (film)',year:wrong.y,cast:['Nobody One','Nobody Two']}];
+    await cur.act({t:'claim',c:card,f:wrong.i}); await sleep(60);
+    await sleep(500); ck(cur.V.ph==='review'&&cur.V.cl.k==='bad'&&cur.V.cl.web&&cur.V.cl.web.st==='no'&&cur.V.cl.drew.length===1,'wrong claim: Wikipedia said no, claimant draws 1');
+    const o=cl.find(x=>x!==cur); ck(o.V.cl.web&&o.V.cl.web.st==='no'&&o.V.cl.web.url.startsWith('https://en.wikipedia.org/wiki/'),'the whole table sees the Wikipedia result');
     await cur.act({t:'next'}); await sleep(250); ck(cur.V.ph==='turn'&&cur.V.tn!==cur.V.seat,'moves on after wrong'); }
+  { const {cur,card,face,wrong}=turn(); mock.pages=[{title:wrong.t+' (film)',year:wrong.y,cast:[nm(card),nm(face),'Nobody Three']}]; const pts0=cur.V.players[cur.V.seat].pts, n0=cur.V.players[cur.V.seat].hand.length;
+    mock.delay=350; await cur.act({t:'claim',c:card,f:wrong.i}); await sleep(100); ck(cur.V.ph==='check'&&allSee('check'),'claim our list says no: everyone sees "checking Wikipedia"'); ck(cur.V.dl>5000,'check has a timer');
+    await sleep(1500); mock.delay=0; ck(cur.V.ph==='review'&&cur.V.cl.k==='ok'&&cur.V.cl.wk===1&&cur.V.cl.web.st==='yes'&&cur.V.players[cur.V.seat].hand.length===n0,'Wikipedia said yes: the play counts, nothing drawn');
+    for(const o of cl.filter(x=>x!==cur)) await o.act({t:'ack'}); await sleep(250); ck(cur.V.ph==='turn'&&cur.V.players[cur.V.seat].pts===pts0+10,'accepted: +10'); }
+  { const {cur,card,face}=turn(); mock.pages=[{title:'Mock Unlisted Movie',year:1999,cast:[nm(card),nm(face)]}]; mock.pages[0].title='Mock Unlisted Movie (film)';
+    await cur.act({t:'claim',c:card,f:-1,q:'Mock Unlisted Movie'}); await sleep(500); ck(cur.V.ph==='review'&&cur.V.cl.k==='ok'&&cur.V.cl.f===-1&&cur.V.cl.web.st==='yes','film outside our list: found on Wikipedia and accepted');
+    for(const o of cl.filter(x=>x!==cur)) await o.act({t:'ack'}); await sleep(250); ck(cur.V.ph==='turn','accepted without a song'); }
+  { const {cur,card,face}=turn(); mock.pages=[]; await cur.act({t:'claim',c:card,f:-1,q:'No Such Movie'}); await sleep(500);
+    ck(cur.V.ph==='vote'&&cur.V.vt.k==='unl','film Wikipedia does not know: the table votes'); for(const x of cl) await x.act({t:'vote',v:'n'}); await sleep(300); ck(cur.V.ph==='turn','vote resolved'); }
+  { const {cur,card,face,wrong}=turn(); mock.down=true; await cur.act({t:'claim',c:card,f:wrong.i}); await sleep(600);
+    ck(cur.V.ph==='review'&&cur.V.cl.k==='bad'&&cur.V.cl.web.st==='unk','Wikipedia down: falls back to the film list verdict'); mock.down=false; await cur.act({t:'next'}); await sleep(200); }
+  { const {cur,card,face,wrong}=turn(); const rr=await post('/api/check',{c:card,face,f:wrong.i,dv:DV}); mock.pages=[{title:wrong.t+' (film)',year:wrong.y,cast:[nm(card),nm(face)]}];
+    const r2=await post('/api/check',{c:card,face,f:wrong.i,dv:DV}); ck(rr.st===200&&r2.st===200&&r2.j.r.st==='yes','same-phone check endpoint answers');
+    ck((await post('/api/check',{c:card,face,f:wrong.i,dv:'0'})).st===409,'check endpoint refuses a page with an older film list'); ck((await post('/api/check',{c:-5,face,f:0,dv:DV})).st===400,'check endpoint refuses bad input'); await cur.act({t:'nomatch'}); await sleep(150); }
   // challenge flow on a correct claim
   { const cur=cl[A.V.tn]; const hand=cur.V.players[cur.V.seat].hand; const ok=hand.map(c=>({c,f:E.shared(c,cur.V.f)})).find(x=>x.f.length);
     if(ok){ await cur.act({t:'claim',c:ok.c,f:ok.f[0]}); await sleep(250); const oth=cl.filter(x=>x!==cur); await oth[0].act({t:'challenge'}); await sleep(250); ck(cur.V.ph==='vote'&&cur.V.vt.k==='challenge','challenge -> vote');
@@ -61,5 +82,5 @@ function client(name){ const c={name,V:null,sig:[],closed:false,evs:0};
   // oversize body
   r=await new Promise(ok=>{ const d='{"x":"'+'a'.repeat(20000)+'"}'; const q=http.request({port:PORT,path:'/api/act',method:'POST',headers:{'Content-Length':d.length}},res=>ok({st:res.statusCode})); q.on('error',()=>ok({st:'reset'})); q.end(d); }); ck(r.st===413||r.st==='reset','oversize body rejected');
   A.req.destroy();B.req.destroy(); await sleep(100);
-  console.log(fails?'FAILURES '+fails:'API OK'); process.exit(fails?1:0);
+  mock.close(); console.log(fails?'FAILURES '+fails:'API OK'); process.exit(fails?1:0);
 })();

@@ -1,0 +1,49 @@
+/* The live Wikipedia check, against a fake Wikipedia (tests/mockwiki.js). */
+const W = require('../lib/webcheck.js'), M = require('./mockwiki.js');
+let fails = 0; const ck = (c, m) => { if (!c) { fails++; console.log('FAIL', m); } else console.log('ok  ', m); };
+const P = (name, targets) => ({name, targets: targets || []});
+const PORT = 4710;
+const mock = M.start(PORT, async () => {
+  const wc = W.create({api: `http://127.0.0.1:${PORT}/w/api.php`, timeout: 1500, total: 3000});
+  mock.pages = [
+    {title: 'Eega (film)', year: 2012, cast: ['Nani (actor)', 'Samantha Ruth Prabhu', 'Sudeep', 'Not Our Card'], director: 'S. S. Rajamouli', music: 'M. M. Keeravani'},
+    {title: 'Vikram (2022 film)', year: 2022, cast: ['Kamal Haasan', 'Vijay Sethupathi', 'Fahadh Faasil']},
+    {title: 'Vikram (1986 film)', year: 1986, cast: ['Kamal Haasan', 'Dimple Kapadia']},
+    {title: 'Magadheera', year: 2009, cast: ['Ram Charan', 'Kajal Aggarwal', 'Dev Gill'], director: 'S. S. Rajamouli'},
+    {title: 'Stub (film)', year: 2015, cast: []}
+  ];
+  mock.typos = {'magadhira': 'magadheera'};
+
+  let r = await wc.run({title: 'Eega', year: 2012, people: [P('Nani'), P('Samantha', ['Samantha Ruth Prabhu'])]});
+  ck(r.st === 'yes' && r.a === 1 && r.b === 1 && r.pg === 'Eega (film)' && r.url === 'https://en.wikipedia.org/wiki/Eega_(film)', 'both in the cast: yes, with the article link (' + JSON.stringify(r) + ')');
+  r = await wc.run({title: 'Eega', year: 2012, people: [P('Nani'), P('Prabhas')]});
+  ck(r.st === 'no' && r.a === 1 && r.b === 0, 'one missing: no, and it says which');
+  r = await wc.run({title: 'Eega', year: 2012, people: [P('S. S. Rajamouli'), P('M. M. Keeravani')]});
+  ck(r.st === 'yes', 'director and music director count as being in the film');
+  r = await wc.run({title: 'Eega', year: 2012, people: [P('Not In Cast'), P('Nani')]});
+  ck(r.st === 'no' && r.a === 0, 'a name only mentioned in the plot does not count');
+  r = await wc.run({title: 'Eega', year: 2012, people: [P('Vijay'), P('Nani')]});
+  ck(r.st === 'no', 'a one-word card name does not match a longer name (Vijay is not Vijay Sethupathi)');
+  r = await wc.run({title: 'Vikram', year: 2022, people: [P('Vijay'), P('Kamal Haasan')]});
+  ck(r.st === 'no' && r.pg === 'Vikram (2022 film)', 'the article for the right year is the one used, Vijay is not Vijay Sethupathi');
+  r = await wc.run({title: 'Vikram', year: 2022, people: [P('Vijay Sethupathi'), P('Kamal Haasan')]});
+  ck(r.st === 'yes' && r.pg === 'Vikram (2022 film)', 'Vikram 2022: both found in the 2022 article');
+  r = await wc.run({title: 'Vikram', year: 1986, people: [P('Vijay Sethupathi'), P('Kamal Haasan')]});
+  ck(r.st === 'no' && r.pg === 'Vikram (1986 film)', 'Vikram 1986: no');
+  r = await wc.run({title: 'Stub', year: 2015, people: [P('Nani'), P('Sudeep')]});
+  ck(r.st === 'unk' && /no readable cast/i.test(r.n), 'an article with no cast list is not a "no"');
+  r = await wc.run({title: 'Nonexistent Movie', year: 2015, people: [P('Nani'), P('Sudeep')]});
+  ck(r.st === 'unk' && !r.url, 'no article found: unknown');
+  r = await wc.run({title: '', year: '', q: 'Magadhira', people: [P('Ram Charan'), P('Kajal Aggarwal')]});
+  ck(r.st === 'yes' && r.pg === 'Magadheera', 'a typed title with a spelling slip is found through the search suggestion');
+  r = await wc.run({title: '', year: '', q: 'eega', people: [P('Nani'), P('Sudeep')]});
+  ck(r.st === 'yes', 'a typed title that our list does not have is looked up on its own');
+  r = await wc.run({title: '', year: '', q: 'x', people: [P('Nani'), P('Sudeep')]});
+  ck(r.st === 'unk', 'a one-letter title is not searched');
+  const n0 = mock.calls.length; await wc.run({title: 'Eega', year: 2012, people: [P('Nani'), P('Sudeep')]}); ck(mock.calls.length === n0, 'answers are cached, so Wikipedia is not asked twice');
+  mock.down = true; r = await wc.run({title: 'Magadheera', year: 2009, people: [P('Ram Charan'), P('Kajal Aggarwal')]});
+  ck(r.st === 'unk' && /reach/i.test(r.n), 'Wikipedia down: unknown, never an exception'); mock.down = false;
+  ck(W.personIn(P('Jr. NTR'), {links: [{target: 'N. T. Rama Rao Jr.', text: 'Jr NTR'}], names: []}), 'known alias matches (Jr. NTR)');
+  ck(W.personIn(P('Nani', ['Nani (actor)']), {links: [{target: 'Nani (actor)', text: 'Nani'}], names: []}), 'link name recorded by the importer matches');
+  mock.close(); console.log(fails ? 'FAILURES ' + fails : 'WEBCHECK OK'); process.exit(fails ? 1 : 0);
+});

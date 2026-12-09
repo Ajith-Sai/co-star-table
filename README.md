@@ -1,9 +1,15 @@
-# Co-Star Table
+# Cast-a-Trophy
+
+*Cast pattu, Trophy kottu.*
+
+(Called Co-Star Table until December 2026. The web address and the GitHub name still say `co-star-table`, so old links keep working.)
 
 A website for playing a Telugu cinema card game with friends. Type a film, the site fact-checks it, a song from the movie plays by itself, and everyone can talk on video inside the page.
 
-- **Instant fact-check.** 138 cards, all actors who are active in films from 2000 on (plus popular Tamil heroes and heroines whose dubbed films were hits in Telugu), and 2,294 films from 2000 on (cast data from Wikidata, Wikipedia and IMDb's free dataset, merged, so a guess is checked against all three). Suggestions appear as you type.
-- **Hints.** "Highlight my playable cards" is free but scores 5 instead of 10. "Show me the answer" makes you **draw 2 cards** and scores 2.
+- **Instant fact-check.** 172 cards: actors who are active in films from 2000 on (plus popular Tamil heroes and heroines whose dubbed films were hits in Telugu) and 34 famous directors and music directors who worked with the most actors, and 2,316 films from 2000 on (cast and crew data from Wikidata, Wikipedia and IMDb's free dataset, merged, so a guess is checked against all three). Suggestions appear as you type, and a spelling slip still finds the film ("Magadhira" shows Magadheera), but Enter only picks a film when it is the one clear match.
+- **Hints.** Three, each worth less: "Show my playable cards" (a correct play then scores 5 instead of 10), "Give me a clue" (names another star or main character from the film, scores 2) and "Tell me the film" (shows the film's name, and the play then costs 3 points). "Skip: draw 1" scores nothing and draws a card. Nothing is drawn for hints any more.
+- **Wikipedia check before a verdict.** Our film list can be incomplete. When it says a pair is not in a film, or the film is not in the list at all (typed with "Check the web for …"), the server first asks the English Wikipedia whether both are in the article's cast, director or music line (`lib/webcheck.js`). The whole table sees "Checking Wikipedia…", then the result with a link to the article. Both found: the play counts. Not found, or Wikipedia cannot answer in about 12 seconds: the film list's verdict stands (a wrong play draws 1; an unlisted film goes to a table vote). `lib/wiki-names.txt` (written by the Wikipedia import) tells it which Wikipedia names belong to which card. Set `WIKI_API` to point it at another API address (the tests do). Wikipedia text is CC BY-SA 4.0; only the yes/no fact and a link are shown.
+- **Video window size.** The table creator picks Small, Medium or Large in the call window; everyone at the table sees it at that size.
 - **Challenges.** Other players accept or challenge an answer, and the table votes.
 - **Songs.** After a correct play, a 10-second clip from that film's soundtrack starts on everyone's screen. No button press needed during a game.
 - **Video call in the room.** In the page, no other tab. Camera and microphone, mute and camera-off buttons, works on phones.
@@ -98,7 +104,7 @@ Which people are in the deck: `node tools/trim-deck.js` rebuilds `public/data` f
 
 ### Wikipedia data
 
-The casts also come from English Wikipedia (text under CC BY-SA 4.0; only facts are kept). `tools/wiki-import.js` lists the film articles in the "<year> Telugu-language films" and "<year> Tamil-language films" categories from 2000 on, reads only the infobox `starring` line and the `Cast` section of each (`tools/wikiparse.js`), matches the people to deck cards by name and by the films we already know for them, and writes `tools/wiki-films.txt`. It asks Wikipedia politely (one request at a time, a User-Agent that says who we are), and the sandbox the site is built in cannot reach Wikipedia, so `.github/workflows/wiki.yml` runs it. Touch `tools/wiki-run.txt` and push (or start **Wikipedia import** by hand) to run it again; `tools/wiki-report.txt` shows which cards matched. `npm run test:wiki` tests the reader against a fake Wikipedia.
+The casts also come from English Wikipedia (text under CC BY-SA 4.0; only facts are kept). `tools/wiki-import.js` lists the film articles in the "<year> Telugu-language films" and "<year> Tamil-language films" categories from 2000 on, reads only the infobox `starring` line and the `Cast` section of each (`tools/wikiparse.js`), matches the people to deck cards by name and by the films we already know for them, and writes `tools/wiki-films.txt`. It asks Wikipedia politely (one request at a time, a User-Agent that says who we are), and the sandbox the site is built in cannot reach Wikipedia, so `.github/workflows/wiki.yml` runs it. Touch `tools/wiki-run.txt` and push (or start **Wikipedia import** by hand) to run it again; `tools/wiki-report.txt` shows which cards matched. It also reads the infobox `director` and `music` lines, so the director and music-director cards get their films, and writes `lib/wiki-names.txt` (which Wikipedia name belongs to which card) for the live check. `npm run test:wiki` tests the reader against a fake Wikipedia.
 
 ### IMDb data
 
@@ -121,7 +127,7 @@ Only use pictures you have the right to use on your site. This site does not fet
 - **Data can be incomplete.** Casts come from Wikidata, Wikipedia and IMDb. IMDb lists only the top-billed people of a film, so some real co-stars are still missing. That is why any answer can be challenged or disputed.
 - **Old pages refresh themselves.** The game names cards and films by their place in the deck, so a page that loaded an older deck would name the wrong film. The server gives the deck a version (`X-Data-Version` on the data files, `dv` in every table update); a move from another version is refused and the page reloads itself.
 - **Wrong verdicts are logged.** Each call of "wrong" and each dispute the table accepts is written to the server log as one JSON line (`wrong-verdict`, `dispute-accepted`: the two cards, the film, and the films they do share), so missing data can be found and fixed. No player names are logged.
-- **Tests.** `npm test` plays many random games against the rules in `public/js/engine.js`, which run the same on the server and in the browser. With the server running, `PORT=3000 npm run test:api` checks tables, private hands, challenges and video signalling with several simulated players.
+- **Tests.** `npm test` plays many random games against the rules in `public/js/engine.js`, which run the same on the server and in the browser. `npm run test:webcheck` tests the live Wikipedia check against a fake Wikipedia. The API test needs a fake Wikipedia too: start the server with `WIKI_API=http://127.0.0.1:3001/w/api.php PORT=3000 node server.js`, then run `PORT=3000 npm run test:api` (it starts the fake on port 3001). It checks tables, private hands, the Wikipedia check, challenges, video size and signalling with several simulated players.
 
 ## What is in this folder
 

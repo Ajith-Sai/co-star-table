@@ -43,6 +43,8 @@ ck(['Ram Charan', 'Kajal Aggarwal', 'Srihari'].every(t => inline.links.some(l =>
 const ubl = P.parseCast('{{Infobox film\n| starring = {{ubl|[[Prabhas]]|[[Anushka Shetty|Anushka]]}}\n}}');
 ck(ubl.links.map(l => l.target).join() === 'Prabhas,Anushka Shetty', 'unbulleted list template keeps the pipes inside links');
 ck(P.filmTitle('Mirai (2025 film)') === 'Mirai' && P.filmTitle('Eega (Telugu film)') === 'Eega' && P.filmTitle('Vikram (2022 Tamil film)') === 'Vikram' && P.filmTitle('Pushpa: The Rise') === 'Pushpa: The Rise', 'film titles lose their disambiguation');
+const crew = P.parseCrew('{{Infobox film\n| director = [[S. S. Rajamouli]]\n| starring = [[Prabhas]]\n| music = [[M. M. Keeravani]]\n| cinematography = [[K. K. Senthil Kumar]]\n}}\n');
+ck(crew.links.map(l => l.target).join() === 'S. S. Rajamouli,M. M. Keeravani', 'reads the infobox director and music lines, nothing else');
 ck(P.bareName('Nani (actor)') === 'Nani' && P.bareName('Vijay') === 'Vijay', 'person names lose their disambiguation');
 
 // ---- importer against a fake Wikipedia
@@ -77,7 +79,7 @@ srv.listen(0, async () => {
   const lines = known.map(([t, y, who]) => `${t}|${y}|${who.map(id).join('')}`);
   ['films1.txt', 'films2.txt', 'films3.txt'].forEach((f, k) => fs.writeFileSync(path.join(deck, f), (k === 0 ? lines.join('\n') + '\n' : '')));
   const out = path.join(dir, 'wiki-films.txt'), rep = path.join(dir, 'wiki-report.txt');
-  const child = spawn(process.execPath, [path.join(__dirname, '..', 'tools', 'wiki-import.js')], {env: {...process.env, WIKI_API: `http://127.0.0.1:${srv.address().port}/w/api.php`, DECK_DIR: deck, WIKI_OUT: out, WIKI_REPORT: rep,
+  const child = spawn(process.execPath, [path.join(__dirname, '..', 'tools', 'wiki-import.js')], {env: {...process.env, WIKI_API: `http://127.0.0.1:${srv.address().port}/w/api.php`, DECK_DIR: deck, WIKI_OUT: out, WIKI_REPORT: rep, WIKI_NAMES: path.join(dir, 'wiki-names.txt'),
     WIKI_YEARS: '2012-2021', WIKI_LANGS: 'Telugu,Tamil', WIKI_DELAY_MS: '0', WIKI_MIN_ARTICLES: '1'}});
   let log = ''; child.stdout.on('data', d => log += d); child.stderr.on('data', d => log += d);
   child.on('exit', code => {
@@ -93,6 +95,8 @@ srv.listen(0, async () => {
     ck(!find('Oka Cinema'), 'a film with one deck actor is not written');
     ck(!find('Wrong Vijay'), 'the other Vijay ("Vijay (director)") does not become the card');
     ck(/Information|CC BY-SA/.test(fs.readFileSync(rep, 'utf8')), 'report carries the license line');
+    const nm = fs.existsSync(path.join(dir, 'wiki-names.txt')) ? fs.readFileSync(path.join(dir, 'wiki-names.txt'), 'utf8') : '';
+    ck(/^Samantha\|Samantha Ruth Prabhu/m.test(nm) && /^Vijay\|Vijay \(actor\)/m.test(nm) && !/Prabhas Sreenu/.test(nm), 'writes the card -> Wikipedia link names file for the live check');
     srv.close(); process.exit(fails ? 1 : 0);
   });
 });

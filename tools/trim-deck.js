@@ -3,8 +3,8 @@
    plus the hand-written Tamil-star supplement in tools/dubbed-hits.txt, the IMDb casts in tools/imdb-films.txt and the Wikipedia casts in tools/wiki-films.txt.
      node tools/trim-deck.js
    Rules (set by the owner): only films released in 2000 or later, only actors who are in at least MIN of those films
-   (so the faces are the ones everybody knows), no directors or music directors, and a film stays only if two or more
-   deck actors are in it (otherwise it can never settle a play). Popular Tamil heroes and heroines whose dubbed films were
+   (so the faces are the ones everybody knows), directors and music directors only from the CREW list below (the famous ones who worked with the
+   most actors), and a film stays only if two or more deck cards are in it (otherwise it can never settle a play). Popular Tamil heroes and heroines whose dubbed films were
    big hits in Telugu are added from the supplement (leads only, no side actors).
    Edit KEEP / DROP below, or tools/dubbed-hits.txt, to add or remove a person. */
 const fs = require('fs'), path = require('path');
@@ -13,6 +13,12 @@ const SRC = path.join(__dirname, 'full-deck'), OUT = path.join(__dirname, '..', 
 const FILES = ['people.txt', 'films1.txt', 'films2.txt', 'films3.txt'];
 const D = Engine.loadData(FILES.map(f => fs.readFileSync(path.join(SRC, f), 'utf8')));
 const FROM_YEAR = 2000, MIN = 8, ACTOR_ROLES = 'HECVSKXY';
+/* The famous directors and music directors, chosen by how many different deck actors they worked with. Names are as in the Wikidata export.
+   More come from tools/dubbed-hits.txt ("@Name|D" or "@Name|M"). */
+const CREW = ['S. S. Rajamouli', 'Trivikram Srinivas', 'Sukumar', 'Puri Jagannadh', 'Koratala Siva', 'Boyapati Srinu', 'V. V. Vinayak', 'Srinu Vaitla', 'Anil Ravipudi',
+  'Harish Shankar', 'Surender Reddy', 'Gopichand Malineni', 'Sekhar Kammula', 'Krishna Vamsi', 'K. Raghavendra Rao',                          // directors
+  'Devi Sri Prasad', 'Mani Sharma', 'M. M. Keeravani', 'Thaman S', 'Chakri', 'Anoop Rubens', 'Mickey J. Meyer', 'R. P. Patnaik', 'Saluri Koteswara Rao',
+  'Ilaiyaraaja', 'A. R. Rahman', 'Harris Jayaraj', 'Yuvan Shankar Raja'];                                                                   // music directors
 const KEEP = ['Keerthy Suresh', 'Sai Pallavi', 'Nithya Menen',                          // famous, just under MIN
   'Rajinikanth', 'Kamal Haasan', 'Simran'];                                             // Tamil stars already in the export; their Telugu hits are dubs
 const DROP = ['Kona Venkat', 'Benarjee', 'Tammareddy Chalapathi Rao', 'Raja Abel', 'Srinivas Avasarala', 'Ravi Prakash', 'Jeeva', 'Rahul Ravindran',
@@ -31,8 +37,9 @@ const cleanTitle = (t, y) => { let c = t.replace(/\s*\(\d{4}( film)?\)/gi, '').t
 const nameOf = new Map(D.people.map(p => [p.i, p.name]));
 const roster = new Map();            // name -> role, in deck order
 const stars = new Set(KEEP);         // names allowed a smaller playable minimum
-D.people.filter(p => !DROP.includes(p.name) && ACTOR_ROLES.includes(p.role) &&
-  (KEEP.includes(p.name) || p.films.filter(i => modern(D.films[i])).length >= MIN)).forEach(p => roster.set(p.name, p.role));
+D.people.filter(p => !DROP.includes(p.name) && (ACTOR_ROLES.includes(p.role)
+  ? (KEEP.includes(p.name) || p.films.filter(i => modern(D.films[i])).length >= MIN)
+  : CREW.includes(p.name))).forEach(p => roster.set(p.name, p.role));
 // The film store: one entry per film, found again by spelling-forgiving title keys, so the same film from Wikidata, IMDb and the supplement becomes one entry.
 const store = [], byKey = new Map();
 function addFilm(t, y) { const f = { t: cleanTitle(t, y), y: +y, names: new Set(), keys: titleKeys(t) }; store.push(f); f.keys.forEach(k => { if (!byKey.has(k)) byKey.set(k, []); byKey.get(k).push(f); }); return f; }

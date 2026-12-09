@@ -28,11 +28,12 @@ function linksIn(s) {
 }
 const plain = s => s.replace(LINK, (m, t, d) => d || t).replace(/'{2,}/g, '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 
-/* The text of the infobox "starring" parameter. */
-function starringBlock(wikitext) {
-  const m = /\n\s*\|\s*starring\s*=([\s\S]*?)(?=\n\s*\|\s*[A-Za-z_ ]+?\s*=|\n\s*\}\})/i.exec(wikitext);
+/* The text of one infobox parameter ("starring", "director", "music"). */
+function paramBlock(wikitext, name) {
+  const m = new RegExp('\\n\\s*\\|\\s*' + name + '\\s*=([\\s\\S]*?)(?=\\n\\s*\\|\\s*[A-Za-z_ ]+?\\s*=|\\n\\s*\\}\\})', 'i').exec(wikitext);
   return m ? m[1] : '';
 }
+const starringBlock = wikitext => paramBlock(wikitext, 'starring');
 
 /* The text of the Cast section, down to the next heading of the same or a higher level. Sub-headings (Main cast, Supporting cast) stay in. */
 function castSection(wikitext) {
@@ -72,9 +73,21 @@ function parseCast(wikitext) {
   return {links, names};
 }
 
+/* Directors and music directors come from the infobox "director" and "music" lines. Same shape as parseCast. */
+function parseCrew(wikitext) {
+  const links = [], names = [];
+  for (const key of ['director', 'music']) {
+    strip(paramBlock(wikitext, key)).split('\n').map(l => l.replace(/^[\s*#:;]+/, '').trim()).filter(Boolean).forEach(chunk => {
+      linksIn(chunk).forEach(l => links.push(l));
+      plain(chunk.replace(LINK, ' , ')).split(/\s*(?:,|&|\band\b|\/|;)\s*/).forEach(n => { n = n.trim(); if (n && n.split(' ').length <= 4 && /^[A-Z]/.test(n)) names.push(n); });
+    });
+  }
+  return {links, names};
+}
+
 /* "Mirai (2025 film)", "Eega (Telugu film)", "Vikram (2022 Tamil film)" -> "Mirai", "Eega", "Vikram". */
 const filmTitle = t => String(t || '').replace(/\s*\((?:\d{4}\s+)?(?:[A-Za-z-]+\s+)?(?:film|movie)\)\s*$/i, '').trim();
 /* "Nani (actor)" -> "Nani". */
 const bareName = t => String(t || '').replace(/\s*\([^)]*\)\s*$/, '').trim();
 
-module.exports = {strip, linksIn, plain, starringBlock, castSection, actorPart, parseCast, filmTitle, bareName};
+module.exports = {strip, linksIn, plain, paramBlock, starringBlock, castSection, actorPart, parseCast, parseCrew, filmTitle, bareName};

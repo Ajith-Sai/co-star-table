@@ -16,7 +16,7 @@ for (let g=0; g<60; g++) {
     if(S.ph==='turn'){
       const pi=S.tn, pl=E.playableOf(S,pi), r=Math.random();
       if(r<0.15) E.act(S,pi,{t:'hint',k:1});
-      if(r>0.8 && pl.length){ const before=S.pl[pi].hand.length; E.act(S,pi,{t:'hint',k:2}); ck(S.hd.length===2&&S.pl[pi].hand.length===before+2,'hint2 draws 2'); ck(E.act(S,pi,{t:'hint',k:2})===false,'hint2 once'); }
+      if(r>0.8 && pl.length){ const before=S.pl[pi].hand.length; ck(E.act(S,pi,{t:'hint',k:2}),'clue'); ck(S.hl===2&&S.pl[pi].hand.length===before&&S.ha&&S.ha.c>=0,'clue draws nothing'); const v=E.view(S,pi); ck(v.ha&&v.ha.f===-1&&!('c' in v.ha),'clue hides the film and the card'); ck(E.act(S,pi,{t:'hint',k:2})===false,'clue once'); if(Math.random()<0.5){ ck(E.act(S,pi,{t:'hint',k:3}),'film name'); ck(E.view(S,pi).ha.f>=0&&S.hl===3,'film name shown'); } }
       const cur=E.playableOf(S,pi);
       if(cur.length && Math.random()<0.9){ const c=(S.ha&&S.ha.c>=0)?S.ha:{c:cur[0].c,f:cur[0].f[0]}; ck(E.act(S,pi,{t:'claim',c:c.c,f:c.f}),'claim'); }
       else if(Math.random()<0.5 && S.pl[pi].hand.length){ // wrong claim
@@ -26,6 +26,9 @@ for (let g=0; g<60; g++) {
       const r=Math.random();
       if(S.cl.k==='ok'){ if(r<0.2){ const o=(S.cl.p+1)%np; E.act(S,o,{t:'challenge'}); } else { const cp=S.cl.p; for(let i=0;i<np;i++) if(i!==cp) E.act(S,i,{t:'ack'}); if(S.ph==='review') E.act(S,-1,{t:'timeout'}); } }
       else { if(r<0.3) E.act(S,S.cl.p,{t:'dispute'}); else E.act(S,r<0.6?S.cl.p:-1,r<0.6?{t:'next'}:{t:'timeout'}); }
+    } else if(S.ph==='check'){
+      const r=Math.random(); if(r<0.4) E.act(S,-1,{t:'webres',id:S.cl.id,r:{st:'yes',pg:'X (film)',url:'https://en.wikipedia.org/wiki/X_(film)',a:1,b:1}}); else if(r<0.8) E.act(S,-1,{t:'webres',id:S.cl.id,r:{st:'no',a:1,b:0}}); else E.act(S,-1,{t:'timeout'});
+      ck(S.ph!=='check','check phase always ends');
     } else if(S.ph==='vote'){
       for(let i=0;i<np;i++) E.act(S,i,{t:'vote',v:Math.random()<0.5?'y':'n'}); if(S.ph==='vote') E.act(S,-1,{t:'timeout'});
     }
@@ -51,4 +54,36 @@ const S4=E.newState('W','online'); E.addPlayer(S4,'A','a'); E.addPlayer(S4,'B','
 // force a playable pair
 let found=false; for(const f of D.films){ if(f.m.length>=2){ const a=f.m[0],b=f.m[1]; S4.face=a; S4.pl[S4.tn].hand=[b, ...S4.pl[S4.tn].hand.filter(x=>x!==b&&x!==a)]; S4.draw=S4.draw.filter(x=>x!==a&&x!==b); S4.pl[1-S4.tn].hand=S4.pl[1-S4.tn].hand.filter(x=>x!==a&&x!==b); S4.film=f.i; found=true; ck(E.act(S4,S4.tn,{t:'claim',c:b,f:f.i}),'claim ok'); break; } }
 ck(S4.ev&&S4.ev.id===1&&S4.ev.f>=0,'song emitted at claim'); E.act(S4,1-S4.tn===S4.cl.p?S4.tn:1-S4.cl.p,{t:'ack'}); ck(S4.ev.id===1,'no re-emit on accept');
+// hints: 5 / 2 / -3 points, a clue is a third person from the film, skip draws 1 for nothing
+function force(T){ for(const f of D.films){ if(f.m.length>=3){ const a=f.m[0],b=f.m[1],pi=T.tn; T.face=a; T.pl.forEach(p=>{p.hand=p.hand.filter(x=>x!==a&&x!==b);}); T.draw=T.draw.filter(x=>x!==a&&x!==b); T.pl[pi].hand.unshift(b); return {a,b,f}; } } }
+for(const k of [0,1,2,3]){ const T=E.newState('H'+k,'online'); E.addPlayer(T,'A','a'); E.addPlayer(T,'B','b'); E.act(T,0,{t:'start'}); const pi=T.tn, F=force(T);
+  for(let h=1;h<=k;h++) ck(E.act(T,pi,{t:'hint',k:h}),'hint '+h+' accepted');
+  if(k>=2){ const v=E.view(T,pi); ck(v.ha.x>=0&&F.f.m.includes(v.ha.x)&&v.ha.x!==F.a&&v.ha.x!==F.b,'clue is a third person from the film'); ck((v.ha.f>=0)===(k===3),'film name only after hint 3'); ck(!E.view(T,1-pi).ha,'other players see no hint'); }
+  E.act(T,pi,{t:'claim',c:F.b,f:F.f.i}); E.act(T,1-pi,{t:'ack'}); ck(T.pl[pi].pts===E.PTS[k]&&T.ph==='turn','tier '+k+' scores '+E.PTS[k]+' (got '+T.pl[pi].pts+')'); }
+ck(E.PTS.join()==='10,5,2,-3','points table is 10, 5, 2, -3');
+{ const T=E.newState('HS','online'); E.addPlayer(T,'A','a'); E.addPlayer(T,'B','b'); E.act(T,0,{t:'start'}); const pi=T.tn, n=T.pl[pi].hand.length, pts=T.pl[pi].pts; E.act(T,pi,{t:'nomatch'}); ck(T.pl[pi].hand.length===n+1&&T.pl[pi].pts===pts,'skip: draw 1, no points'); }
+{ const T=E.newState('HN','online'); E.addPlayer(T,'A','a'); E.addPlayer(T,'B','b'); E.act(T,0,{t:'start'}); const pi=T.tn; T.pl[pi].hand=T.pl[pi].hand.filter(c=>!E.shared(c,T.face).length); ck(E.act(T,pi,{t:'hint',k:2})&&E.view(T,pi).ha.none===1&&T.hl===0,'nothing to play: hints say so and cost nothing'); ck(!E.act(T,pi,{t:'hint',k:3}),'and give nothing more'); }
+{ const T=E.newState('HV','online'); E.addPlayer(T,'A','a'); E.addPlayer(T,'B','b'); ck(E.view(T,0).vs===1,'video window starts medium'); ck(!E.act(T,1,{t:'vsize',n:2}),'only the table creator sets the video size'); ck(E.act(T,0,{t:'vsize',n:2})&&E.view(T,1).vs===2,'creator sets it, everyone sees it'); ck(!E.act(T,0,{t:'vsize',n:9}),'bad size refused'); }
+// Wikipedia check before a verdict
+function table(){ const T=E.newState('WC','online'); E.addPlayer(T,'A','a'); E.addPlayer(T,'B','b'); E.act(T,0,{t:'start'}); return T; }
+function wrongFilm(T,card){ return D.films.find(f=>!f.set.has(card)||!f.set.has(T.face)).i; }
+{ const T=table(), pi=T.tn, card=T.pl[pi].hand[0], hand0=T.pl[pi].hand.length, f=wrongFilm(T,card); let asked=null; E.hooks.check=(S,cl)=>{asked=cl.id;};
+  ck(E.act(T,pi,{t:'claim',c:card,f}),'wrong claim accepted'); ck(T.ph==='check'&&asked===T.cl.id,'wrong claim waits for the web check'); ck(T.pl[pi].hand.length===hand0,'nothing drawn while checking');
+  ck(!E.act(T,pi,{t:'webres',id:T.cl.id,r:{st:'yes'}}),'a player cannot send the web result'); ck(!E.act(T,-1,{t:'webres',id:T.cl.id+5,r:{st:'yes'}}),'a result for another claim is ignored'); ck(T.ph==='check','still checking');
+  const V=E.view(T,1); ck(V.ph==='check'&&V.cl.k==='bad'&&V.cl.drew.length===0&&V.dl>=0,'everyone sees the check');
+  ck(E.act(T,-1,{t:'webres',id:T.cl.id,r:{st:'no',pg:'Some film',url:'https://evil.example/x',a:1,b:0}}),'web says no'); ck(T.ph==='review'&&T.cl.k==='bad'&&T.cl.drew.length===1&&T.pl[pi].hand.length===hand0+1,'no: wrong verdict, draws 1'); ck(T.cl.web.url==='','a link that is not Wikipedia is dropped'); ck(E.view(T,1).cl.web.st==='no','result is shown to the table');
+  ck(E.act(T,pi,{t:'dispute'}),'dispute still possible after a web no'); }
+{ const T=table(), pi=T.tn, card=T.pl[pi].hand[0], f=wrongFilm(T,card); let logged=0; E.hooks.check=()=>{}; E.hooks.webok=()=>{logged++;};
+  E.act(T,pi,{t:'claim',c:card,f}); const id=T.cl.id; ck(E.act(T,-1,{t:'webres',id,r:{st:'yes',pg:'Eega (film)',url:'https://en.wikipedia.org/wiki/Eega_(film)',a:1,b:1}}),'web says yes');
+  ck(T.ph==='review'&&T.cl.k==='ok'&&T.cl.wk===1&&T.cl.drew.length===0&&logged===1,'yes: the play counts, no card drawn'); ck(E.view(T,1).cl.web.url.startsWith('https://en.wikipedia.org/wiki/'),'link kept');
+  const o=1-pi; E.act(T,o,{t:'ack'}); ck(T.ph==='turn'&&T.pl[pi].pts===10&&T.face===card,'accepted: scored and card on the table'); E.hooks.webok=null; }
+{ const T=table(), pi=T.tn, card=T.pl[pi].hand[0], f=wrongFilm(T,card); E.act(T,pi,{t:'claim',c:card,f}); ck(E.act(T,-1,{t:'timeout'}),'timeout while checking'); ck(T.ph==='review'&&T.cl.k==='bad'&&T.cl.web.st==='unk','timeout falls back to the film list'); }
+{ const T=table(), pi=T.tn, card=T.pl[pi].hand[0]; E.act(T,pi,{t:'claim',c:card,f:-1,q:'  Some <b>film</b>\n name '}); ck(T.ph==='check'&&T.cl.k==='unl'&&T.cl.q==='Some bfilm/b name','unlisted film with a typed name is looked up (markup removed)');
+  E.act(T,-1,{t:'webres',id:T.cl.id,r:{st:'no'}}); ck(T.ph==='vote'&&T.vt.k==='unl','web could not confirm: the table votes'); }
+{ const T=table(), pi=T.tn, card=T.pl[pi].hand[0]; E.act(T,pi,{t:'claim',c:card,f:-1,q:'Unknown Film'}); E.act(T,-1,{t:'webres',id:T.cl.id,r:{st:'yes',pg:'Unknown Film',url:'https://en.wikipedia.org/wiki/Unknown_Film',a:1,b:1}});
+  ck(T.ph==='review'&&T.cl.k==='ok'&&T.cl.f===-1,'unlisted film confirmed on the web is accepted'); E.act(T,1-pi,{t:'ack'}); ck(T.ph==='turn'&&T.lf===-1,'accepted without a song'); }
+{ const T=table(), pi=T.tn, card=T.pl[pi].hand[0]; E.act(T,pi,{t:'claim',c:card,f:-1}); ck(T.ph==='vote','unlisted with no name goes straight to the table'); }
+{ const L=E.newState('LOCAL','local'); E.addPlayer(L,'A',''); E.addPlayer(L,'B',''); E.deal(L); const card=L.pl[L.tn].hand[0], f=wrongFilm(L,card); E.hooks.check=()=>{};
+  E.act(L,L.tn,{t:'claim',c:card,f}); ck(L.ph==='check','same-phone game also checks'); E.act(L,-1,{t:'webres',id:L.cl.id,r:{st:'yes',a:1,b:1}}); ck(L.ph==='review'&&L.cl.k==='ok','same-phone: yes is accepted'); E.act(L,L.tn,{t:'next'}); ck(L.ph==='turn','same-phone: next player'); }
+E.hooks.check=null;
 console.log(fails?'FAILURES '+fails:'ENGINE OK');

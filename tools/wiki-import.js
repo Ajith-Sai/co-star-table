@@ -9,22 +9,23 @@
 
    What it does:
    1. Lists the film articles in "Category:<year> Telugu-language films" and "<year> Tamil-language films" for 2000 to this year.
-   2. Downloads their wikitext (50 articles per request) and keeps only the cast: the infobox "starring" line and the "Cast" section
-      (see tools/wikiparse.js). Everything else in an article is ignored.
+   2. Downloads their wikitext (50 articles per request) and keeps only the cast: the infobox "starring" line and the "Cast" section, plus the
+      infobox "director" and "music" lines (see tools/wikiparse.js). Everything else in an article is ignored.
    3. Finds each deck card's Wikipedia link names. It matches the films we already know for that card to their articles, counts which
       link targets show up in those casts and keeps the ones whose name fits the card. So "Vijay" and "Vijay Sethupathi" stay apart.
    4. Writes tools/wiki-films.txt: every film that has two or more deck actors in its Wikipedia cast. Lines are "Title|year|Name;Name".
       tools/trim-deck.js merges it into the deck, together with the Wikidata and IMDb casts.
-   5. Writes tools/wiki-report.txt: counts, which cards matched, and sample casts to check by eye.
+   5. Writes lib/wiki-names.txt (card -> Wikipedia link names, used by the live check on the site) and tools/wiki-report.txt: counts, which cards matched, and sample casts to check by eye.
    Wikipedia text is CC BY-SA 4.0. Only facts (who is in which film) are kept, as a small derived list. */
 const fs = require('fs'), path = require('path');
 const Engine = require('../public/js/engine.js');
 const {titleKeys, nameCompat, clean, ALIAS} = require('./titlekey.js');
-const {parseCast, filmTitle, bareName} = require('./wikiparse.js');
+const {parseCast, parseCrew, filmTitle, bareName} = require('./wikiparse.js');
 
 const API = process.env.WIKI_API || 'https://en.wikipedia.org/w/api.php';
 const UA = 'CoStarTable/1.0 (https://co-star-table.onrender.com; https://github.com/Ajith-Sai/co-star-table) node-fetch';
 const DECK = process.env.DECK_DIR || path.join(__dirname, '..', 'public', 'data');
+const NAMES = process.env.WIKI_NAMES || path.join(__dirname, '..', 'lib', 'wiki-names.txt');
 const OUT = process.env.WIKI_OUT || path.join(__dirname, 'wiki-films.txt'), REP = process.env.WIKI_REPORT || path.join(__dirname, 'wiki-report.txt');
 const THIS_YEAR = new Date().getFullYear();
 const [Y0, Y1] = (process.env.WIKI_YEARS || `2000-${THIS_YEAR}`).split('-').map(Number);
@@ -90,8 +91,9 @@ async function eachArticle(titles, fn) {
   // 2. Their casts
   const parsed = []; let withCast = 0, plainOnly = 0;
   await eachArticle([...articles.keys()], (title, text) => {
-    const c = parseCast(text); if (c.links.length || c.names.length) withCast++; if (!c.links.length && c.names.length) plainOnly++;
-    parsed.push({title, ft: filmTitle(title), year: articles.get(title), links: [...new Set(c.links.map(l => l.target))], names: [...new Set(c.names)]});
+    const c = parseCast(text), k = parseCrew(text);       // k: the infobox director and music lines, so directors and music directors can be cards too
+    if (c.links.length || c.names.length) withCast++; if (!c.links.length && c.names.length) plainOnly++;
+    parsed.push({title, ft: filmTitle(title), year: articles.get(title), links: [...new Set([...c.links, ...k.links].map(l => l.target))], names: [...new Set([...c.names, ...k.names])]});
     if (parsed.length % 1000 === 0) say(`  ${parsed.length} articles read`);
   });
   say(`${parsed.length} articles read; ${withCast} have a readable cast (${plainOnly} with plain names only).`);
@@ -129,6 +131,10 @@ async function eachArticle(titles, fn) {
   const accepted = new Map(); owner.forEach(c => { if (!accepted.has(c.n)) accepted.set(c.n, []); accepted.get(c.n).push(`${c.t} (${c.v})`); });
   const plainName = new Map(names.filter(n => clean(n).split(' ').length >= 2).flatMap(n => [[clean(n), n], ...(ALIAS[n] || []).map(x => [clean(x), n])]));
   say(`${accepted.size} of ${names.length} cards matched to Wikipedia link names.`);
+  // The live check on the site (lib/webcheck.js) reads this: card name -> the Wikipedia link names it was matched to
+  fs.mkdirSync(path.dirname(NAMES), {recursive: true});
+  const byCard = new Map(); owner.forEach(c => { if (!byCard.has(c.n)) byCard.set(c.n, []); byCard.get(c.n).push(c.t.replace(/[|;]/g, ' ')); });
+  fs.writeFileSync(NAMES, [...byCard].map(([n, ts]) => `${n}|${ts.join(';')}`).join('\n') + '\n');
 
   // 4. Casts -> deck films
   const lines = [];

@@ -45,6 +45,14 @@ const ALIAS = {
   'Ram Charan': ['Ram Charan Teja', 'Ram Charan Konidela'],
   'Ali': ['Ali Basha'],
   'Kalyan Ram': ['Nandamuri Kalyan Ram'],
+  'Shankar': ['S. Shankar', 'Shankar Shanmugam'],
+  'Devi Sri Prasad': ['Devi Sri Prasad'],
+  'Thaman S': ['S. Thaman', 'Thaman', 'S S Thaman'],
+  'Saluri Koteswara Rao': ['Koti', 'Saluri Koti'],
+  'Anirudh Ravichander': ['Anirudh'],
+  'Mickey J. Meyer': ['Mickey J Meyer'],
+  'R. P. Patnaik': ['RP Patnaik', 'R P Patnaik'],
+  'Yuvan Shankar Raja': ['Yuvan Shankar Raja'],
 };
 const tokens = s => clean(s).split(' ').filter(Boolean);
 function nameCompat(deckName, imdbName) {

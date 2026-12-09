@@ -1,7 +1,7 @@
-/* Co-Star Table: the website. Pages, the table screens, and the glue between the server, songs and video. */
+/* Cast-a-Trophy: the website. Pages, the table screens, and the glue between the server, songs and video. */
 (() => {
 'use strict';
-const {D, ROLE, PTS, HAND, MAXP, WIN_BONUS, HINT2_DRAW, filmLabel, shared, verdict, cleanName} = Engine;
+const {D, ROLE, PTS, HAND, MAXP, WIN_BONUS, filmLabel, shared, verdict, cleanName} = Engine;
 const {esc, squeeze} = Search;
 let people = [], films = [];
 const $ = (s, r = document) => r.querySelector(s);
@@ -49,11 +49,12 @@ function verdictHTML(a, b, fi, forQuick) {
     : `<div class="verdict bad" role="status"><span class="vmark">✕ Wrong</span><p>${joinAnd(v.miss.map(i => `<b>${nm(i)}</b>`))} ${v.miss.length > 1 ? 'are' : 'is'} not listed in <b>${esc(filmLabel(f))}</b>.${forQuick ? ' Draw a card from the deck.' : ''}</p></div>`;
   return head + chipsHTML(f, [a, b]) + `<p class="fine" style="margin-top:12px">Data can be incomplete. <a href="${srcLink(f)}" target="_blank" rel="noopener">Look up this film</a> if the table disagrees.</p>`;
 }
+const worthTxt = n => n < 0 ? `Costs ${-n} pts` : `Worth ${n} pts`;
 const songBtn = fi => fi >= 0 ? `<button type="button" class="btn small ghost song-btn" data-act="song" data-f="${fi}">♪ Play a song from ${esc(films[fi].t)}</button>` : '';
 
 /* ================= game screens ================= */
 function stripHTML(V, seat) {
-  const live = V.ph === 'turn' || V.ph === 'review' || V.ph === 'vote';
+  const live = V.ph === 'turn' || V.ph === 'check' || V.ph === 'review' || V.ph === 'vote';
   return V.players.map((p, i) => `<div class="pchip${live && i === V.tn ? ' on' : ''}${p.on ? '' : ' off'}"><span>${esc(p.name)}${i === seat ? ' (you)' : ''}</span>${p.vc ? '<span class="cam" title="In the video call">video</span>' : ''}<small>${p.pts} pts</small><span class="pc" title="Cards in hand">${p.n}</span></div>`).join('');
 }
 const tableHTML = V => `<div class="table"><div class="pile"><span class="lbl">Draw pile</span><div class="pile-card" aria-hidden="true">${V.dn}</div><span class="pile-l">${V.dn} cards</span></div><div><span class="lbl">On the table</span>${Cards.html(V.f, {size: 'l'})}</div></div>`;
@@ -95,22 +96,41 @@ function turnHTML(V, seat) {
   }
   const worth = PTS[V.hl], hand = V.players[s].hand;
   const playable = hand.filter(c => shared(c, V.f).length);
-  const ans = V.ha ? (V.ha.c < 0 ? `<div class="note"><p>No card in your hand shares a film with <b>${nm(V.f)}</b>. Draw a card.</p></div>` : `<div class="note"><p>Play <b>${nm(V.ha.c)}</b> with <b>${esc(filmLabel(films[V.ha.f]))}</b>.${V.hd && V.hd.length ? ` You drew ${V.hd.length} cards for it.` : ''}</p><div class="row" style="margin-top:10px"><button type="button" class="btn small primary" data-act="play-hint">Play it for me</button></div></div>`) : '';
-  const none = (A.ui.h1 || V.hl >= 1) && !V.ha && !playable.length ? `<div class="note"><p>No card in your hand shares a film with <b>${nm(V.f)}</b>. Draw a card.</p></div>` : '';
+  const noPlay = `<div class="note"><p>No card in your hand shares a film with <b>${nm(V.f)}</b>. Skip and draw a card.</p></div>`;
+  const bits = V.ha && !V.ha.none ? [V.hl >= 2 ? (V.ha.x >= 0 ? `Clue: <b>${nm(V.ha.x)}</b> is in the film you are looking for.` : `Clue: the film came out in <b>${esc(V.ha.yr)}</b>.`) : '', V.hl >= 3 && V.ha.f >= 0 ? `The film is <b>${esc(filmLabel(films[V.ha.f]))}</b>.` : ''].filter(Boolean) : [];
+  const ans = V.ha && V.ha.none ? noPlay : bits.length ? `<div class="note" role="status">${bits.map(b => `<p style="margin:0 0 4px">${b}</p>`).join('')}</div>` : '';
+  const none = (A.ui.h1 || V.hl >= 1) && !V.ha && !playable.length ? noPlay : '';
   const sel = A.ui.sel != null && hand.includes(A.ui.sel);
-  const claim = `<div class="claim panel" id="claim" ${sel ? '' : 'hidden'}><div class="field" style="margin-top:0"><label for="film-in">Which film has ${sel ? `${nm(V.f)} and ${nm(A.ui.sel)}` : 'both cards'}? <span class="muted">Worth ${worth} pts</span></label>
+  const claim = `<div class="claim panel" id="claim" ${sel ? '' : 'hidden'}><div class="field" style="margin-top:0"><label for="film-in">Which film has ${sel ? `${nm(V.f)} and ${nm(A.ui.sel)}` : 'both cards'}? <span class="muted">${worthTxt(worth)}</span></label>
 <div class="ac"><input id="film-in" role="combobox" aria-expanded="false" aria-controls="film-list" aria-autocomplete="list" autocomplete="off" placeholder="Type the film, then pick it from the list"><ul id="film-list" role="listbox" hidden></ul></div></div>
-<div class="note" id="nofilm" hidden><p style="margin:0 0 10px">No film like that in our list. Let the table decide.</p><div class="row"><button type="button" class="btn small" data-act="unlisted">Ask the table to vote</button></div></div></div>`;
+<div class="note" id="nofilm" hidden><p style="margin:0 0 10px" id="nofilm-t">No film like that in our list.</p><div class="row"><button type="button" class="btn small" data-act="unlisted" id="nofilm-b">Check the web for it</button></div></div></div>`;
   const warn = A.ui.warn ? `<div class="note"><p style="margin-bottom:10px">Our film data says ${playable.length} of your cards can play on ${nm(V.f)}. Draw anyway?</p><div class="row"><button type="button" class="btn small" data-act="draw1">Draw 1 anyway</button><button type="button" class="btn small ghost" data-act="back">Go back</button></div></div>` : '';
-  const h1used = V.hl >= 1 || A.ui.h1, h2used = V.hl >= 2 || !!V.ha;
+  const h1used = V.hl >= 1 || A.ui.h1, h2used = V.hl >= 2, h3used = V.hl >= 3, noneLeft = !!(V.ha && V.ha.none);
   return roomHTML(`${tableHTML(V)}${noteHTML(V)}<div class="who"><h2>${esc(cur.name)}, your turn</h2><p class="lead" style="margin:0">Pick a card that shares a film with <b>${nm(V.f)}</b>.</p></div>
 ${handHTML(V, s, true)}${claim}${none}${ans}${warn}
-<div class="actions"><button type="button" class="btn" data-act="hint1" ${h1used ? 'disabled' : ''}>Highlight my playable cards<small>${h1used ? 'Used' : 'Free, but a correct play scores 5'}</small></button><button type="button" class="btn" data-act="hint2" ${h2used ? 'disabled' : ''}>Show me the answer<small>${h2used ? 'Used' : `Draw ${HINT2_DRAW} cards, then a correct play scores 2`}</small></button><button type="button" class="btn" data-act="nomatch">No match: draw 1</button></div>`, V, local ? -1 : seat);
+<div class="actions"><button type="button" class="btn" data-act="hint1" ${h1used || noneLeft ? 'disabled' : ''}>Show my playable cards<small>${h1used ? 'Used' : 'A correct play then scores 5'}</small></button><button type="button" class="btn" data-act="hint2" ${h2used || noneLeft ? 'disabled' : ''}>Give me a clue<small>${h2used ? 'Used' : 'Names another star from the film. A correct play scores 2'}</small></button><button type="button" class="btn" data-act="hint3" ${h3used || noneLeft ? 'disabled' : ''}>Tell me the film<small>${h3used ? 'Used' : 'Shows the film name. A correct play costs 3 points'}</small></button><button type="button" class="btn" data-act="nomatch">Skip: draw 1<small>No points, you draw a card</small></button></div>`, V, local ? -1 : seat);
+}
+/* What Wikipedia said about the play. Shown to the whole table, under the film list's own verdict. */
+function webHTML(V) {
+  const cl = V.cl, w = cl && cl.web; if (!w) return '';
+  const a = nm(cl.c), b = nm(V.f), page = w.url ? `<a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.pg)}</a>` : esc(w.pg);
+  const mark = v => v === 1 ? '<b class="wy">✓</b>' : v === 0 ? '<b class="wn">✕</b>' : '<b>?</b>';
+  const head = w.st === 'yes' ? '✓ Wikipedia agrees' : w.st === 'no' ? '✕ Not on Wikipedia' : 'Wikipedia: no answer';
+  const body = w.st === 'yes' ? `<b>${a}</b> and <b>${b}</b> are both in <b>${page}</b>. Our film list was missing this pair.`
+    : w.st === 'no' ? `In ${page}: ${mark(w.a)} ${a} · ${mark(w.b)} ${b}`
+    : esc(w.n || 'Wikipedia could not settle it.');
+  return `<div class="verdict web ${w.st === 'yes' ? 'ok' : w.st === 'no' ? 'bad' : 'unk'}" role="status" style="margin-top:10px"><span class="vmark">${head}</span><p>${body}<br><small class="muted">Cast lists from Wikipedia (CC BY-SA 4.0). They can be incomplete too.</small></p></div>`;
+}
+function checkHTML(V, seat) {
+  const cl = V.cl, who = V.players[cl.p];
+  const film = cl.f >= 0 ? `<b>${esc(filmLabel(films[cl.f]))}</b>` : `“<b>${esc(cl.q)}</b>”`;
+  const why = cl.f >= 0 ? `Our film list says one of them is not in ${film}, but the list can be incomplete.` : `${film} is not in our film list.`;
+  return roomHTML(`${tableHTML(V)}<div class="panel" role="status" aria-live="polite"><h2 style="font-size:24px">Checking Wikipedia…</h2><p class="lead" style="margin:0 0 10px"><b>${esc(who.name)}</b> played <b>${nm(cl.c)}</b> on <b>${nm(V.f)}</b>.</p><p>${why} Asking Wikipedia whether both are in the film, before the verdict…${countdownHTML(V)}</p><div class="spin" aria-hidden="true"></div></div>`, V, V.local ? -1 : seat);
 }
 function reviewHTML(V, seat) {
   const cl = V.cl, who = V.players[cl.p], local = V.local, isC = !local && seat === cl.p;
-  const head = `<p class="lead" style="margin:0 0 10px"><b>${esc(who.name)}</b> played <b>${nm(cl.c)}</b> on <b>${nm(V.f)}</b>${cl.k === 'ok' ? ` · worth ${PTS[cl.tier]} pts` : ''}</p>`;
-  let body = verdictHTML(cl.c, V.f, cl.f), btns = '';
+  const head = `<p class="lead" style="margin:0 0 10px"><b>${esc(who.name)}</b> played <b>${nm(cl.c)}</b> on <b>${nm(V.f)}</b>${cl.k === 'ok' ? ` · ${worthTxt(PTS[cl.tier] === undefined ? PTS[0] : PTS[cl.tier]).toLowerCase()}` : ''}</p>`;
+  let body = cl.wk ? webHTML(V) : (cl.f >= 0 ? verdictHTML(cl.c, V.f, cl.f) : '') + webHTML(V), btns = '';
   if (cl.k === 'ok') {
     body += songBtn(cl.f);
     if (local) btns = `<button type="button" class="btn primary" data-act="next">Next player</button><button type="button" class="btn" data-act="challenge">Challenge: table decides</button>`;
@@ -128,13 +148,13 @@ function reviewHTML(V, seat) {
 function voteHTML(V, seat) {
   const vt = V.vt, cl = V.cl, who = V.players[cl.p], local = V.local, ch = vt.ch >= 0 ? V.players[vt.ch] : null;
   const title = vt.k === 'challenge' ? `${ch ? esc(ch.name) : 'The table'} challenged ${esc(who.name)}'s answer` : vt.k === 'dispute' ? `${esc(who.name)} disputes the film data` : `${esc(who.name)} says the film is not in our list`;
-  const data = cl.f >= 0 ? verdictHTML(cl.c, V.f, cl.f) : `<p class="muted">${esc(who.name)} played <b>${nm(cl.c)}</b> on <b>${nm(V.f)}</b>, but the film was not found. Nothing to check it against.</p>`;
+  const data = cl.f >= 0 ? verdictHTML(cl.c, V.f, cl.f) : `<p class="muted">${esc(who.name)} played <b>${nm(cl.c)}</b> on <b>${nm(V.f)}</b> in ${cl.q ? `“<b>${esc(cl.q)}</b>”` : 'a film that is not in our list'}. Our list has nothing to check it against.</p>`;
   const chips = local ? '' : `<div class="votes">${V.players.map((p, i) => p.on ? `<span class="vchip ${vt.v[i] === 'y' ? 'y' : vt.v[i] === 'n' ? 'n' : ''}">${esc(p.name)}: ${vt.v[i] === 'y' ? 'accept' : vt.v[i] === 'n' ? 'reject' : 'thinking'}</span>` : '').join('')}</div>`;
   let btns = '';
   if (local) btns = `<button type="button" class="btn primary" data-act="decide-y">Table says accept</button><button type="button" class="btn" data-act="decide-n">Table says reject</button>`;
   else if (seat >= 0 && !vt.v[seat]) btns = `<button type="button" class="btn primary" data-act="vote-y">Accept the play</button><button type="button" class="btn" data-act="vote-n">Reject the play</button><span class="muted">Closes in${countdownHTML(V)}</span>`;
   else btns = `<p class="muted">${seat >= 0 ? 'Vote cast. ' : ''}Waiting for the others…${countdownHTML(V)}</p>`;
-  return roomHTML(`${tableHTML(V)}<div class="panel" role="status"><h2 style="font-size:24px">${title}</h2><p class="lead" style="margin:0 0 10px">Ties go to the film data. If you challenge and lose by a clear majority, you draw 1.</p><p style="margin:0 0 10px"><b>${esc(who.name)}</b> played <b>${nm(cl.c)}</b> on <b>${nm(V.f)}</b>.</p>${data}${chips}<div class="actions">${btns}</div></div>`, V, local ? -1 : seat);
+  return roomHTML(`${tableHTML(V)}<div class="panel" role="status"><h2 style="font-size:24px">${title}</h2><p class="lead" style="margin:0 0 10px">Ties go to the film data. If you challenge and lose by a clear majority, you draw 1.</p><p style="margin:0 0 10px"><b>${esc(who.name)}</b> played <b>${nm(cl.c)}</b> on <b>${nm(V.f)}</b>.</p>${data}${webHTML(V)}${chips}<div class="actions">${btns}</div></div>`, V, local ? -1 : seat);
 }
 function overHTML(V, seat) {
   const w = V.players[V.w >= 0 ? V.w : 0], rank = V.players.map((p, i) => ({p, i})).sort((a, b) => b.p.pts - a.p.pts);
@@ -147,7 +167,7 @@ function renderGame() {
   const root = $('#play-root'); if (!root || !A.V) return;
   const V = A.V, seat = V.local ? -1 : V.seat;
   if (V.ph === 'turn') { const key = V.rd + ':' + V.tn; if (A.ui.key !== key) { A.ui.key = key; A.ui.sel = null; A.ui.h1 = false; A.ui.warn = false; A.ui.revealed = false; } }
-  const html = V.ph === 'lobby' ? lobbyHTML(V, seat) : V.ph === 'turn' ? turnHTML(V, seat) : V.ph === 'review' ? reviewHTML(V, seat) : V.ph === 'vote' ? voteHTML(V, seat) : overHTML(V, seat);
+  const html = V.ph === 'lobby' ? lobbyHTML(V, seat) : V.ph === 'turn' ? turnHTML(V, seat) : V.ph === 'check' ? checkHTML(V, seat) : V.ph === 'review' ? reviewHTML(V, seat) : V.ph === 'vote' ? voteHTML(V, seat) : overHTML(V, seat);
   const ae = document.activeElement, keep = ae && root.contains(ae) && ae.id ? {id: ae.id, s: ae.selectionStart, e: ae.selectionEnd} : null;
   const film = $('#film-in'), fv = film ? film.value : '';
   root.innerHTML = html;
@@ -158,14 +178,20 @@ function wireClaim() {
   Search.makeAC({
     input: $('#film-in'), list: $('#film-list'), search: Search.searchFilms, render: Search.renderFilmOpt,
     onPick: it => { $('#film-in').blur(); if (A.ui.sel != null) send({t: 'claim', c: A.ui.sel, f: it.f.i}); },
-    onInput: (v, items) => { $('#nofilm').hidden = !(v.trim().length >= 3 && items.length === 0); }
+    exact: items => items[0] && items[0].s >= 900 && !(items[1] && (items[1].s >= items[0].s - 20 || items[1].f.t === items[0].f.t)),
+    header: items => items[0] && items[0].s < 900 ? 'Did you mean…' : items.length > 1 && items[0].s >= 900 && items[1].s >= 900 ? 'Which one?' : '',
+    onInput: (v, items) => {
+      const t = v.trim(); $('#nofilm').hidden = t.length < 3;
+      $('#nofilm-t').textContent = items.length ? 'Not the film you meant?' : 'No film like that in our list.';
+      $('#nofilm-b').textContent = `Check the web for “${t.slice(0, 40)}”`;
+    }
   });
 }
 function selectCard(i) {
   A.ui.sel = i; A.ui.warn = false;
   $$('#hand .card').forEach(b => { const on = +b.dataset.card === i; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', String(on)); });
   const claim = $('#claim'); claim.hidden = false;
-  const lab = $('label[for=film-in]'); if (lab) lab.innerHTML = `Which film has ${nm(A.V.f)} and ${nm(i)}? <span class="muted">Worth ${PTS[A.V.hl]} pts</span>`;
+  const lab = $('label[for=film-in]'); if (lab) lab.innerHTML = `Which film has ${nm(A.V.f)} and ${nm(i)}? <span class="muted">${worthTxt(PTS[A.V.hl])}</span>`;
   const inp = $('#film-in'); inp.value = ''; $('#nofilm').hidden = true; inp.focus(); claim.scrollIntoView({block: 'nearest', behavior: 'smooth'});
 }
 
@@ -240,6 +266,15 @@ async function leaveTable() {
 function localCommit() {
   A.S.rev++; lsSet('costar-local-v3', JSON.stringify(A.S));
   A.V = Engine.view(A.S, -1); A.gotAt = Date.now(); Songs.sync(A.V); onView();
+  if (A.V.ph === 'check') localCheck();
+}
+/* Same-phone game: the page asks the server to look the pair up on Wikipedia, then feeds the answer to its own engine. */
+function localCheck() {
+  const S = A.S, cl = S.cl, key = S.rd + ':' + cl.id; if (A.chkKey === key) return; A.chkKey = key;
+  const id = cl.id; clearTimeout(A.chkTimer);
+  const done = r => { if (A.S !== S || S.ph !== 'check' || !S.cl || S.cl.id !== id) return; clearTimeout(A.chkTimer); if (Engine.act(S, -1, {t: 'webres', id, r})) localCommit(); };
+  A.chkTimer = setTimeout(() => done({st: 'unk', n: 'Wikipedia did not answer in time.'}), Engine.CHECK_MS);
+  Net.post('/api/check', {c: cl.c, face: S.face, f: cl.f, q: cl.q, dv: A.dv}).then(j => done(j.r), e => { if (e.stale) return staleReload(); done({st: 'unk', n: 'Could not reach the web check.'}); });
 }
 function newLocal(names) {
   const S = Engine.newState('LOCAL', 'local'); S.dv = A.dv; names.forEach(n => Engine.addPlayer(S, n, ''));
@@ -255,14 +290,14 @@ function onView() { updatePill(); const r = A.route; if ((r.n === 'table' && A.m
 function homePage() {
   const pick = ['Chiranjeevi', 'Brahmanandam', 'Anushka Shetty', 'Mahesh Babu', 'Allu Arjun'].map(n => people.find(p => p.name === n)).filter(Boolean);
   while (pick.length < 5) { const p = people[pick.length * 37 % people.length]; if (!pick.includes(p)) pick.push(p); else break; }
-  return `<section class="hero"><div><h1>Match the co-stars.<br><em>Prove it.</em></h1>
-<p class="lead">A card game about Telugu cinema with a referee built in. Type the film and get the verdict at once, hear a song from the movie, and talk to your friends on video without leaving the page.</p>
+  return `<section class="hero"><div><h1><span class="sr">Cast pattu, Trophy kottu.</span><span aria-hidden="true">Cast pattu,<br><em>Tro<svg class="ph" viewBox="0 0 120 76" focusable="false"><use href="#ph-mark"/></svg>y kottu.</em></span></h1>
+<p class="lead">Match the co-stars and prove it. A card game about Telugu cinema with a referee built in. Type the film and get the verdict at once, hear a song from the movie, and talk to your friends on video without leaving the page.</p>
 <div class="row"><a class="btn primary big" href="/play" data-link>Start a table</a><a class="btn big" href="/check" data-link>Check an answer</a></div>
 <p class="fine" style="margin-top:14px">${people.length} cards · ${films.length} films · up to ${MAXP} players · works on phones</p></div>
 <div class="fan" aria-hidden="true">${pick.slice(0, 5).map(p => Cards.html(p.i)).join('')}</div></section>
 <section class="feat">
 <div class="panel"><h3>Instant fact-check</h3><p>Pick the film from the suggestions. The page checks both cards against the cast list and tells you right away. A wrong answer means you draw a card.</p></div>
-<div class="panel"><h3>Hints that cost something</h3><p>Highlight the cards you can play for a smaller score, or ask for the answer outright: you draw ${HINT2_DRAW} cards and it scores least.</p></div>
+<div class="panel"><h3>Hints that cost something</h3><p>Show the cards you can play (5 points), ask for a clue, another star from the film (2 points), or ask for the film's name, which costs 3 points. Skipping scores nothing and you draw a card.</p></div>
 <div class="panel"><h3>Challenge anything</h3><p>Not convinced? Challenge an answer and the table votes. Ties go to the film data, and a failed challenge costs a card.</p></div>
 <div class="panel"><h3>A song after every win</h3><p>When a play is correct, a clip from that movie's soundtrack starts on its own, for everyone at the table.</p></div>
 <div class="panel"><h3>Video call in the room</h3><p>See and hear your friends in a box on the page. No other tab, no other app.</p></div>
@@ -289,7 +324,7 @@ ${A.err ? `<div class="note err" role="alert"><p>${esc(A.err)}</p></div>` : ''}
 <section class="panel"><h3>Same phone</h3><p class="muted" style="margin:0 0 6px">Pass one phone around. Cards stay hidden between turns.</p><div class="count" role="group" aria-label="Number of players">${counts}</div>
 <div class="names" style="margin-top:12px">${names}</div>
 <div class="row" style="margin-top:16px"><button type="button" class="btn primary" data-act="start-local">Deal ${HAND} cards each</button>${savedLocal ? '<button type="button" class="btn" data-act="resume-local">Resume game</button>' : ''}</div></section></div>
-<ul class="rules"><li>Wrong film, or a card that is not in it: you keep the card and draw 1.</li><li>Nothing to play: draw 1 and pass.</li><li>Others can accept an answer or challenge it. A challenge goes to a table vote, and ties go to the film data.</li><li>Points: 10 for a correct play, 5 with the highlight hint, 2 if you ask for the answer (and draw ${HINT2_DRAW}). Emptying your hand wins the round (+${WIN_BONUS}).</li></ul>`;
+<ul class="rules"><li>Wrong film, or a card that is not in it: you keep the card and draw 1.</li><li>Nothing to play, or you give up: skip, score 0 and draw 1.</li><li>Others can accept an answer or challenge it. A challenge goes to a table vote, and ties go to the film data.</li><li>Points: 10 for a correct play, 5 after the first hint (your playable cards), 2 after a clue, and minus 3 if you ask for the film's name. Emptying your hand wins the round (+${WIN_BONUS}).</li></ul>`;
 }
 function renderPlay() {
   const root = $('#play-root'); if (!root) return;
@@ -356,10 +391,10 @@ function showDetail(i, scroll = true) {
 }
 function rulesPage() {
   return `<div class="prose"><h1>How to play</h1>
-<p class="lead">Co-Star Table is a card game about Telugu cinema. Every card is a person. Two cards link when they were in the same film.</p>
+<p class="lead">Cast-a-Trophy is a card game about Telugu cinema. Every card is a person. Two cards link when they were in the same film.</p>
 <h2>Set up</h2><ul><li>Each player gets ${HAND} cards. One card goes face up on the table, and the rest make the draw pile.</li><li>You can play with ${2}–${MAXP} people online, or pass one phone around.</li></ul>
 <h2>Your turn</h2><ol><li>Choose a card from your hand that shares a film with the face-up card.</li><li>Type the film and pick it from the suggestions. The page checks both cards against the cast list.</li><li>If it is correct, your card goes on the table, you score, and a clip from that film's soundtrack plays for everyone.</li><li>If it is wrong, you keep the card and draw 1.</li><li>If you cannot play anything, press <b>No match: draw 1</b> and pass.</li></ol>
-<h2>Hints</h2><ul><li><b>Highlight my playable cards</b> marks the cards in your hand that can play. It costs nothing, but a correct play then scores <b>5</b> instead of 10.</li><li><b>Show me the answer</b> tells you the card and the film. You draw <b>${HINT2_DRAW} cards</b> for it, and a correct play scores <b>2</b>. If nothing in your hand can play, it just says so and costs nothing.</li></ul>
+<h2>Hints</h2><ul><li><b>Show my playable cards</b> marks the cards in your hand that can play. A correct play then scores <b>5</b> instead of 10.</li><li><b>Give me a clue</b> names another star or main character from the film you are looking for. A correct play scores <b>2</b>.</li><li><b>Tell me the film</b> shows the film's name. A correct play then costs <b>3 points</b> (it scores minus 3), but you still get rid of the card.</li><li><b>Skip: draw 1</b> scores nothing and you draw a card. If nothing in your hand can play, the hints just say so and cost nothing.</li></ul>
 <h2>Challenges and votes</h2><ul><li>When a play is correct, the other players can accept it or challenge it. If nobody answers, it is accepted after 10 seconds.</li><li>A challenge goes to a table vote. Ties go to the film data. If a challenger loses by a clear majority, they draw 1.</li><li>If you think the film data is wrong about your play, press <b>Dispute</b> and the table votes.</li><li>If a film is not in our list at all, ask the table to vote.</li></ul>
 <h2>Winning</h2><ul><li>Play your last card to win the round and earn a bonus of ${WIN_BONUS} points.</li><li>Points: 10 for a plain correct play, 5 with the highlight hint, 2 with the answer hint.</li><li>Scores carry over from round to round.</li></ul>
 <h2>Video call and songs</h2><ul><li>Inside a table, use the <b>Video call</b> box to talk. The browser will ask for camera and microphone access. It works best with up to 6 people.</li><li>Songs are 10-second clips taken from Apple's public song previews. Not every film has one. Turn songs off with the button at the top.</li><li>Phones and browsers only allow sound after you have tapped the page once. Your first tap in the game does that for the whole visit.</li></ul>
@@ -379,7 +414,7 @@ function go(path, replace) {
   if (location.pathname !== path) history[replace ? 'replaceState' : 'pushState'](null, '', path);
   renderPage(); window.scrollTo(0, 0);
 }
-const TITLES = {home: 'Co-Star Table: the Telugu cinema card game with a built-in fact-checker', play: 'Play · Co-Star Table', table: 'Table · Co-Star Table', deck: 'The deck · Co-Star Table', check: 'Quick check · Co-Star Table', rules: 'How to play · Co-Star Table'};
+const TITLES = {home: 'Cast-a-Trophy: Cast pattu, Trophy kottu. The Telugu cinema card game with a built-in fact-checker', play: 'Play · Cast-a-Trophy', table: 'Table · Cast-a-Trophy', deck: 'The deck · Cast-a-Trophy', check: 'Quick check · Cast-a-Trophy', rules: 'How to play · Cast-a-Trophy'};
 function updatePill() {
   const pill = $('#table-pill'), r = A.route;
   const online = A.mode === 'online' && !(r.n === 'table' && r.code === A.code), local = A.mode === 'local' && r.n !== 'play';
@@ -423,11 +458,11 @@ document.addEventListener('click', e => {
     case 'pick': selectCard(+t.dataset.card); break;
     case 'hint1': A.ui.h1 = true; send({t: 'hint', k: 1}); renderGame(); break;
     case 'hint2': send({t: 'hint', k: 2}); break;
-    case 'play-hint': if (V.ha && V.ha.c >= 0) send({t: 'claim', c: V.ha.c, f: V.ha.f}); break;
+    case 'hint3': send({t: 'hint', k: 3}); break;
     case 'nomatch': { const s = V.local ? V.tn : V.seat; if (V.players[s].hand.some(c => shared(c, V.f).length)) { A.ui.warn = true; renderGame(); } else send({t: 'nomatch'}); break; }
     case 'draw1': A.ui.warn = false; send({t: 'nomatch'}); break;
     case 'back': A.ui.warn = false; renderGame(); break;
-    case 'unlisted': if (A.ui.sel != null) send({t: 'claim', c: A.ui.sel, f: -1}); break;
+    case 'unlisted': { const q = ($('#film-in') || {value: ''}).value.trim(); if (A.ui.sel != null && q.length >= 2) { $('#film-in').blur(); send({t: 'claim', c: A.ui.sel, f: -1, q}); } break; }
     case 'ack': send({t: 'ack'}); break;
     case 'challenge': send({t: 'challenge'}); break;
     case 'dispute': send({t: 'dispute'}); break;
@@ -476,8 +511,8 @@ document.addEventListener('change', async e => {
 });
 window.addEventListener('popstate', () => renderPage());
 async function shareInvite() {
-  const url = shareUrl(), text = `Join my Co-Star Table game. Table code ${A.code}.`;
-  if (navigator.share) { try { await navigator.share({title: 'Co-Star Table', text, url}); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  const url = shareUrl(), text = `Cast pattu, Trophy kottu! Join my Cast-a-Trophy game. Table code ${A.code}.`;
+  if (navigator.share) { try { await navigator.share({title: 'Cast-a-Trophy', text, url}); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
   try { await navigator.clipboard.writeText(url); } catch (e) {}
   A.ui.copied = 'y'; renderGame(); setTimeout(() => { A.ui.copied = ''; renderGame(); }, 2000);
 }
@@ -495,7 +530,7 @@ async function boot() {
     Video.setConfig(cfg);
     await Cards.load();
   } catch (e) { $('#page').innerHTML = `<div class="panel"><h2>The deck did not load</h2><p class="lead">Reload the page. If it keeps happening, the server is missing its data files (${esc(e.message)}).</p></div>`; return; }
-  Video.init({uid: () => A.uid, signal: Video.sendSignal((to, data) => Net.post('/api/signal', {code: A.code, pid: A.pid, to, data})), setVC: on => Net.post('/api/vc', {code: A.code, pid: A.pid, on})});
+  Video.init({uid: () => A.uid, signal: Video.sendSignal((to, data) => Net.post('/api/signal', {code: A.code, pid: A.pid, to, data})), setVC: on => Net.post('/api/vc', {code: A.code, pid: A.pid, on}), size: n => send({t: 'vsize', n})});
   Songs.wire();
   $('#data-note').textContent = `Film and cast data comes from Wikidata (CC0), Wikipedia (CC BY-SA 4.0) and IMDb: ${people.length} people across ${films.length} films. Information courtesy of IMDb (https://www.imdb.com). Used with permission. A real film can be missing or have an incomplete cast, so the table can always overrule the data.`;
   A.ready = true;

@@ -1,4 +1,4 @@
-# Tamil stars (leads only) and the Tamil films that were big hits in Telugu through dubbing.
+# Tamil stars (leads only), the Tamil films that were big hits in Telugu through dubbing, and a few famous directors and music directors who are not in the Wikidata export.
 # "@Name|Role" adds a new card. "Film|year|Name;Name;..." adds the film, or adds these names to a film that is already in the deck data.
 # Names must match a card exactly. Only people who are really in the film are listed, so a film may have fewer names than its full cast.
 @Vijay|H
@@ -90,3 +90,63 @@ Desamuduru|2007|Hansika Motwani;Allu Arjun;Ali
 Kandireega|2011|Hansika Motwani;Ram Pothineni
 Naayak|2013|Amala Paul;Ram Charan;Kajal Aggarwal;Brahmanandam
 Iddarammayilatho|2013|Amala Paul;Allu Arjun;Brahmanandam
+# Directors and a music director added by hand. A few films each are enough to start with: tools/wiki-import.js and tools/imdb-import.js find the rest of their films.
+@Vamsi Paidipally|D
+@Mani Ratnam|D
+@Lokesh Kanagaraj|D
+@Shankar|D
+@Srikanth Addala|D
+@Anirudh Ravichander|M
+# Vamsi Paidipally
+Munna|2007|Vamsi Paidipally;Prabhas
+Brindavanam|2010|Vamsi Paidipally;Jr. NTR;Kajal Aggarwal;Samantha
+Yevadu|2014|Vamsi Paidipally;Ram Charan;Allu Arjun;Shruti Haasan;Kajal Aggarwal
+Oopiri|2016|Vamsi Paidipally;Nagarjuna;Karthi;Tamannaah;Prakash Raj
+Maharshi|2019|Vamsi Paidipally;Mahesh Babu;Pooja Hegde;Allari Naresh
+Varisu|2023|Vamsi Paidipally;Vijay;Rashmika Mandanna;Prakash Raj;Jayasudha;Srikanth
+# Mani Ratnam
+Alaipayuthey|2000|Mani Ratnam;Madhavan
+Kannathil Muthamittal|2002|Mani Ratnam;Madhavan;Simran;Prakash Raj
+Aayutha Ezhuthu|2004|Mani Ratnam;Suriya;Madhavan;Siddharth
+Raavanan|2010|Mani Ratnam;Vikram;Prakash Raj
+Chekka Chivantha Vaanam|2018|Mani Ratnam;Vijay Sethupathi;Jyothika;Prakash Raj
+Ponniyin Selvan: I|2022|Mani Ratnam;Vikram;Karthi;Trisha;Prakash Raj
+Ponniyin Selvan: II|2023|Mani Ratnam;Vikram;Karthi;Trisha;Prakash Raj
+Thug Life|2025|Mani Ratnam;Kamal Haasan;Trisha
+# Lokesh Kanagaraj
+Maanagaram|2017|Lokesh Kanagaraj;Sundeep Kishan
+Kaithi|2019|Lokesh Kanagaraj;Karthi
+Master|2021|Lokesh Kanagaraj;Vijay;Vijay Sethupathi
+Vikram|2022|Lokesh Kanagaraj;Kamal Haasan;Vijay Sethupathi;Suriya
+Leo|2023|Lokesh Kanagaraj;Vijay;Trisha
+Coolie|2025|Lokesh Kanagaraj;Rajinikanth;Nagarjuna;Shruti Haasan
+# Shankar
+Boys|2003|Shankar;Siddharth
+Anniyan|2005|Shankar;Vikram
+Sivaji|2007|Shankar;Rajinikanth;Shriya Saran;Suman
+Enthiran|2010|Shankar;Rajinikanth
+Nanban|2012|Shankar;Vijay;Srikanth;Sathyaraj
+I|2015|Shankar;Vikram
+2.0|2018|Shankar;Rajinikanth
+Indian 2|2024|Shankar;Kamal Haasan;Siddharth;Rakul Preet Singh;Brahmanandam
+Game Changer|2025|Shankar;Ram Charan;Srikanth;Sunil;Samuthirakani
+# Srikanth Addala
+Kotha Bangaru Lokam|2008|Srikanth Addala;Varun Sandesh
+Seethamma Vakitlo Sirimalle Chettu|2013|Srikanth Addala;Venkatesh;Mahesh Babu;Prakash Raj;Rao Ramesh;Jayasudha
+Mukunda|2014|Srikanth Addala;Varun Tej;Pooja Hegde
+Brahmotsavam|2016|Srikanth Addala;Mahesh Babu;Kajal Aggarwal;Samantha;Rao Ramesh;Sathyaraj
+Narappa|2021|Srikanth Addala;Venkatesh;Priyamani;Rao Ramesh
+# Anirudh Ravichander
+Kaththi|2014|Anirudh Ravichander;Vijay;Samantha
+Vedalam|2015|Anirudh Ravichander;Ajith Kumar;Shruti Haasan
+Mersal|2017|Anirudh Ravichander;Vijay;Samantha;Nithya Menen;Kajal Aggarwal;Sathyaraj
+Agnyaathavaasi|2018|Anirudh Ravichander;Pawan Kalyan;Keerthy Suresh
+Petta|2019|Anirudh Ravichander;Rajinikanth;Trisha;Vijay Sethupathi;Simran
+Jersey|2019|Anirudh Ravichander;Nani;Sathyaraj
+Master|2021|Anirudh Ravichander;Vijay;Vijay Sethupathi
+Vikram|2022|Anirudh Ravichander;Kamal Haasan;Vijay Sethupathi;Suriya
+Beast|2022|Anirudh Ravichander;Vijay;Pooja Hegde
+Jailer|2023|Anirudh Ravichander;Rajinikanth;Tamannaah;Sunil;Ramya Krishna
+Leo|2023|Anirudh Ravichander;Vijay;Trisha
+Devara|2024|Anirudh Ravichander;Jr. NTR;Prakash Raj;Srikanth
+Coolie|2025|Anirudh Ravichander;Rajinikanth;Nagarjuna;Shruti Haasan

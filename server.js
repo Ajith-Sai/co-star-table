@@ -1,11 +1,12 @@
 'use strict';
-/* Co-Star Table server. Node 18+, no npm packages.
+/* Cast-a-Trophy server. Node 18+, no npm packages.
    - serves the website from ./public
    - keeps the online tables (in memory) and runs the game engine for them
    - pushes each player their own view over Server-Sent Events
    - relays WebRTC signalling for the in-page video call */
 const http = require('http'), https = require('https'), fs = require('fs'), path = require('path'), zlib = require('zlib'), crypto = require('crypto');
 const Engine = require('./public/js/engine.js');
+const WebCheck = require('./lib/webcheck.js');
 
 const PUB = path.join(__dirname, 'public');
 const PORT = +process.env.PORT || 3000, HOST = process.env.HOST || '0.0.0.0';
@@ -25,6 +26,25 @@ console.log(`Deck loaded: ${Engine.D.people.length} people, ${Engine.D.films.len
 const tag = (S, c, f) => { const D = Engine.D, face = S.face; return {ev: null, dv: DV, a: D.people[c].name, b: D.people[face].name, film: D.films[f] ? Engine.filmLabel(D.films[f]) : null, filmHasA: !!(D.films[f] && D.films[f].set.has(c)), filmHasB: !!(D.films[f] && D.films[f].set.has(face)), shared: Engine.shared(c, face).slice(0, 8).map(i => Engine.filmLabel(D.films[i]))}; };
 Engine.hooks.wrong = (S, c, f) => { if (S.mode === 'online') console.log(JSON.stringify(Object.assign(tag(S, c, f), {ev: 'wrong-verdict'}))); };
 Engine.hooks.dispute = (S, cl) => { if (S.mode === 'online') console.log(JSON.stringify(Object.assign(tag(S, cl.c, cl.f), {ev: 'dispute-accepted'}))); };
+
+/* The live Wikipedia check. Our film list can be incomplete, so before a play is called wrong (or a film we do not list is put to a vote)
+   the server asks Wikipedia whether both people are in the film. The answer reaches the table as a normal state update. */
+const NAMES = WebCheck.loadTargets(WebCheck.NAMES_FILE);
+const checker = WebCheck.create();
+function jobFor(c, face, f, q) {
+  const D = Engine.D, person = i => ({name: D.people[i].name, targets: NAMES.get(D.people[i].name) || []}), film = f >= 0 ? D.films[f] : null;
+  return {title: film ? film.t : '', year: film ? film.y : '', q: film ? '' : q, people: [person(c), person(face)]};
+}
+Engine.hooks.check = (S, cl) => {
+  if (S.mode !== 'online') return;
+  const room = rooms.get(S.code), id = cl.id, job = jobFor(cl.c, S.face, cl.f, cl.q);
+  checker.run(job).then(r => {
+    if (rooms.get(S.code) !== room || S.ph !== 'check' || !S.cl || S.cl.id !== id) return;
+    console.log(JSON.stringify({ev: 'web-check', dv: DV, a: job.people[0].name, b: job.people[1].name, film: job.title ? job.title + ' (' + job.year + ')' : null, typed: job.q || null, st: r.st, page: r.pg || null, hasA: r.a, hasB: r.b, note: r.n || null, err: r.err || null}));
+    if (Engine.act(S, -1, {t: 'webres', id, r})) commit(room);
+  });
+};
+Engine.hooks.webok = (S, cl) => { if (S.mode === 'online') console.log(JSON.stringify(Object.assign(tag(S, cl.c, cl.f), {ev: 'web-confirmed', page: cl.web && cl.web.pg}))); };
 
 /* ---------- small utilities ---------- */
 const MIME = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json'};
@@ -90,7 +110,7 @@ function commit(room) {
   const S = room.S;
   if (S.ph !== room.timerPh) {
     clearTimeout(room.timer); room.timerPh = S.ph; S.dl = 0;
-    const ms = S.ph === 'review' ? Engine.REVIEW_MS : S.ph === 'vote' ? Engine.VOTE_MS : 0;
+    const ms = S.ph === 'review' ? Engine.REVIEW_MS : S.ph === 'vote' ? Engine.VOTE_MS : S.ph === 'check' ? Engine.CHECK_MS : 0;
     if (ms) {
       S.dl = Date.now() + ms; const ph = S.ph;
       room.timer = setTimeout(() => { if (rooms.get(room.code) === room && S.ph === ph && Engine.act(S, -1, {t: 'timeout'})) commit(room); }, ms);
@@ -204,6 +224,14 @@ function api(req, res, url) {
     if (ok) commit(a.room);
     send(res, 200, {ok});
   });
+  if (p === '/api/check') return readJSON(req, res, j => {          /* same-phone games ask here; the page sends card numbers and the server looks the names up itself */
+    if (j.dv !== DV) return send(res, 409, {err: 'The film list was just updated, so this page is out of date.', stale: true});
+    if (!rate('chk:' + ipOf(req), 40, 60000)) return send(res, 429, {err: 'Slow down a little.'});
+    const D = Engine.D, c = j.c, face = j.face, f = j.f, q = typeof j.q === 'string' ? j.q.replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, 60) : '';
+    if (!Number.isInteger(c) || !Number.isInteger(face) || c < 0 || face < 0 || c >= D.people.length || face >= D.people.length || !Number.isInteger(f) || f < -1 || f >= D.films.length || (f < 0 && q.length < 2)) return send(res, 400, {err: 'Bad request.'});
+    const job = jobFor(c, face, f, q);
+    checker.run(job).then(r => { console.log(JSON.stringify({ev: 'web-check', mode: 'local', dv: DV, a: job.people[0].name, b: job.people[1].name, film: job.title ? job.title + ' (' + job.year + ')' : null, typed: job.q || null, st: r.st, page: r.pg || null, hasA: r.a, hasB: r.b, note: r.n || null})); send(res, 200, {r}); });
+  });
   if (p === '/api/vc') return readJSON(req, res, j => {
     const a = auth(res, j); if (!a) return;
     const on = j.on ? 1 : 0; if (a.p.vc !== on) { a.p.vc = on; touch(a.room); }
@@ -271,7 +299,7 @@ const server = (process.env.TLS_KEY && process.env.TLS_CERT)
   : http.createServer(handler);
 server.keepAliveTimeout = 65000;
 if (require.main === module) {
-  server.listen(PORT, HOST, () => console.log(`Co-Star Table is running on ${process.env.TLS_KEY ? 'https' : 'http'}://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}`));
+  server.listen(PORT, HOST, () => console.log(`Cast-a-Trophy is running on ${process.env.TLS_KEY ? 'https' : 'http'}://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}`));
   const bye = () => { for (const room of [...rooms.values()]) dropRoom(room); server.close(() => process.exit(0)); setTimeout(() => process.exit(0), 2000).unref(); };
   process.on('SIGTERM', bye); process.on('SIGINT', bye);
 }
