@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Builds the playing deck in public/data from the full Wikidata export kept in tools/full-deck,
-   plus the hand-written Tamil-star supplement in tools/dubbed-hits.txt.
+   plus the hand-written Tamil-star supplement in tools/dubbed-hits.txt, the IMDb casts in tools/imdb-films.txt and the Wikipedia casts in tools/wiki-films.txt.
      node tools/trim-deck.js
    Rules (set by the owner): only films released in 2000 or later, only actors who are in at least MIN of those films
    (so the faces are the ones everybody knows), no directors or music directors, and a film stays only if two or more
@@ -78,6 +78,20 @@ if (fs.existsSync(imdbFile)) {
     known.forEach(n => f.names.add(n));
   });
   console.log(`IMDb: ${merged.imdb} films matched to existing ones, ${merged.imdbNew} new films added.`);
+}
+
+// 2b2. Wikipedia casts (tools/wiki-films.txt, written by tools/wiki-import.js): "Title|year|Name;Name". A film already known keeps its year; a new one takes Wikipedia's.
+const wikiFile = path.join(__dirname, 'wiki-films.txt');
+if (fs.existsSync(wikiFile)) {
+  let hit = 0, add = 0;
+  fs.readFileSync(wikiFile, 'utf8').split('\n').filter(Boolean).forEach(l => {
+    const [t, y, who] = l.split('|'), known = (who || '').split(';').filter(n => roster.has(n));
+    if (known.length < 2 || !+y) return;
+    let f = findFilm(t, +y, known);
+    if (!f) { f = addFilm(t, +y); add++; } else hit++;
+    known.forEach(n => f.names.add(n));
+  });
+  console.log(`Wikipedia: ${hit} films matched to existing ones, ${add} new films added.`);
 }
 
 // 2c. One film, one entry. The same film often arrives under two titles ("Pushpa: The Rise" and "Pushpa: The Rise - Part 1", "MCA" and

@@ -2,7 +2,7 @@
 
 A website for playing a Telugu cinema card game with friends. Type a film, the site fact-checks it, a song from the movie plays by itself, and everyone can talk on video inside the page.
 
-- **Instant fact-check.** 138 cards, all actors who are active in films from 2000 on (plus popular Tamil heroes and heroines whose dubbed films were hits in Telugu), and 2,099 films from 2000 on (cast data from Wikidata merged with IMDb's free dataset, so a guess is checked against both). Suggestions appear as you type.
+- **Instant fact-check.** 138 cards, all actors who are active in films from 2000 on (plus popular Tamil heroes and heroines whose dubbed films were hits in Telugu), and 2,099 films from 2000 on (cast data from Wikidata, Wikipedia and IMDb's free dataset, merged, so a guess is checked against all three). Suggestions appear as you type.
 - **Hints.** "Highlight my playable cards" is free but scores 5 instead of 10. "Show me the answer" makes you **draw 2 cards** and scores 2.
 - **Challenges.** Other players accept or challenge an answer, and the table votes.
 - **Songs.** After a correct play, a 10-second clip from that film's soundtrack starts on everyone's screen. No button press needed during a game.
@@ -96,13 +96,17 @@ Cards show a tile with the person's initials until a photo is added. The site ne
 
 Which people are in the deck: `node tools/trim-deck.js` rebuilds `public/data` from the full export in `tools/full-deck/`. The rules at the top of that script (films from 2000 on, only actors in at least 8 of those films, a short list of names to keep or drop) are the place to add or remove a card. `tools/dubbed-hits.txt` holds the Tamil stars (leads only) and the Tamil films that were Telugu hits through dubbing; add a line there to add a star or link a star to a film.
 
+### Wikipedia data
+
+The casts also come from English Wikipedia (text under CC BY-SA 4.0; only facts are kept). `tools/wiki-import.js` lists the film articles in the "<year> Telugu-language films" and "<year> Tamil-language films" categories from 2000 on, reads only the infobox `starring` line and the `Cast` section of each (`tools/wikiparse.js`), matches the people to deck cards by name and by the films we already know for them, and writes `tools/wiki-films.txt`. It asks Wikipedia politely (one request at a time, a User-Agent that says who we are), and the sandbox the site is built in cannot reach Wikipedia, so `.github/workflows/wiki.yml` runs it. Touch `tools/wiki-run.txt` and push (or start **Wikipedia import** by hand) to run it again; `tools/wiki-report.txt` shows which cards matched. `npm run test:wiki` tests the reader against a fake Wikipedia.
+
 ### IMDb data
 
 The film casts also come from IMDb's free, non-commercial datasets (`title.basics`, `title.principals`, `name.basics` from datasets.imdbws.com), used under IMDb's terms for personal, non-commercial use. Nothing is scraped and the site never calls IMDb while you play. IMDb blocks the machine this site is built on, so the download and matching run in a GitHub Action:
 
 1. Touch `tools/imdb-run.txt` and push (or start the **IMDb import** workflow by hand). `.github/workflows/imdb.yml` downloads the three files, runs `node tools/imdb-import.js`, rebuilds the deck and commits `tools/imdb-films.txt`, `tools/imdb-report.txt` and `public/data`.
 2. `tools/imdb-report.txt` lists which cards were matched to an IMDb person and which were not.
-3. `tools/trim-deck.js` merges those casts with the Wikidata ones. Films that appear under two titles are merged into one entry; the other titles are kept so the search box finds both. Films announced for a future year are left out.
+3. `tools/trim-deck.js` merges those casts with the Wikidata and Wikipedia ones. Films that appear under two titles are merged into one entry; the other titles are kept so the search box finds both. Films announced for a future year are left out.
 
 The site shows this line, as IMDb asks: *Information courtesy of IMDb (https://www.imdb.com). Used with permission.* Only a small derived list (film title, year, which deck cards are in it) is kept in this repository, not IMDb's data files.
 
@@ -114,7 +118,7 @@ Only use pictures you have the right to use on your site. This site does not fet
 - **Private hands.** The server sends each player only their own cards.
 - **Reloading is safe.** A player who reloads the page or loses connection comes back to the same seat.
 - **Mid-game joins.** New players can join in the lobby or between rounds, not in the middle of a round.
-- **Data can be incomplete.** Casts come from Wikidata and IMDb. IMDb lists only the top-billed people of a film, so some real co-stars are still missing. That is why any answer can be challenged or disputed.
+- **Data can be incomplete.** Casts come from Wikidata, Wikipedia and IMDb. IMDb lists only the top-billed people of a film, so some real co-stars are still missing. That is why any answer can be challenged or disputed.
 - **Tests.** `npm test` plays many random games against the rules in `public/js/engine.js`, which run the same on the server and in the browser. With the server running, `PORT=3000 npm run test:api` checks tables, private hands, challenges and video signalling with several simulated players.
 
 ## What is in this folder
@@ -135,6 +139,7 @@ public/              the website
 tools/photos.js      shows which cards still need a photo
 tools/trim-deck.js   builds the deck (2000+ films, famous actors) from tools/full-deck, tools/dubbed-hits.txt and tools/imdb-films.txt
 tools/imdb-import.js turns the IMDb dataset files into tools/imdb-films.txt (run by the GitHub Action)
+tools/wiki-import.js reads Wikipedia film articles into tools/wiki-films.txt (run by the GitHub Action; tools/wikiparse.js reads one article)
 tests/               rule and server tests
 render.yaml          optional Render blueprint
 ```

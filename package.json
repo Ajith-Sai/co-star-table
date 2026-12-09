@@ -7,7 +7,8 @@
     "start": "node server.js",
     "photos": "node tools/photos.js check",
     "test": "node tests/engine.test.js",
-    "test:api": "node tests/api.test.js"
+    "test:api": "node tests/api.test.js",
+    "test:wiki": "node tests/wiki.test.js"
   },
   "engines": {
     "node": ">=18"

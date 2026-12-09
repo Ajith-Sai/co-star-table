@@ -1,0 +1,48 @@
+# Adds Wikipedia cast data to the deck. It reads the English Wikipedia API (a few hundred polite requests), so it runs here instead of on the web server.
+# It runs when tools/wiki-run.txt changes (edit that file to run it again) or from the Actions tab ("Run workflow").
+# Wikipedia text is CC BY-SA 4.0; only facts (who is in which film) are kept.
+name: Wikipedia import
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/wiki-run.txt']
+permissions:
+  contents: write
+jobs:
+  wiki:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Parser and importer tests (fake Wikipedia)
+        run: node tests/wiki.test.js
+      - name: Read Wikipedia and write tools/wiki-films.txt
+        id: imp
+        continue-on-error: true
+        run: node tools/wiki-import.js
+      - name: Rebuild the deck and run the engine test
+        id: build
+        if: steps.imp.outcome == 'success'
+        run: |
+          node tools/trim-deck.js
+          node tests/engine.test.js
+          touch "$RUNNER_TEMP/build-ok"
+      - name: Commit the results
+        if: always()
+        run: |
+          if [ ! -f "$RUNNER_TEMP/build-ok" ]; then
+            git checkout -- public/data 2>/dev/null || true
+            git ls-files --error-unmatch tools/wiki-films.txt >/dev/null 2>&1 || rm -f tools/wiki-films.txt
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A tools/wiki-films.txt tools/wiki-report.txt public/data
+          if git diff --cached --quiet; then echo "Nothing to commit"; else
+            git commit -m "Wikipedia import (automated)"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
