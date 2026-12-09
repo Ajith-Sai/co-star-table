@@ -251,7 +251,7 @@ function homePage() {
   return `<section class="hero"><div><h1>Match the co-stars.<br><em>Prove it.</em></h1>
 <p class="lead">A card game about Telugu cinema with a referee built in. Type the film and get the verdict at once, hear a song from the movie, and talk to your friends on video without leaving the page.</p>
 <div class="row"><a class="btn primary big" href="/play" data-link>Start a table</a><a class="btn big" href="/check" data-link>Check an answer</a></div>
-<p class="fine" style="margin-top:14px">${people.length} cards · ${films.length} Telugu films · up to ${MAXP} players · works on phones</p></div>
+<p class="fine" style="margin-top:14px">${people.length} cards · ${films.length} films · up to ${MAXP} players · works on phones</p></div>
 <div class="fan" aria-hidden="true">${pick.slice(0, 5).map(p => Cards.html(p.i)).join('')}</div></section>
 <section class="feat">
 <div class="panel"><h3>Instant fact-check</h3><p>Pick the film from the suggestions. The page checks both cards against the cast list and tells you right away. A wrong answer means you draw a card.</p></div>
@@ -356,7 +356,7 @@ function rulesPage() {
 <h2>Challenges and votes</h2><ul><li>When a play is correct, the other players can accept it or challenge it. If nobody answers, it is accepted after 10 seconds.</li><li>A challenge goes to a table vote. Ties go to the film data. If a challenger loses by a clear majority, they draw 1.</li><li>If you think the film data is wrong about your play, press <b>Dispute</b> and the table votes.</li><li>If a film is not in our list at all, ask the table to vote.</li></ul>
 <h2>Winning</h2><ul><li>Play your last card to win the round and earn a bonus of ${WIN_BONUS} points.</li><li>Points: 10 for a plain correct play, 5 with the highlight hint, 2 with the answer hint.</li><li>Scores carry over from round to round.</li></ul>
 <h2>Video call and songs</h2><ul><li>Inside a table, use the <b>Video call</b> box to talk. The browser will ask for camera and microphone access. It works best with up to 6 people.</li><li>Songs are 10-second clips taken from Apple's public song previews. Not every film has one. Turn songs off with the button at the top.</li><li>Phones and browsers only allow sound after you have tapped the page once. Your first tap in the game does that for the whole visit.</li></ul>
-<h2>About the data</h2><p>Casts come from Wikidata. A real film can be missing or have an incomplete cast. That is what disputes and table votes are for.</p>
+<h2>About the data</h2><p>Casts come from Wikidata and from IMDb's free dataset, merged into one list of films, so a film that one source knows only in part is checked against both. IMDb lists only the top-billed people of each film, and a real film can still be missing or have an incomplete cast. That is what disputes and table votes are for.</p><p class="fine">Information courtesy of IMDb (https://www.imdb.com). Used with permission.</p>
 <div class="row" style="margin-top:20px"><a class="btn primary" href="/play" data-link>Start a table</a></div></div>`;
 }
 
@@ -489,7 +489,7 @@ async function boot() {
   } catch (e) { $('#page').innerHTML = `<div class="panel"><h2>The deck did not load</h2><p class="lead">Reload the page. If it keeps happening, the server is missing its data files (${esc(e.message)}).</p></div>`; return; }
   Video.init({uid: () => A.uid, signal: Video.sendSignal((to, data) => Net.post('/api/signal', {code: A.code, pid: A.pid, to, data})), setVC: on => Net.post('/api/vc', {code: A.code, pid: A.pid, on})});
   Songs.wire();
-  $('#data-note').textContent = `Film and cast data comes from Wikidata (CC0): ${people.length} people across ${films.length} Telugu films. A real film can be missing or have an incomplete cast, so the table can always overrule the data.`;
+  $('#data-note').textContent = `Film and cast data comes from Wikidata (CC0) and IMDb: ${people.length} people across ${films.length} films. Information courtesy of IMDb (https://www.imdb.com). Used with permission. A real film can be missing or have an incomplete cast, so the table can always overrule the data.`;
   A.ready = true;
   const s = seatSaved();
   if (s) { try { await Net.post('/api/join', {code: s.code, name: A.name || 'Player', pid: s.pid}); startSession({code: s.code, pid: s.pid, uid: s.uid}); } catch (e) { lsDel('costar-seat'); } }

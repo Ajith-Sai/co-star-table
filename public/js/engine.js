@@ -21,9 +21,9 @@ function loadData(texts) {
   });
   for (const t of texts.slice(1)) for (const l of t.split('\n')) {
     if (!l) continue;
-    const [title, y, m] = l.split('|'), ids = [];
+    const [title, y, m, alt] = l.split('|'), ids = [];
     for (let k = 0; k < m.length; k += 2) ids.push(parseInt(m.slice(k, k + 2), 36));
-    films.push({i: films.length, t: title, y: y || '', m: ids, set: new Set(ids)});
+    films.push({i: films.length, t: title, y: y || '', m: ids, set: new Set(ids), alt: alt ? alt.split(';') : []});
   }
   films.forEach(f => f.m.forEach(p => people[p].films.push(f.i)));
   D.people = people; D.films = films;

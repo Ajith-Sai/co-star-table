@@ -17,21 +17,25 @@ function prefixDist(q, t) {
 const D = Engine.D;
 function index() {
   D.people.forEach(p => { p.ck = clean(p.name); p.sk = squeeze(p.name); p.skw = p.sk.split(' '); });
-  D.films.forEach(f => { f.ck = clean(f.t); f.sk = squeeze(f.t); f.skw = f.sk.split(' '); });
+  D.films.forEach(f => { f.ck = clean(f.t); f.sk = squeeze(f.t); f.skw = f.sk.split(' '); f.ak = (f.alt || []).map(a => ({ck: clean(a), sk: squeeze(a)})); });   // alt = other titles of the same film
+}
+function scoreFilm(qc, qs, qt, ck, sk, skw) {
+  if (ck === qc) return 1000;
+  if (ck.startsWith(qc)) return 950;
+  if (qs.length < 2) return -1;
+  if (sk === qs) return 920;
+  if (sk.startsWith(qs)) return 900;
+  if (qt.every(t => skw.some(w => w.startsWith(t)))) return 700;
+  if (qs.length >= 3 && sk.includes(qs)) return 600;
+  if (qs.length >= 4) { const d = prefixDist(qs, sk.slice(0, qs.length + 3)); if (d <= Math.floor(qs.length / 4)) return 400 - d * 50; }
+  return -1;
 }
 function searchFilms(q, limit = 7) {
   const qc = clean(q); if (qc.length < 2) return [];
   const qs = squeeze(q), qt = qs.split(' '), out = [];
   for (const f of D.films) {
-    let s = -1;
-    if (f.ck === qc) s = 1000;
-    else if (f.ck.startsWith(qc)) s = 950;
-    else if (qs.length < 2) s = -1;
-    else if (f.sk === qs) s = 920;
-    else if (f.sk.startsWith(qs)) s = 900;
-    else if (qt.every(t => f.skw.some(w => w.startsWith(t)))) s = 700;
-    else if (qs.length >= 3 && f.sk.includes(qs)) s = 600;
-    else if (qs.length >= 4) { const d = prefixDist(qs, f.sk.slice(0, qs.length + 3)); if (d <= Math.floor(qs.length / 4)) s = 400 - d * 50; }
+    let s = scoreFilm(qc, qs, qt, f.ck, f.sk, f.skw);
+    for (const a of f.ak || []) s = Math.max(s, scoreFilm(qc, qs, qt, a.ck, a.sk, a.sk.split(' ')) - 5);   // found by another title, a shade lower
     if (s >= 0) out.push([s - f.i * 0.01, f]);
   }
   out.sort((a, b) => b[0] - a[0]);

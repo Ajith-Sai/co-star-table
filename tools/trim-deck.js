@@ -19,11 +19,13 @@ const DROP = ['Kona Venkat', 'Benarjee', 'Tammareddy Chalapathi Rao', 'Raja Abel
   'Anish Kuruvilla', 'Uttej', 'Sivannarayana Naripeddi', 'Srikanth Iyengar', 'Nagineedu', 'Shafi', 'Sivaji Raja', 'Ananth Babu', 'Chatrapathi Sekhar',
   'Kamal Kamaraju', 'Supreeth', 'Chaitanya Krishna', 'Sameer Hasan', 'Sachin Khedekar', 'Mahesh Manjrekar', 'Raja Ravindra', 'Suman Setty', 'Mime Gopi',
   'Duvvasi Mohan', 'Narsing Yadav',                                                       // writers, producers and little-known names
-  'Surya'];                                                                               // this card was linked to a different Telugu actor; the Tamil star is "Suriya"
-const modern = f => +f.y >= FROM_YEAR;
+  'Surya',
+  'Nara Rohit', 'Sai Dharam Tej'];                                                        // no photo supplied yet: the deck stays the 138 cards the owner has pictures for                                                                               // this card was linked to a different Telugu actor; the Tamil star is "Suriya"
+const THIS_YEAR = new Date().getFullYear();
+const modern = f => +f.y >= FROM_YEAR && +f.y <= THIS_YEAR;   // announced films from next year on can't settle a play
 const MIN_PLAYABLE = 5, MIN_PLAYABLE_STAR = 3;   // a card needs this many usable films, or it would sit dead in a hand
 const {titleKeys, alikeKeys} = require('./titlekey.js');
-const cleanTitle = t => t.replace(/\s*\(\d{4}( film)?\)/gi, '').trim();     // "Mirai (2025 film)" -> "Mirai"
+const cleanTitle = (t, y) => { let c = t.replace(/\s*\(\d{4}( film)?\)/gi, '').trim(); if (y && c.endsWith(' ' + y) && c.length > String(y).length + 2) c = c.slice(0, -String(y).length - 1).trim(); return c; };     // "Mirai (2025 film)" -> "Mirai", "Sri Krishna 2006" -> "Sri Krishna"
 
 // 1. People and films from the export, by name
 const nameOf = new Map(D.people.map(p => [p.i, p.name]));
@@ -33,7 +35,7 @@ D.people.filter(p => !DROP.includes(p.name) && ACTOR_ROLES.includes(p.role) &&
   (KEEP.includes(p.name) || p.films.filter(i => modern(D.films[i])).length >= MIN)).forEach(p => roster.set(p.name, p.role));
 // The film store: one entry per film, found again by spelling-forgiving title keys, so the same film from Wikidata, IMDb and the supplement becomes one entry.
 const store = [], byKey = new Map();
-function addFilm(t, y) { const f = { t: cleanTitle(t), y: +y, names: new Set(), keys: titleKeys(t) }; store.push(f); f.keys.forEach(k => { if (!byKey.has(k)) byKey.set(k, []); byKey.get(k).push(f); }); return f; }
+function addFilm(t, y) { const f = { t: cleanTitle(t, y), y: +y, names: new Set(), keys: titleKeys(t) }; store.push(f); f.keys.forEach(k => { if (!byKey.has(k)) byKey.set(k, []); byKey.get(k).push(f); }); return f; }
 function findFilm(t, y, who) {
   const keys = titleKeys(t); let best = null, bs = 1e9;
   for (const k of keys) for (const f of byKey.get(k) || []) {
@@ -78,6 +80,46 @@ if (fs.existsSync(imdbFile)) {
   console.log(`IMDb: ${merged.imdb} films matched to existing ones, ${merged.imdbNew} new films added.`);
 }
 
+// 2c. One film, one entry. The same film often arrives under two titles ("Pushpa: The Rise" and "Pushpa: The Rise - Part 1", "MCA" and
+// "MCA Middle Class Abbayi"). Left apart, a pair that sits in the other entry would be called wrong, so such entries are merged and the
+// other titles are kept as alternative names the search box also finds. Sequels never merge: their numbers differ ("Baahubali" / "Baahubali 2").
+const {squeeze, lev} = require('./titlekey.js');
+const NUMW = {one: '1', two: '2', three: '3', four: '4', five: '5'};
+const parts = t => {
+  const w = squeeze(t.replace(/\b(one|two|three|four|five)\b/gi, m => NUMW[m.toLowerCase()])).split(' ').filter(Boolean);
+  return {num: w.filter(x => /^\d+$/.test(x)).join(','), main: w.filter(x => !/^\d+$/.test(x) && x !== 'the' && x !== 'part' && x !== 'chapter')};
+};
+const sameWord = (a, b) => a === b || (Math.min(a.length, b.length) >= 5 && lev(a, b, 1) <= 1);
+const SUBTITLE = /[:\-–—(]/;
+function sameFilm(a, b) {
+  const dy = Math.abs(a.y - b.y); if (dy > 1) return false;
+  const shared = [...a.names].filter(n => b.names.has(n) && roster.has(n)).length; if (shared < 2) return false;
+  const pa = parts(a.t), pb = parts(b.t);
+  if (pa.num !== pb.num && !((pa.num === '' && pb.num === '1') || (pa.num === '1' && pb.num === ''))) return false;
+  const [sh, lg, lgFilm] = pa.main.length <= pb.main.length ? [pa, pb, b] : [pb, pa, a];
+  const near = lg.main.length < 3 ? (x, y) => x === y : sameWord;                       // a short title must match letter for letter: "Loukyam" is not "Soukhyam"
+  if (!sh.main.length || !sh.main.every(x => lg.main.some(y => near(x, y)))) return false;
+  if (lg.main.every(y => sh.main.some(x => near(x, y)))) return true;                                  // the very same words, just "Part I" against "I"
+  const small = Math.min(a.names.size, b.names.size), strong = shared >= 3 && shared >= 0.6 * small;
+  return strong ? dy <= 1 : (dy === 0 && SUBTITLE.test(lgFilm.t));                                      // two names alone need a clear subtitle ("Rakhi: Highly Inflammable")
+}
+{
+  const live = store.filter(f => f.y <= THIS_YEAR), up = live.map((_, i) => i);
+  const find = i => up[i] === i ? i : (up[i] = find(up[i]));
+  for (let i = 0; i < live.length; i++) for (let j = i + 1; j < live.length; j++) if (sameFilm(live[i], live[j])) up[find(j)] = find(i);
+  const groups = new Map(); live.forEach((f, i) => { const r = find(i); if (!groups.has(r)) groups.set(r, []); groups.get(r).push(f); });
+  let merges = 0; store.length = 0;
+  for (const g of groups.values()) {
+    if (g.length === 1) { store.push(g[0]); continue; }
+    g.sort((a, b) => b.names.size - a.names.size);
+    const main = {...g[0], names: new Set(g.flatMap(f => [...f.names])), alt: []};                      // the year of the fullest entry wins
+    main.t = g.map(f => f.t).sort((a, b) => a.length - b.length)[0];
+    main.alt = [...new Set(g.map(f => f.t).filter(t => t !== main.t))].map(t => t.replace(/[|;]/g, ' '));
+    store.push(main); merges += g.length - 1;
+  }
+  console.log(`Merged ${merges} duplicate film entries; dropped films announced for after ${THIS_YEAR}.`);
+}
+
 // 3. Keep films with two or more deck actors; drop cards with too few usable films
 let films;
 for (;;) {
@@ -92,7 +134,7 @@ for (;;) {
 const names = [...roster.keys()], newId = new Map(names.map((n, k) => [n, k]));
 const b36 = k => k.toString(36).padStart(2, '0');
 const peopleTxt = names.map((n, k) => `${b36(k)}|${n}|${roster.get(n)}`).join('\n') + '\n';
-const lines = films.map(f => `${f.t}|${f.y}|${f.in.map(n => b36(newId.get(n))).join('')}`);
+const lines = films.map(f => `${f.t}|${f.y}|${f.in.map(n => b36(newId.get(n))).join('')}` + (f.alt && f.alt.length ? '|' + f.alt.join(';') : ''));
 const per = Math.ceil(lines.length / 3);
 fs.writeFileSync(path.join(OUT, 'people.txt'), peopleTxt);
 [1, 2, 3].forEach(n => fs.writeFileSync(path.join(OUT, `films${n}.txt`), lines.slice((n - 1) * per, n * per).join('\n') + '\n'));

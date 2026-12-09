@@ -1,139 +1,139 @@
 file name (use .jpg, .jpeg, .png, .webp or .avif)	card	role	films in the deck
-brahmanandam.jpg	Brahmanandam	Comedian	284
-kota-srinivasa-rao.jpg	Kota Srinivasa Rao	Villain	120
-prakash-raj.jpg	Prakash Raj	Villain	83
-chandra-mohan.jpg	Chandra Mohan	Character actor	78
-ali.jpg	Ali	Comedian	68
-tanikella-bharani.jpg	Tanikella Bharani	Character actor	63
-raghu-babu.jpg	Raghu Babu	Comedian	53
-sunil.jpg	Sunil	Comedian	52
-m-s-narayana.jpg	M. S. Narayana	Comedian	51
-jagapathi-babu.jpg	Jagapathi Babu	Villain	44
-vennela-kishore.jpg	Vennela Kishore	Comedian	39
-dharmavarapu-subramanyam.jpg	Dharmavarapu Subramanyam	Comedian	37
-jayasudha.jpg	Jayasudha	Side actress	34
-ravi-teja.jpg	Ravi Teja	Hero	34
-sayaji-shinde.jpg	Sayaji Shinde	Villain	32
-nagarjuna.jpg	Nagarjuna	Hero	30
-ajay.jpg	Ajay	Villain	28
-anushka-shetty.jpg	Anushka Shetty	Heroine	28
-kajal-aggarwal.jpg	Kajal Aggarwal	Heroine	27
-venkatesh.jpg	Venkatesh	Hero	26
-balakrishna.jpg	Balakrishna	Hero	26
-posani.jpg	Posani	Comedian	26
-rao-ramesh.jpg	Rao Ramesh	Character actor	26
-jr-ntr.jpg	Jr. NTR	Hero	26
-allari-naresh.jpg	Allari Naresh	Hero	26
-mahesh-babu.jpg	Mahesh Babu	Hero	26
-samantha.jpg	Samantha	Heroine	26
-srikanth.jpg	Srikanth	Hero	25
+brahmanandam.jpg	Brahmanandam	Comedian	593
+ali.jpg	Ali	Comedian	333
+tanikella-bharani.jpg	Tanikella Bharani	Character actor	328
+raghu-babu.jpg	Raghu Babu	Comedian	263
+prakash-raj.jpg	Prakash Raj	Villain	246
+m-s-narayana.jpg	M. S. Narayana	Comedian	243
+kota-srinivasa-rao.jpg	Kota Srinivasa Rao	Villain	215
+vennela-kishore.jpg	Vennela Kishore	Comedian	180
+venu-madhav.jpg	Venu Madhav	Comedian	155
+sunil.jpg	Sunil	Comedian	146
+posani.jpg	Posani	Comedian	144
+brahmaji.jpg	Brahmaji	Character actor	137
+ajay.jpg	Ajay	Villain	136
+sayaji-shinde.jpg	Sayaji Shinde	Villain	128
+chandra-mohan.jpg	Chandra Mohan	Character actor	127
+krishna-bhagavaan.jpg	Krishna Bhagavaan	Comedian	125
+rao-ramesh.jpg	Rao Ramesh	Character actor	111
+jaya-prakash-reddy.jpg	Jaya Prakash Reddy	Villain	111
+jagapathi-babu.jpg	Jagapathi Babu	Villain	109
+dharmavarapu-subramanyam.jpg	Dharmavarapu Subramanyam	Comedian	105
+naresh.jpg	Naresh	Character actor	99
+murali-sharma.jpg	Murali Sharma	Character actor	98
+ashish-vidyarthi.jpg	Ashish Vidyarthi	Villain	88
+suman.jpg	Suman	Hero	84
+rajendra-prasad.jpg	Rajendra Prasad	Hero	81
+giri-babu.jpg	Giri Babu	Character actor	73
+annapoorna.jpg	Annapoorna	Side actress	71
+mukesh-rishi.jpg	Mukesh Rishi	Villain	67
+ramya-krishna.jpg	Ramya Krishna	Heroine	66
+nagendra-babu.jpg	Nagendra Babu	Character actor	66
+allari-naresh.jpg	Allari Naresh	Hero	64
+sampath-raj.jpg	Sampath Raj	Villain	63
+ravi-teja.jpg	Ravi Teja	Hero	62
+jayasudha.jpg	Jayasudha	Side actress	60
+l-b-sriram.jpg	L. B. Sriram	Comedian	60
+srikanth.jpg	Srikanth	Hero	58
+subbaraju.jpg	Subbaraju	Villain	57
+tamannaah.jpg	Tamannaah	Heroine	56
+pradeep-rawat.jpg	Pradeep Rawat	Villain	55
+satya.jpg	Satya	Comedian	54
+trisha.jpg	Trisha	Heroine	53
+pragathi.jpg	Pragathi	Side actress	53
+sarath-babu.jpg	Sarath Babu	Character actor	51
+shriya-saran.jpg	Shriya Saran	Heroine	51
+nagarjuna.jpg	Nagarjuna	Hero	50
+nayanthara.jpg	Nayanthara	Heroine	50
+sudha.jpg	Sudha	Side actress	49
+kajal-aggarwal.jpg	Kajal Aggarwal	Heroine	48
+samuthirakani.jpg	Samuthirakani	Character actor	48
+sathyaraj.jpg	Sathyaraj	Hero	48
+srihari.jpg	Srihari	Actor	47
+sivaji.jpg	Sivaji	Hero	47
+rohini.jpg	Rohini	Side actress	46
+rahul-dev.jpg	Rahul Dev	Villain	45
+anushka-shetty.jpg	Anushka Shetty	Heroine	44
+samantha.jpg	Samantha	Heroine	43
+sneha.jpg	Sneha	Heroine	41
+priyamani.jpg	Priyamani	Heroine	41
+venkatesh.jpg	Venkatesh	Hero	40
+mohan-babu.jpg	Mohan Babu	Hero	40
+ravi-varma.jpg	Ravi Varma	Villain	40
+nani.jpg	Nani	Hero	38
+telangana-shakuntala.jpg	Telangana Shakuntala	Side actress	37
+simran.jpg	Simran	Heroine	37
+nithya-menen.jpg	Nithya Menen	Heroine	37
+balakrishna.jpg	Balakrishna	Hero	36
+vijay.jpg	Vijay	Hero	36
+priyadarshi.jpg	Priyadarshi	Comedian	34
+hansika-motwani.jpg	Hansika Motwani	Heroine	34
+nithiin.jpg	Nithiin	Hero	33
+shruti-haasan.jpg	Shruti Haasan	Heroine	33
+suriya.jpg	Suriya	Hero	33
+dhanush.jpg	Dhanush	Hero	33
+sonu-sood.jpg	Sonu Sood	Villain	32
+gopichand.jpg	Gopichand	Hero	31
+navdeep.jpg	Navdeep	Hero	31
+prabhu-deva.jpg	Prabhu Deva	Actor	31
+jr-ntr.jpg	Jr. NTR	Hero	30
+sumanth.jpg	Sumanth	Hero	30
+sharwanand.jpg	Sharwanand	Hero	30
+vijay-sethupathi.jpg	Vijay Sethupathi	Hero	30
+mahesh-babu.jpg	Mahesh Babu	Hero	29
+sundeep-kishan.jpg	Sundeep Kishan	Hero	29
+genelia.jpg	Genelia	Heroine	27
+rana-daggubati.jpg	Rana Daggubati	Hero	27
+varun-sandesh.jpg	Varun Sandesh	Hero	27
+rakul-preet-singh.jpg	Rakul Preet Singh	Heroine	27
+vikram.jpg	Vikram	Hero	27
+chiranjeevi.jpg	Chiranjeevi	Hero	26
+prabhas.jpg	Prabhas	Hero	26
+naga-chaitanya.jpg	Naga Chaitanya	Hero	26
+keerthy-suresh.jpg	Keerthy Suresh	Heroine	26
+shraddha-das.jpg	Shraddha Das	Heroine	26
+ajith-kumar.jpg	Ajith Kumar	Hero	26
+pawan-kalyan.jpg	Pawan Kalyan	Hero	25
 srinivasa-reddy.jpg	Srinivasa Reddy	Comedian	25
-tamannaah.jpg	Tamannaah	Heroine	25
-brahmaji.jpg	Brahmaji	Character actor	24
-mukesh-rishi.jpg	Mukesh Rishi	Villain	24
-rajendra-prasad.jpg	Rajendra Prasad	Hero	23
-krishna-bhagavaan.jpg	Krishna Bhagavaan	Comedian	23
-prabhas.jpg	Prabhas	Hero	23
-trisha.jpg	Trisha	Heroine	23
-shriya-saran.jpg	Shriya Saran	Heroine	22
-jaya-prakash-reddy.jpg	Jaya Prakash Reddy	Villain	21
-naresh.jpg	Naresh	Character actor	21
-venu-madhav.jpg	Venu Madhav	Comedian	21
-murali-sharma.jpg	Murali Sharma	Character actor	21
-allu-arjun.jpg	Allu Arjun	Hero	21
-l-b-sriram.jpg	L. B. Sriram	Comedian	19
-pawan-kalyan.jpg	Pawan Kalyan	Hero	19
-ashish-vidyarthi.jpg	Ashish Vidyarthi	Villain	19
-gopichand.jpg	Gopichand	Hero	19
-subbaraju.jpg	Subbaraju	Villain	19
-nayanthara.jpg	Nayanthara	Heroine	19
-nithiin.jpg	Nithiin	Hero	18
-chiranjeevi.jpg	Chiranjeevi	Hero	17
-mohan-babu.jpg	Mohan Babu	Hero	17
+allu-arjun.jpg	Allu Arjun	Hero	24
+vishnu-manchu.jpg	Vishnu Manchu	Hero	24
+aarthi-aggarwal.jpg	Aarthi Aggarwal	Heroine	24
+karthi.jpg	Karthi	Hero	24
+j-d-chakravarthy.jpg	J. D. Chakravarthy	Actor	23
+siddharth.jpg	Siddharth	Hero	23
+taapsee-pannu.jpg	Taapsee Pannu	Heroine	23
+ram-pothineni.jpg	Ram Pothineni	Hero	22
+manoj-manchu.jpg	Manoj Manchu	Hero	22
+anasuya.jpg	Anasuya	Side actress	22
+madhavan.jpg	Madhavan	Hero	22
+vishal.jpg	Vishal	Hero	21
+kaikala-satyanarayana.jpg	Kaikala Satyanarayana	Character actor	20
+kalyan-ram.jpg	Kalyan Ram	Hero	20
+kamalinee-mukherjee.jpg	Kamalinee Mukherjee	Heroine	20
+rashmika-mandanna.jpg	Rashmika Mandanna	Heroine	20
+getup-srinu.jpg	Getup Srinu	Comedian	20
+ileana.jpg	Ileana	Heroine	19
+vijay-deverakonda.jpg	Vijay Deverakonda	Hero	19
+pooja-hegde.jpg	Pooja Hegde	Heroine	19
+uday-kiran.jpg	Uday Kiran	Hero	19
+ram-charan.jpg	Ram Charan	Hero	18
+asin.jpg	Asin	Heroine	18
 bhumika-chawla.jpg	Bhumika Chawla	Heroine	17
-suman.jpg	Suman	Hero	16
-sneha.jpg	Sneha	Heroine	16
-shruti-haasan.jpg	Shruti Haasan	Heroine	16
+kamal-haasan.jpg	Kamal Haasan	Hero	16
+amala-paul.jpg	Amala Paul	Heroine	16
+tarun-kumar.jpg	Tarun Kumar	Hero	15
 ahuti-prasad.jpg	Ahuti Prasad	Character actor	15
 rajiv-kanakala.jpg	Rajiv Kanakala	Character actor	15
-ileana.jpg	Ileana	Heroine	15
-ram-charan.jpg	Ram Charan	Hero	15
-giri-babu.jpg	Giri Babu	Character actor	14
-nani.jpg	Nani	Hero	14
-tarun-kumar.jpg	Tarun Kumar	Hero	14
-naga-chaitanya.jpg	Naga Chaitanya	Hero	14
-sivaji.jpg	Sivaji	Hero	14
-sumanth.jpg	Sumanth	Hero	14
 prudhvi-raj.jpg	Prudhvi Raj	Comedian	14
-ram-pothineni.jpg	Ram Pothineni	Hero	13
-sampath-raj.jpg	Sampath Raj	Villain	13
+krishnam-raju.jpg	Krishnam Raju	Hero	13
 charmy-kaur.jpg	Charmy Kaur	Heroine	13
-genelia.jpg	Genelia	Heroine	13
-rana-daggubati.jpg	Rana Daggubati	Hero	13
-kaikala-satyanarayana.jpg	Kaikala Satyanarayana	Character actor	12
-siddharth.jpg	Siddharth	Hero	12
-sonu-sood.jpg	Sonu Sood	Villain	12
-rashmika-mandanna.jpg	Rashmika Mandanna	Heroine	12
-ramya-krishna.jpg	Ramya Krishna	Heroine	11
-sharwanand.jpg	Sharwanand	Hero	11
-pradeep-rawat.jpg	Pradeep Rawat	Villain	11
-ravi-varma.jpg	Ravi Varma	Villain	11
-pooja-hegde.jpg	Pooja Hegde	Heroine	11
-rakul-preet-singh.jpg	Rakul Preet Singh	Heroine	11
-nithya-menen.jpg	Nithya Menen	Heroine	11
+varun-tej.jpg	Varun Tej	Hero	12
+sai-pallavi.jpg	Sai Pallavi	Heroine	12
+rajinikanth.jpg	Rajinikanth	Hero	11
 amanchi-venkata-subrahmanyam.jpg	Amanchi Venkata Subrahmanyam	Actor	10
 subhalekha-sudhakar.jpg	Subhalekha Sudhakar	Comedian	10
-annapoorna.jpg	Annapoorna	Side actress	10
-j-d-chakravarthy.jpg	J. D. Chakravarthy	Actor	10
-manoj-manchu.jpg	Manoj Manchu	Hero	10
-kalyan-ram.jpg	Kalyan Ram	Hero	10
-vishnu-manchu.jpg	Vishnu Manchu	Hero	10
-nagendra-babu.jpg	Nagendra Babu	Character actor	10
-priyadarshi.jpg	Priyadarshi	Comedian	10
-aarthi-aggarwal.jpg	Aarthi Aggarwal	Heroine	10
-samuthirakani.jpg	Samuthirakani	Character actor	10
-vijay-deverakonda.jpg	Vijay Deverakonda	Hero	9
-prabhu-deva.jpg	Prabhu Deva	Actor	9
-telangana-shakuntala.jpg	Telangana Shakuntala	Side actress	9
-kamalinee-mukherjee.jpg	Kamalinee Mukherjee	Heroine	9
-priyamani.jpg	Priyamani	Heroine	9
 satyam-rajesh.jpg	Satyam Rajesh	Comedian	9
 gundu-sudarshan.jpg	Gundu Sudarshan	Comedian	9
 hema.jpg	Hema	Side actress	9
-keerthy-suresh.jpg	Keerthy Suresh	Heroine	9
-pragathi.jpg	Pragathi	Side actress	9
-rahul-dev.jpg	Rahul Dev	Villain	9
-sathyaraj.jpg	Sathyaraj	Hero	9
-satya.jpg	Satya	Comedian	9
-vijay.jpg	Vijay	Hero	9
-suriya.jpg	Suriya	Hero	9
-sarath-babu.jpg	Sarath Babu	Character actor	8
-rajinikanth.jpg	Rajinikanth	Hero	8
-navdeep.jpg	Navdeep	Hero	8
-sudha.jpg	Sudha	Side actress	8
-varun-sandesh.jpg	Varun Sandesh	Hero	8
-rohini.jpg	Rohini	Side actress	8
-uday-kiran.jpg	Uday Kiran	Hero	8
-taapsee-pannu.jpg	Taapsee Pannu	Heroine	8
-getup-srinu.jpg	Getup Srinu	Comedian	8
-krishnam-raju.jpg	Krishnam Raju	Hero	7
-simran.jpg	Simran	Heroine	7
-aadhi-pinisetty.jpg	Aadhi Pinisetty	Hero	7
-anasuya.jpg	Anasuya	Side actress	7
-sai-pallavi.jpg	Sai Pallavi	Heroine	7
-ajith-kumar.jpg	Ajith Kumar	Hero	7
-srihari.jpg	Srihari	Actor	6
-sundeep-kishan.jpg	Sundeep Kishan	Hero	6
-varun-tej.jpg	Varun Tej	Hero	6
-shraddha-das.jpg	Shraddha Das	Heroine	6
-dhanush.jpg	Dhanush	Hero	6
-kamal-haasan.jpg	Kamal Haasan	Hero	5
-vikram.jpg	Vikram	Hero	5
-karthi.jpg	Karthi	Hero	5
-vijay-sethupathi.jpg	Vijay Sethupathi	Hero	4
-vishal.jpg	Vishal	Hero	4
+aadhi-pinisetty.jpg	Aadhi Pinisetty	Hero	8
 jyothika.jpg	Jyothika	Heroine	4
-madhavan.jpg	Madhavan	Hero	3
-asin.jpg	Asin	Heroine	3
-hansika-motwani.jpg	Hansika Motwani	Heroine	3
-amala-paul.jpg	Amala Paul	Heroine	3
