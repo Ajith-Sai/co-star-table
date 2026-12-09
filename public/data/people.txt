@@ -91,48 +91,50 @@
 2i|Vijay Deverakonda|H
 2j|Vishnu Manchu|H
 2k|Nagendra Babu|K
-2l|Prabhu Deva|X
-2m|Pradeep Rawat|V
-2n|Priyadarshi|C
-2o|Ravi Varma|V
-2p|Sundeep Kishan|H
-2q|Telangana Shakuntala|S
-2r|Varun Tej|H
-2s|Aarthi Aggarwal|E
-2t|Kamalinee Mukherjee|E
-2u|Pooja Hegde|E
-2v|Priyamani|E
-2w|Rakul Preet Singh|E
-2x|Rashmika Mandanna|E
-2y|Rohini|S
-2z|Samuthirakani|K
-30|Satyam Rajesh|C
-31|Simran|E
-32|Uday Kiran|H
-33|Aadhi Pinisetty|H
-34|Gundu Sudarshan|C
-35|Hema|S
-36|Keerthy Suresh|E
-37|Pragathi|S
-38|Rahul Dev|V
-39|Sathyaraj|H
-3a|Satya|C
-3b|Taapsee Pannu|E
-3c|Anasuya|S
-3d|Getup Srinu|C
-3e|Shraddha Das|E
-3f|Nithya Menen|E
-3g|Sai Pallavi|E
-3h|Vijay|H
-3i|Ajith Kumar|H
-3j|Suriya|H
-3k|Vikram|H
-3l|Dhanush|H
-3m|Karthi|H
-3n|Vijay Sethupathi|H
-3o|Vishal|H
-3p|Madhavan|H
-3q|Jyothika|E
-3r|Asin|E
-3s|Hansika Motwani|E
-3t|Amala Paul|E
+2l|Nara Rohit|H
+2m|Prabhu Deva|X
+2n|Pradeep Rawat|V
+2o|Priyadarshi|C
+2p|Ravi Varma|V
+2q|Sundeep Kishan|H
+2r|Telangana Shakuntala|S
+2s|Varun Tej|H
+2t|Aarthi Aggarwal|E
+2u|Kamalinee Mukherjee|E
+2v|Pooja Hegde|E
+2w|Priyamani|E
+2x|Rakul Preet Singh|E
+2y|Rashmika Mandanna|E
+2z|Rohini|S
+30|Samuthirakani|K
+31|Satyam Rajesh|C
+32|Simran|E
+33|Uday Kiran|H
+34|Aadhi Pinisetty|H
+35|Gundu Sudarshan|C
+36|Hema|S
+37|Keerthy Suresh|E
+38|Pragathi|S
+39|Rahul Dev|V
+3a|Sai Dharam Tej|H
+3b|Sathyaraj|H
+3c|Satya|C
+3d|Taapsee Pannu|E
+3e|Anasuya|S
+3f|Getup Srinu|C
+3g|Shraddha Das|E
+3h|Nithya Menen|E
+3i|Sai Pallavi|E
+3j|Vijay|H
+3k|Ajith Kumar|H
+3l|Suriya|H
+3m|Vikram|H
+3n|Dhanush|H
+3o|Karthi|H
+3p|Vijay Sethupathi|H
+3q|Vishal|H
+3r|Madhavan|H
+3s|Jyothika|E
+3t|Asin|E
+3u|Hansika Motwani|E
+3v|Amala Paul|E

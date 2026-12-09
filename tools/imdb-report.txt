@@ -1,0 +1,151 @@
+IMDb import report (2026-12-09)
+Information courtesy of IMDb (https://www.imdb.com). Used with permission.
+
+[0s] Deck: 138 cards, 648 films.
+[14s] IMDb movies from 1997 on: 495575. Deck films found on IMDb: 582 of 648.
+[43s] Movies with actors listed: 344526.
+[48s] Candidate people: 264, names read: 264.
+[48s] Cards matched to an IMDb person: 124 of 138.
+[48s] Films with two or more deck actors on IMDb: 2091. Written to imdb-films.txt.
+
+Matched cards:
+  Brahmanandam -> Brahmanandam (nm0103977), 217 of 251 known films
+  Kota Srinivasa Rao -> Kota Srinivasa Rao (nm0004469), 74 of 101 known films
+  Kaikala Satyanarayana -> Kaikala Satyanarayana (nm0004467), 7 of 12 known films
+  Chandra Mohan -> Chandramohan (nm0151526), 43 of 69 known films
+  Jayasudha -> Jayasudha (nm0419707), 23 of 29 known films
+  Chiranjeevi -> Chiranjeevi (nm0158112), 20 of 16 known films
+  Rajendra Prasad -> Rajendra Prasad (nm0707399), 14 of 18 known films
+  Prakash Raj -> Prakash Raj (nm0695177), 74 of 79 known films
+  Tanikella Bharani -> Tanikella Bharani (nm0080238), 34 of 56 known films
+  Ali -> Mohammad Ali (nm0019382), 45 of 56 known films
+  Jagapathi Babu -> Jagapathi Babu (nm0045075), 44 of 40 known films
+  Nagarjuna -> Nagarjuna Akkineni (nm0015459), 32 of 30 known films
+  Venkatesh -> Venkatesh Daggubati (nm0893142), 24 of 20 known films
+  Sunil -> Sunil (nm1198628), 26 of 42 known films
+  M. S. Narayana -> M.S. Narayana (nm0621263), 22 of 44 known films
+  Raghu Babu -> Raghu Babu (nm1298052), 26 of 48 known films
+  Balakrishna -> Nandamuri Balakrishna (nm0049395), 32 of 22 known films
+  Ravi Teja -> Ravi Teja (nm0712433), 35 of 29 known films
+  Mohan Babu -> Mohan Babu (nm0595934), 18 of 15 known films
+  Srikanth -> Meka Srikanth (nm9013042), 15 of 22 known films
+  Vennela Kishore -> Vennela Kishore (nm3808948), 23 of 36 known films
+  Posani -> Krishna Murali Posani (nm0692586), 9 of 25 known films
+  Dharmavarapu Subramanyam -> Dharmavarapu Subramanyam (nm0223506), 9 of 34 known films
+  Krishnam Raju -> Krishnamraju (nm0471464), 7 of 7 known films
+  Ajay -> Ajay (nm2496992), 20 of 26 known films
+  Sayaji Shinde -> Sayaji Shinde (nm0793851), 21 of 31 known films
+  Rao Ramesh -> Rao Ramesh (nm3559559), 12 of 22 known films
+  Sarath Babu -> Sarath Babu (nm0764871), 5 of 7 known films
+  Jr. NTR -> N.T. Rama Rao Jr. (nm1694524), 35 of 26 known films
+  Ramya Krishna -> Ramya Krishnan (nm0471447), 8 of 10 known films
+  Allari Naresh -> Allari Naresh (nm2863651), 20 of 19 known films
+  Brahmaji -> Brahmaji (nm0103976), 7 of 21 known films
+  Jaya Prakash Reddy -> Jayaprakash Reddy (nm0992003), 5 of 18 known films
+  Mahesh Babu -> Mahesh Babu (nm1121870), 26 of 25 known films
+  Krishna Bhagavaan -> Krishna Bhagavan (nm1223449), 8 of 15 known films
+  Suman -> Suman (nm0838520), 13 of 16 known films
+  Giri Babu -> Giri Babu (nm0320880), 6 of 9 known films
+  L. B. Sriram -> L.B. Sriram (nm0478353), 6 of 16 known films
+  Naresh -> V.K. Naresh (nm0621418), 12 of 19 known films
+  Kajal Aggarwal -> Kajal Aggarwal (nm2570245), 26 of 26 known films
+  Pawan Kalyan -> Pawan Kalyan (nm0436302), 21 of 18 known films
+  Prabhas -> Prabhas (nm1659141), 26 of 22 known films
+  Venu Madhav -> Venu Madhav (nm0893454), 8 of 18 known films
+  Anushka Shetty -> Anushka Shetty (nm2011932), 29 of 26 known films
+  Mukesh Rishi -> Mukesh Rishi (nm0728262), 18 of 24 known films
+  Murali Sharma -> Murli Sharma (nm1302330), 11 of 18 known films
+  Tamannaah -> Tamannaah Bhatia (nm1961459), 23 of 23 known films
+  Nani -> Nani (nm3761004), 14 of 12 known films
+  Shriya Saran -> Shriya Saran (nm1328152), 18 of 19 known films
+  Samantha -> Samantha Ruth Prabhu (nm3606487), 24 of 23 known films
+  Allu Arjun -> Allu Arjun (nm1084853), 17 of 15 known films
+  Ashish Vidyarthi -> Ashish Vidyarthi (nm0896573), 14 of 18 known films
+  Nithiin -> Nithiin (nm1094012), 20 of 17 known films
+  Annapoorna -> Annapoorna (nm0030280), 4 of 9 known films
+  Gopichand -> Gopichand (nm1385228), 20 of 18 known films
+  J. D. Chakravarthy -> J.D. Chakravarthi (nm0149835), 9 of 9 known films
+  Srihari -> Srihari (nm0820240), 6 of 6 known films
+  Subbaraju -> Subbaraju (nm1759615), 8 of 19 known films
+  Naga Chaitanya -> Naga Chaitanya Akkineni (nm3602118), 13 of 14 known films
+  Ram Pothineni -> Ram Pothineni (nm2433460), 16 of 13 known films
+  Sivaji -> Sivaji (nm1212153), 10 of 12 known films
+  Sumanth -> Sumanth (nm1368731), 11 of 11 known films
+  Rajinikanth -> Rajinikanth (nm0707425), 11 of 8 known films
+  Sneha -> Sneha (nm0998044), 11 of 11 known films
+  Ileana -> Ileana D'Cruz (nm2299825), 15 of 14 known films
+  Manoj Manchu -> Manoj Kumar Manchu (nm2486247), 12 of 10 known films
+  Ram Charan -> Ram Charan (nm2776304), 17 of 14 known films
+  Sampath Raj -> Sampath Raj (nm3164292), 6 of 12 known films
+  Kamal Haasan -> Kamal Haasan (nm0352032), 8 of 5 known films
+  Sharwanand -> Sharwanand (nm2319565), 12 of 11 known films
+  Shruti Haasan -> Shruti Haasan (nm1599046), 15 of 15 known films
+  Trisha -> Trisha Krishnan (nm1375534), 17 of 19 known films
+  Genelia -> Genelia Deshmukh (nm1299510), 15 of 13 known films
+  Kalyan Ram -> Nandamuri Kalyan Ram (nm2498217), 9 of 8 known films
+  Navdeep -> Navdeep (nm1963406), 6 of 7 known films
+  Nayanthara -> Nayanthara (nm1521381), 20 of 19 known films
+  Rana Daggubati -> Rana Daggubati (nm2281292), 11 of 12 known films
+  Siddharth -> Siddharth (nm1413459), 10 of 11 known films
+  Sonu Sood -> Sonu Sood (nm1399243), 10 of 11 known films
+  Sudha -> Sudha (nm0837189), 4 of 8 known films
+  Varun Sandesh -> Varun Sandesh (nm2967763), 6 of 8 known films
+  Vijay Deverakonda -> Vijay Deverakonda (nm4797922), 8 of 9 known films
+  Vishnu Manchu -> Vishnu Manchu (nm2059736), 15 of 10 known films
+  Nagendra Babu -> Nagendra Babu (nm0619305), 5 of 9 known films
+  Prabhu Deva -> Prabhu Deva (nm0222150), 5 of 7 known films
+  Pradeep Rawat -> Pradeep Singh Rawat (nm1004887), 9 of 11 known films
+  Priyadarshi -> Priyadarshi Pulikonda (nm6419392), 7 of 9 known films
+  Ravi Varma -> Ravi Varma (nm5624098), 6 of 11 known films
+  Sundeep Kishan -> Sundeep Kishan (nm3807965), 6 of 6 known films
+  Telangana Shakuntala -> Telangana Sakuntala (nm1328049), 2 of 7 known films
+  Varun Tej -> Varun Tej (nm7674551), 6 of 5 known films
+  Aarthi Aggarwal -> Aarthi Agarwal (nm1140669), 9 of 9 known films
+  Kamalinee Mukherjee -> Kamalinee Mukherjee (nm2151543), 9 of 9 known films
+  Pooja Hegde -> Pooja Hegde (nm5249562), 9 of 9 known films
+  Priyamani -> Priyamani (nm1421465), 6 of 8 known films
+  Rakul Preet Singh -> Rakul Preet Singh (nm5114849), 11 of 11 known films
+  Rashmika Mandanna -> Rashmika Mandanna (nm8612305), 11 of 10 known films
+  Rohini -> Rohini (nm0737513), 3 of 7 known films
+  Samuthirakani -> Samuthirakani (nm2284321), 7 of 8 known films
+  Simran -> Simran (nm0801264), 8 of 7 known films
+  Uday Kiran -> Uday Kiran (nm1245012), 8 of 8 known films
+  Keerthy Suresh -> Keerthy Suresh (nm7146337), 9 of 9 known films
+  Pragathi -> Pragathi (nm1277066), 3 of 7 known films
+  Rahul Dev -> Rahul Dev (nm0222144), 9 of 9 known films
+  Sathyaraj -> Sathyaraj (nm0766470), 8 of 9 known films
+  Satya -> Satya (nm5623923), 2 of 7 known films
+  Taapsee Pannu -> Taapsee Pannu (nm3966456), 9 of 8 known films
+  Anasuya -> Anasuya Bharadwaj (nm7850258), 3 of 5 known films
+  Getup Srinu -> Getup Srinu (nm9615234), 2 of 7 known films
+  Shraddha Das -> Shraddha Das (nm3642275), 4 of 5 known films
+  Nithya Menen -> Nithya Menen (nm3383930), 12 of 11 known films
+  Sai Pallavi -> Sai Pallavi (nm7367695), 6 of 6 known films
+  Vijay -> Joseph Vijay (nm0897201), 18 of 9 known films
+  Ajith Kumar -> Ajith Kumar (nm0015001), 8 of 7 known films
+  Suriya -> Suriya (nm1421814), 10 of 9 known films
+  Vikram -> Vikram (nm1417314), 6 of 3 known films
+  Dhanush -> Dhanush (nm1333687), 7 of 6 known films
+  Karthi -> Karthi (nm1912683), 3 of 3 known films
+  Vijay Sethupathi -> Vijay Sethupathi (nm4043111), 4 of 4 known films
+  Vishal -> Vishal (nm1953187), 5 of 4 known films
+  Madhavan -> Madhavan (nm0534856), 2 of 3 known films
+  Asin -> Asin (nm1821791), 5 of 3 known films
+  Hansika Motwani -> Hansika Motwani (nm1394426), 3 of 3 known films
+  Amala Paul -> Amala Paul (nm3898762), 3 of 3 known films
+
+Cards not matched (they keep their Wikidata films):
+  Srinivasa Reddy: no name that fits among the people in its films
+  Amanchi Venkata Subrahmanyam: no name that fits among the people in its films
+  Subhalekha Sudhakar: no name that fits among the people in its films
+  Tarun Kumar: no name that fits among the people in its films
+  Ahuti Prasad: no name that fits among the people in its films
+  Bhumika Chawla: no name that fits among the people in its films
+  Rajiv Kanakala: no name that fits among the people in its films
+  Prudhvi Raj: no name that fits among the people in its films
+  Charmy Kaur: no name that fits among the people in its films
+  Satyam Rajesh: no name that fits among the people in its films
+  Aadhi Pinisetty: no name that fits among the people in its films
+  Gundu Sudarshan: no name that fits among the people in its films
+  Hema: no name that fits among the people in its films
+  Jyothika: no name that fits among the people in its films
