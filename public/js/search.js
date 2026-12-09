@@ -36,9 +36,9 @@ function searchFilms(q, limit = 7) {
   for (const f of D.films) {
     let s = scoreFilm(qc, qs, qt, f.ck, f.sk, f.skw);
     for (const a of f.ak || []) s = Math.max(s, scoreFilm(qc, qs, qt, a.ck, a.sk, a.sk.split(' ')) - 5);   // found by another title, a shade lower
-    if (s >= 0) out.push([s - f.i * 0.01, f]);
+    if (s >= 0) out.push([s + Math.min(f.m.length, 40) / 100 + (+f.y - 2000) / 10000, f]);   // films with the same title: the better-known one (more cast) first, then the newer
   }
-  out.sort((a, b) => b[0] - a[0]);
+  out.sort((a, b) => b[0] - a[0] || a[1].i - b[1].i);
   return out.slice(0, limit).map(x => ({f: x[1], label: Engine.filmLabel(x[1])}));
 }
 function searchPeople(q, limit = 6) {

@@ -19,7 +19,7 @@ const Net = {
     let r; try { r = await fetch(path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}); }
     catch (e) { throw Object.assign(new Error('Could not reach the server. Check your connection.'), {status: 0}); }
     let j = {}; try { j = await r.json(); } catch (e) {}
-    if (!r.ok) throw Object.assign(new Error(j.err || 'Something went wrong.'), {status: r.status});
+    if (!r.ok) throw Object.assign(new Error(j.err || 'Something went wrong.'), {status: r.status, stale: !!j.stale});
     return j;
   },
   async get(path) {
@@ -174,7 +174,13 @@ function flash(msg) { A.flash = msg; renderGame(); clearTimeout(flash.t); flash.
 async function send(a) {
   if (A.mode === 'local') { if (Engine.act(A.S, A.S.tn, a)) localCommit(); return; }
   if (A.mode !== 'online') return;
-  try { await Net.post('/api/act', {code: A.code, pid: A.pid, a}); } catch (e) { flash(e.message); }
+  try { await Net.post('/api/act', {code: A.code, pid: A.pid, a, dv: A.dv}); } catch (e) { if (e.stale) return staleReload(); flash(e.message); }
+}
+/* The deck changed on the server since this page loaded it: cards and films would point at the wrong names, so load the page again. */
+function staleReload() {
+  if (A.reloading) return; A.reloading = true;
+  flash('The film list was just updated, so this page is out of date. Refreshing it now…');
+  setTimeout(() => location.reload(), 1500);
 }
 function openStream() {
   if (A.es) { A.es.close(); A.es = null; }
@@ -182,6 +188,7 @@ function openStream() {
   A.es = es;
   es.addEventListener('state', e => {
     A.V = JSON.parse(e.data); A.gotAt = Date.now(); A.net = 'ok';
+    if (A.V.dv && A.dv && A.V.dv !== A.dv) return staleReload();
     Songs.sync(A.V); Video.onView(A.V); onView();
   });
   es.addEventListener('signal', e => { try { Video.onSignal(JSON.parse(e.data)); } catch (err) {} });
@@ -235,7 +242,7 @@ function localCommit() {
   A.V = Engine.view(A.S, -1); A.gotAt = Date.now(); Songs.sync(A.V); onView();
 }
 function newLocal(names) {
-  const S = Engine.newState('LOCAL', 'local'); names.forEach(n => Engine.addPlayer(S, n, ''));
+  const S = Engine.newState('LOCAL', 'local'); S.dv = A.dv; names.forEach(n => Engine.addPlayer(S, n, ''));
   Songs.reset(); Engine.deal(S); Engine.lg(S, 'Round 1 started.');
   A.mode = 'local'; A.S = S; A.ui.key = ''; A.ui.revealed = false; localCommit();
 }
@@ -480,10 +487,11 @@ setInterval(() => { const cd = $('#cd'); if (cd && A.V && A.V.dl) cd.textContent
 async function boot() {
   try {
     const [texts, cfg] = await Promise.all([
-      Promise.all(['people', 'films1', 'films2', 'films3'].map(n => fetch(`/data/${n}.txt`).then(r => { if (!r.ok) throw new Error(n + ' ' + r.status); return r.text(); }))),
+      Promise.all(['people', 'films1', 'films2', 'films3'].map(n => fetch(`/data/${n}.txt`).then(r => { if (!r.ok) throw new Error(n + ' ' + r.status); if (n === 'people') A.dv = r.headers.get('X-Data-Version') || ''; return r.text(); }))),
       fetch('/api/config').then(r => r.json()).catch(() => ({}))
     ]);
     Engine.loadData(texts); people = D.people; films = D.films; Search.index();
+    try { const L = JSON.parse(lsGet('costar-local-v3')); if (L && L.dv !== A.dv) lsDel('costar-local-v3'); } catch (e) {}   // a saved same-phone game from another deck would show the wrong cards
     Video.setConfig(cfg);
     await Cards.load();
   } catch (e) { $('#page').innerHTML = `<div class="panel"><h2>The deck did not load</h2><p class="lead">Reload the page. If it keeps happening, the server is missing its data files (${esc(e.message)}).</p></div>`; return; }

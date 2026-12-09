@@ -3,22 +3,26 @@ const E=require('../public/js/engine.js');
 const dd=require('path').join(__dirname,'..','public','data')+'/';
 E.loadData(['people.txt','films1.txt','films2.txt','films3.txt'].map(f=>fs.readFileSync(dd+f,'utf8')));
 const PORT=+process.env.PORT||3000; let fails=0; const ck=(c,m)=>{ if(!c){fails++;console.log('FAIL',m);} else console.log('ok  ',m); };
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms)); let DV='';
 function post(p,b){ return new Promise((ok,no)=>{ const d=JSON.stringify(b); const r=http.request({port:PORT,path:p,method:'POST',headers:{'Content-Type':'application/json','Content-Length':Buffer.byteLength(d)}},res=>{let s='';res.on('data',c=>s+=c);res.on('end',()=>ok({st:res.statusCode,j:JSON.parse(s||'{}')}));}); r.on('error',no); r.end(d); }); }
 function get(p){ return new Promise((ok,no)=>{ http.get({port:PORT,path:p},res=>{let s='';res.on('data',c=>s+=c);res.on('end',()=>ok({st:res.statusCode,j:s?JSON.parse(s):{}}));}).on('error',no); }); }
 function client(name){ const c={name,V:null,sig:[],closed:false,evs:0};
   c.connect=()=>{ c.req=http.get({port:PORT,path:`/api/events?code=${c.code}&pid=${c.pid}`},res=>{ c.status=res.statusCode; let buf=''; res.on('data',d=>{ buf+=d; let i; while((i=buf.indexOf('\n\n'))>=0){ const blk=buf.slice(0,i); buf=buf.slice(i+2); const ev=/event: (\w+)/.exec(blk), da=/data: (.*)/.exec(blk); if(!ev||!da) continue; const j=JSON.parse(da[1]); if(ev[1]==='state'){c.V=j;c.evs++;} else if(ev[1]==='signal') c.sig.push(j); else if(ev[1]==='closed') c.closed=true; } }); }); };
-  c.act=a=>post('/api/act',{code:c.code,pid:c.pid,a});
+  c.act=a=>post('/api/act',{code:c.code,pid:c.pid,a,dv:DV});
   return c; }
 (async()=>{
   const A=client('Ajith'),B=client('Bala'),C=client('Chandu');
+  DV=(await get('/api/health')).j.dv; ck(/^[0-9a-f]{10}$/.test(DV),'server reports a data version');
   let r=await post('/api/create',{name:'Ajith'}); ck(r.st===200&&r.j.code&&r.j.pid,'create'); A.code=B.code=C.code=r.j.code; A.pid=r.j.pid; A.uid=r.j.uid;
   r=await get('/api/room/'+A.code); ck(r.j.n===1&&r.j.host==='Ajith'&&r.j.open,'room info');
   r=await post('/api/join',{code:A.code,name:'Bala'}); B.pid=r.j.pid; B.uid=r.j.uid; ck(r.st===200,'join B');
   r=await post('/api/join',{code:A.code,name:'Bala'}); C.pid=r.j.pid; C.uid=r.j.uid; ck(r.st===200,'join C (dup name)');
   r=await post('/api/join',{code:'ZZZZZ',name:'X'}); ck(r.st===404,'unknown code 404');
   r=await post('/api/act',{code:A.code,pid:'bad',a:{t:'start'}}); ck(r.st===403,'bad pid 403');
+  r=await post('/api/act',{code:A.code,pid:A.pid,a:{t:'start'}}); ck(r.st===409&&r.j.stale===true,'a move without the data version is refused as stale');
+  r=await post('/api/act',{code:A.code,pid:A.pid,a:{t:'start'},dv:'0000000000'}); ck(r.st===409&&r.j.stale===true,'a move from another data version is refused as stale');
   A.connect();B.connect();C.connect(); await sleep(400);
+  ck(A.V&&A.V.dv===DV,'state events carry the data version');
   ck(A.V&&A.V.players.length===3,'A sees 3 players'); ck(new Set(A.V.players.map(p=>p.name)).size===3,'names unique: '+A.V.players.map(p=>p.name));
   ck(A.V.seat===0&&B.V.seat===1&&C.V.seat===2,'seats'); ck(A.V.host===0,'host 0');
   r=await B.act({t:'start'}); ck(r.j.ok===false,'non-host cannot start'); r=await A.act({t:'start'}); ck(r.j.ok===true,'host starts'); await sleep(300);

@@ -16,8 +16,15 @@ const WATCHDOG_MS = 20000;
 let ICE = [{urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302']}];
 if (process.env.ICE_SERVERS) { try { const j = JSON.parse(process.env.ICE_SERVERS); if (Array.isArray(j) && j.length) ICE = j; else console.warn('ICE_SERVERS must be a non-empty JSON array; using the default'); } catch (e) { console.warn('ICE_SERVERS is not valid JSON; using the default STUN servers'); } }
 
-Engine.loadData(['people.txt', 'films1.txt', 'films2.txt', 'films3.txt'].map(f => fs.readFileSync(path.join(PUB, 'data', f), 'utf8')));
-console.log(`Deck loaded: ${Engine.D.people.length} people, ${Engine.D.films.length} films`);
+const DATA_TEXTS = ['people.txt', 'films1.txt', 'films2.txt', 'films3.txt'].map(f => fs.readFileSync(path.join(PUB, 'data', f), 'utf8'));
+Engine.loadData(DATA_TEXTS);
+/* The game sends cards and films by their place in the deck. A page that loaded an older deck would name a different film than the one picked,
+   so every page learns this version when it loads the data and says it again with each move; a move from another version is refused. */
+const DV = crypto.createHash('sha1').update(DATA_TEXTS.join('\n')).digest('hex').slice(0, 10);
+console.log(`Deck loaded: ${Engine.D.people.length} people, ${Engine.D.films.length} films (data version ${DV})`);
+const tag = (S, c, f) => { const D = Engine.D, face = S.face; return {ev: null, dv: DV, a: D.people[c].name, b: D.people[face].name, film: D.films[f] ? Engine.filmLabel(D.films[f]) : null, filmHasA: !!(D.films[f] && D.films[f].set.has(c)), filmHasB: !!(D.films[f] && D.films[f].set.has(face)), shared: Engine.shared(c, face).slice(0, 8).map(i => Engine.filmLabel(D.films[i]))}; };
+Engine.hooks.wrong = (S, c, f) => { if (S.mode === 'online') console.log(JSON.stringify(Object.assign(tag(S, c, f), {ev: 'wrong-verdict'}))); };
+Engine.hooks.dispute = (S, cl) => { if (S.mode === 'online') console.log(JSON.stringify(Object.assign(tag(S, cl.c, cl.f), {ev: 'dispute-accepted'}))); };
 
 /* ---------- small utilities ---------- */
 const MIME = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json'};
@@ -73,7 +80,8 @@ function broadcast(room) {
   const S = room.S;
   for (const [pid, set] of room.conns) {
     const seat = seatOf(room, pid); if (seat < 0) continue;
-    const data = JSON.stringify(Engine.view(S, seat));
+    const V = Engine.view(S, seat); V.dv = DV;
+    const data = JSON.stringify(V);
     for (const res of set) sse(res, 'state', data);
   }
 }
@@ -146,7 +154,7 @@ function auth(res, j) {
 
 function api(req, res, url) {
   const m = req.method, p = url.pathname;
-  if (m === 'GET' && p === '/api/health') return send(res, 200, {ok: true, rooms: rooms.size});
+  if (m === 'GET' && p === '/api/health') return send(res, 200, {ok: true, rooms: rooms.size, dv: DV});
   if (m === 'GET' && p === '/api/config') return send(res, 200, {iceServers: ICE, maxPlayers: Engine.MAXP});
   if (m === 'GET' && p === '/api/photos') return send(res, 200, {files: photoMap()});
   if (m === 'GET' && p.startsWith('/api/room/')) {
@@ -189,6 +197,7 @@ function api(req, res, url) {
   });
   if (p === '/api/act') return readJSON(req, res, j => {
     const a = auth(res, j); if (!a) return;
+    if (j.dv !== DV) return send(res, 409, {err: 'The film list was just updated, so this page is out of date. Refreshing it now…', stale: true});
     if (!j.a || typeof j.a !== 'object' || Object.keys(j.a).length > 6) return send(res, 400, {err: 'Bad action.'});
     if (!rate('act:' + j.pid, 40, 10000)) return send(res, 429, {err: 'Slow down a little.'});
     const ok = Engine.act(a.room.S, a.seat, j.a);
@@ -223,7 +232,8 @@ function serveFile(req, res, file, status) {
     if (err || !st.isFile()) { res.writeHead(404, Object.assign({'Content-Type': 'text/plain; charset=utf-8'}, SEC)); return res.end('Not found'); }
     const ext = path.extname(file).toLowerCase(), type = MIME[ext] || 'application/octet-stream';
     const etag = `W/"${st.size.toString(16)}-${Math.floor(st.mtimeMs).toString(16)}"`;
-    const headers = Object.assign({'Content-Type': type, 'ETag': etag, 'Cache-Control': /^\.(jpe?g|png|webp|avif)$/.test(ext) ? 'public, max-age=3600' : 'no-cache', 'Vary': 'Accept-Encoding'}, SEC);
+    const dataFile = path.dirname(file) === path.join(PUB, 'data');
+    const headers = Object.assign(dataFile ? {'X-Data-Version': DV} : {}, {'Content-Type': type, 'ETag': etag, 'Cache-Control': /^\.(jpe?g|png|webp|avif)$/.test(ext) ? 'public, max-age=3600' : 'no-cache', 'Vary': 'Accept-Encoding'}, SEC);
     if (req.headers['if-none-match'] === etag && !status) { res.writeHead(304, headers); return res.end(); }
     const wantGz = GZ.has(ext) && /\bgzip\b/.test(req.headers['accept-encoding'] || '');
     const send_ = buf => { if (wantGz) headers['Content-Encoding'] = 'gzip'; headers['Content-Length'] = buf.length; res.writeHead(status || 200, headers); res.end(req.method === 'HEAD' ? undefined : buf); };

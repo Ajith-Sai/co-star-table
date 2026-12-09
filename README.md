@@ -119,6 +119,8 @@ Only use pictures you have the right to use on your site. This site does not fet
 - **Reloading is safe.** A player who reloads the page or loses connection comes back to the same seat.
 - **Mid-game joins.** New players can join in the lobby or between rounds, not in the middle of a round.
 - **Data can be incomplete.** Casts come from Wikidata, Wikipedia and IMDb. IMDb lists only the top-billed people of a film, so some real co-stars are still missing. That is why any answer can be challenged or disputed.
+- **Old pages refresh themselves.** The game names cards and films by their place in the deck, so a page that loaded an older deck would name the wrong film. The server gives the deck a version (`X-Data-Version` on the data files, `dv` in every table update); a move from another version is refused and the page reloads itself.
+- **Wrong verdicts are logged.** Each call of "wrong" and each dispute the table accepts is written to the server log as one JSON line (`wrong-verdict`, `dispute-accepted`: the two cards, the film, and the films they do share), so missing data can be found and fixed. No player names are logged.
 - **Tests.** `npm test` plays many random games against the rules in `public/js/engine.js`, which run the same on the server and in the browser. With the server running, `PORT=3000 npm run test:api` checks tables, private hands, challenges and video signalling with several simulated players.
 
 ## What is in this folder

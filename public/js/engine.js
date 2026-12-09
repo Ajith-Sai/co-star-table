@@ -10,6 +10,7 @@
 const HAND = 6, MAXP = 10, REVIEW_MS = 10000, VOTE_MS = 25000, PTS = [10, 5, 2], WIN_BONUS = 15, HINT2_DRAW = 2;
 const ROLE = {H:['Hero','h'],E:['Heroine','e'],C:['Comedian','c'],V:['Villain','v'],S:['Side actress','s'],K:['Character actor','k'],D:['Director','d'],M:['Music director','m'],X:['Actor','x'],Y:['Actress','y']};
 const D = {people: [], films: []};
+const hooks = {};   // the server sets hooks.wrong / hooks.dispute to log verdicts the players may disagree with
 
 /* ---------- data ---------- */
 function loadData(texts) {
@@ -110,6 +111,7 @@ function resolveVote(S, decideYes) {
     if (vt.k === 'dispute') for (const c of cl.drew) { const k = who.hand.lastIndexOf(c); if (k >= 0) who.hand.splice(k, 1); S.draw.push(c); }
     if (vt.k === 'challenge' && decideYes === undefined && y > n && vt.ch >= 0) { drawN(S, vt.ch, 1); S.note = `${S.pl[vt.ch].name}'s challenge failed and they drew 1.`; }
     else if (vt.k === 'challenge' && decideYes === undefined) S.note = 'Tie: the film data wins.';
+    if (vt.k === 'dispute' && hooks.dispute) hooks.dispute(S, cl);
     cl.drew = []; finalizeOk(S);
   } else {
     if (vt.k !== 'dispute') cl.drew = drawN(S, cl.p, 1);
@@ -150,7 +152,7 @@ function act(S, pi, a) {
     S.cl = {p: who, c: a.c, f: a.f, ok, k: a.f < 0 ? 'unl' : ok ? 'ok' : 'bad', tier: S.hl, drew: [], sg: false};
     if (a.f < 0) startVote(S, 'unl', who, -1);
     else if (ok) { S.ph = 'review'; S.rv = {}; emitSong(S, a.f); S.cl.sg = true; if (!loc) checkAcks(S); }
-    else { S.cl.drew = drawN(S, who, 1); S.ph = 'review'; S.rv = {}; }
+    else { S.cl.drew = drawN(S, who, 1); S.ph = 'review'; S.rv = {}; if (hooks.wrong) hooks.wrong(S, a.c, a.f); }
     return true;
   }
   if (t === 'nomatch') {
@@ -211,5 +213,5 @@ function view(S, seat) {
   return V;
 }
 
-return {HAND, MAXP, REVIEW_MS, VOTE_MS, PTS, WIN_BONUS, HINT2_DRAW, ROLE, D, loadData, filmLabel, shared, verdict, cleanName, shuffle, rid, newState, addPlayer, hostSeat, deal, drawN, playableOf, act, view, lg};
+return {hooks, HAND, MAXP, REVIEW_MS, VOTE_MS, PTS, WIN_BONUS, HINT2_DRAW, ROLE, D, loadData, filmLabel, shared, verdict, cleanName, shuffle, rid, newState, addPlayer, hostSeat, deal, drawN, playableOf, act, view, lg};
 });
