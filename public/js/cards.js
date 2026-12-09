@@ -23,7 +23,7 @@ function idb() {
 const tx = (mode, fn) => idb().then(d => new Promise((res, rej) => { const t = d.transaction('p', mode), s = t.objectStore('p'), q = fn(s); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }));
 
 async function load() {
-  try { const r = await fetch('/api/photos'); const j = await r.json(); server = {}; for (const k in j.files || {}) server[k] = '/photos/' + encodeURIComponent(j.files[k]); } catch (e) {}
+  try { const r = await fetch('/api/photos'); const j = await r.json(); server = {}; for (const k in j.files || {}) server[k] = '/photos/' + encodeURIComponent(j.files[k]) + (j.v ? '?v=' + j.v : ''); } catch (e) {}
   try {
     const d = await idb();
     await new Promise(res => {

@@ -161,8 +161,9 @@ setInterval(() => { for (const room of rooms.values()) for (const set of room.co
 let photoCache = {t: 0, v: {}};
 function photoMap() {
   if (Date.now() - photoCache.t < 10000) return photoCache.v;
-  const out = {};
-  try { for (const f of fs.readdirSync(path.join(PUB, 'photos'))) { const m = /^(.+)\.(jpe?g|png|webp|avif)$/i.exec(f); if (m) out[m[1].toLowerCase()] = f; } } catch (e) {}
+  const out = {}; let sig = '';
+  try { for (const f of fs.readdirSync(path.join(PUB, 'photos'))) { const m = /^(.+)\.(jpe?g|png|webp|avif)$/i.exec(f); if (m) { out[m[1].toLowerCase()] = f; try { const st = fs.statSync(path.join(PUB, 'photos', f)); sig += f + st.size + ':' + Math.floor(st.mtimeMs); } catch (e) {} } } } catch (e) {}
+  Object.defineProperty(out, '__v', {value: crypto.createHash('sha1').update(sig).digest('hex').slice(0, 8), enumerable: false});
   photoCache = {t: Date.now(), v: out}; return out;
 }
 function getRoom(res, code) { const room = rooms.get(normCode(code)); if (!room) { send(res, 404, {err: 'No table with that code. Check it, or ask the host to open a new one.'}); return null; } return room; }
@@ -176,7 +177,7 @@ function api(req, res, url) {
   const m = req.method, p = url.pathname;
   if (m === 'GET' && p === '/api/health') return send(res, 200, {ok: true, rooms: rooms.size, dv: DV});
   if (m === 'GET' && p === '/api/config') return send(res, 200, {iceServers: ICE, maxPlayers: Engine.MAXP});
-  if (m === 'GET' && p === '/api/photos') return send(res, 200, {files: photoMap()});
+  if (m === 'GET' && p === '/api/photos') { const files = photoMap(); return send(res, 200, {files, v: files.__v}); }
   if (m === 'GET' && p.startsWith('/api/room/')) {
     const room = rooms.get(normCode(p.slice(10))); if (!room) return send(res, 404, {err: 'No table with that code.'});
     const S = room.S, h = S.pl[Engine.hostSeat(S)];
