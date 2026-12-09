@@ -287,8 +287,14 @@ function staticFiles(req, res, url) {
   serveFile(req, res, index); /* page routes like /play, /deck, /t/ABCDE are handled by the browser app */
 }
 
+/* REDIRECT_TO: set on an old address so every page link sends people to the new one, for example https://cast-a-trophy.onrender.com */
+const MOVED = /^https:\/\/[a-z0-9.-]+$/i.test(process.env.REDIRECT_TO || '') ? process.env.REDIRECT_TO : '';
 const handler = (req, res) => {
   let url; try { url = new URL(req.url, 'http://x'); } catch (e) { res.writeHead(400); return res.end(); }
+  if (MOVED && url.pathname !== '/api/health') {
+    if (req.method === 'GET' || req.method === 'HEAD') { res.writeHead(308, {Location: MOVED + url.pathname + url.search, 'Cache-Control': 'no-store'}); return res.end(); }
+    return send(res, 410, {err: 'This address has moved to ' + MOVED + '. Please open that link.', moved: MOVED});
+  }
   try {
     if (url.pathname.startsWith('/api/')) return api(req, res, url);
     staticFiles(req, res, url);

@@ -2,7 +2,7 @@
 
 *Cast pattu, Trophy kottu.*
 
-(Called Co-Star Table until December 2026. The web address and the GitHub name still say `co-star-table`, so old links keep working.)
+(Called Co-Star Table until December 2026. The live site is at `https://cast-a-trophy.onrender.com`; the old `co-star-table.onrender.com` address redirects there, and the GitHub name still says `co-star-table`.)
 
 A website for playing a Telugu cinema card game with friends. Type a film, the site fact-checks it, a song from the movie plays by itself, and everyone can talk on video inside the page.
 
