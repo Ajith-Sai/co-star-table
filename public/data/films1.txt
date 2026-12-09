@@ -174,7 +174,7 @@ Allari Bullodu|2005|00010y1i280m0d2q092g0817
 Allari Pidugu|2005|010g2419381o0f0307001q0821
 Allari Ramudu|2002|000s2s120e
 Badri|2000|000107140e093h1s
-Balu ABCDEFG|2005|0004141d
+Balu|2005|141d04000z0d0e080m|Balu ABCDEFG
 Bava Nachadu|2001|0b31082g
 Bhalevadivi Basu|2001|00070g
 Bobby|2002|000x2s070d0l3711
@@ -489,7 +489,7 @@ Onamalu|2012|06100f0300
 Ontari|2008|090d0p1h1l0o0f12032g000v1t
 Pavitra|2013|00081d1e
 Payanam|2011|000b0730
-Pedababu|2004|010a0d0r0o
+Pedababu|2004|010a0d0r0o|Peda Babu
 Adhipathi|2001|00010i0b09080v0e190w11
 Bachi|2000|010a070m0921
 Devaraya|2012|0j0e0w
@@ -517,7 +517,7 @@ Satyameva Jeyathe|2009|001v0p
 Seema Sastri|2007|00090e0u0y0f0w110m17
 Seema Simham|2002|000g1k1008310w0q1q0m0e11
 Bumper Offer|2009|00030p09170e0w0m34
-Bendu Apparao R.M.P|2009|0u161q2q0y0f110m09
+Bendu Apparao RMP|2009|0u161q2q0y0f110m09|Bendu Apparao R.M.P
 Maa Annayya|2000|030v2g
 Moguds-Pellams|2005|030e0f091k1130
 Political Rowdy|2005|0001070i24080f17
@@ -763,4 +763,3 @@ Singam (Yamudu)|2010|3j180713
 Singam II|2013|3j183s19
 24|2016|3j1f3f0o2g
 Soorarai Pottru (Aakaasam Nee Haddhu Ra)|2020|3j0i
-Retro|2025|3j2u1d07

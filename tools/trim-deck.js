@@ -110,11 +110,12 @@ function sameFilm(a, b) {
   const shared = [...a.names].filter(n => b.names.has(n) && roster.has(n)).length; if (shared < 2) return false;
   const pa = parts(a.t), pb = parts(b.t);
   if (pa.num !== pb.num && !((pa.num === '' && pb.num === '1') || (pa.num === '1' && pb.num === ''))) return false;
+  if (pa.main.join('') === pb.main.join('')) return true;                                             // "R.M.P" and "RMP"
   const [sh, lg, lgFilm] = pa.main.length <= pb.main.length ? [pa, pb, b] : [pb, pa, a];
   const near = lg.main.length < 3 ? (x, y) => x === y : sameWord;                       // a short title must match letter for letter: "Loukyam" is not "Soukhyam"
   if (!sh.main.length || !sh.main.every(x => lg.main.some(y => near(x, y)))) return false;
   if (lg.main.every(y => sh.main.some(x => near(x, y)))) return true;                                  // the very same words, just "Part I" against "I"
-  const small = Math.min(a.names.size, b.names.size), strong = shared >= 3 && shared >= 0.6 * small;
+  const inDeck = f => [...f.names].filter(n => roster.has(n)).length, small = Math.min(inDeck(a), inDeck(b)), strong = shared >= 3 && shared >= 0.6 * small;
   return strong ? dy <= 1 : (dy === 0 && SUBTITLE.test(lgFilm.t));                                      // two names alone need a clear subtitle ("Rakhi: Highly Inflammable")
 }
 {

@@ -2,7 +2,7 @@
 
 A website for playing a Telugu cinema card game with friends. Type a film, the site fact-checks it, a song from the movie plays by itself, and everyone can talk on video inside the page.
 
-- **Instant fact-check.** 138 cards, all actors who are active in films from 2000 on (plus popular Tamil heroes and heroines whose dubbed films were hits in Telugu), and 2,099 films from 2000 on (cast data from Wikidata, Wikipedia and IMDb's free dataset, merged, so a guess is checked against all three). Suggestions appear as you type.
+- **Instant fact-check.** 138 cards, all actors who are active in films from 2000 on (plus popular Tamil heroes and heroines whose dubbed films were hits in Telugu), and 2,294 films from 2000 on (cast data from Wikidata, Wikipedia and IMDb's free dataset, merged, so a guess is checked against all three). Suggestions appear as you type.
 - **Hints.** "Highlight my playable cards" is free but scores 5 instead of 10. "Show me the answer" makes you **draw 2 cards** and scores 2.
 - **Challenges.** Other players accept or challenge an answer, and the table votes.
 - **Songs.** After a correct play, a 10-second clip from that film's soundtrack starts on everyone's screen. No button press needed during a game.
