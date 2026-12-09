@@ -9,7 +9,7 @@ Arjun Reddy|2017|2z34
 Saaho|2019|090s1f1k35
 1: Nenokkadine|2014|0c0y173x330t1g35
 Pushpa: The Rise|2021|0c0j0s0z1s3h3x400x|Pushpa: The Rise - Part 1
-Pokiri|2006|0005080b0x0y12171h1t2f2x494j32213k
+Pokiri|2006|0005080b0x0y12171h1t2f2x494j32213k2h
 Yevadu|2014|000103040c1d1s2i2n3t4m
 Geetha Govindam|2018|2z3h210s1x1a
 Liger|2022|0b12132z41
@@ -27,7 +27,7 @@ Simhadri|2003|00010a0u11131h1j262s3t0x1g3q
 S/O Satyamurthy|2015|0007080c0s1r1s1w472c0z01090b0k2j3v
 Gopala Gopala|2015|0h0l0s0t0w1e1k1o1t002h0b
 Mahanati|2018|0708090q1c1q1r252z3r
-Radhe Shyam|2022|0e0v1f1k343e3u
+Radhe Shyam|2022|0e0v1f1k343e3u0i
 Game Changer|2025|000j0l0r0s1c1v272h2i343j3p3v4p0i
 Bommarillu|2006|000104080c2p2v0u0j0935
 Rachcha|2012|0001051j1m2i0b
@@ -56,7 +56,7 @@ Naa Peru Surya|2018|001s
 Vinaya Vidheya Rama|2019|0c1j2c2h2i353c3q
 ISmart Shankar|2019|0y121t284105
 Sarileru Neekevvaru|2020|0708090c0l0s0t0x0z1516171k1m21273b3h3v
-Devadas|2018|050g1n3h1c0z1k0s3v
+Devadas|2018|050g1n3h1c0z1k0s2h3v
 Sita Ramam|2022|080j0s1k262a343h3i
 Devara|2024|080r0x111k41464r|Devara: Part 1
 Nuvvostanante Nenoddantana|2005|08090c0j0u16202o2v3203
@@ -94,7 +94,7 @@ Ek Niranjan|2009|00050b121f2w0j1h
 Munna|2007|01081f2f3t454m090t2x151h0l1o
 Nijam|2003|171l1y081615000u
 Pournami|2006|01030c0j1f2k2o323t1j000u0921150x
-Stalin|2006|000506082o1j150j1b3q331a19211i
+Stalin|2006|000506082o1j150j1b3q331a19211i44
 Indra|2002|00050608090j0u1j1p2329373a
 Anamika|2014|0a2t3w1c
 Pandavulu Pandavulu Tummeda|2014|000q2g2y304k1j0b1a0s0k030l37
@@ -115,7 +115,7 @@ Baadshah|2013|00030i111d1j1t2d2r330y31
 Shadow|2013|0h0i0r3z0y310k
 Akasa Veedhilo|2001|070a0g1a3t010k
 Andarivaadu|2005|0006080c0j0k182d330203
-Arya|2004|0c0j1h1s213x2x0v
+Arya|2004|0c0j1h1s213x2x4q0v
 Ashta Chamma|2008|091n3q
 Athidhi|2007|000105171k1t3y0x0j3s213q1h27
 Bhai|2013|0c0g2w1t003t0y0k
@@ -152,7 +152,7 @@ Dwaraka|2017|2z082h1k1x
 Nenu Local|2017|0c1n3r0z0t0l0s
 LIE|2017|051u2h150x27
 Next Enti|2018|1m36102r
-MCA|2017|0c0t1c1n262734480s1v|Middle Class Abbayi;MCA Middle Class Abbayi
+MCA|2017|1n48261c340t0s1v0c27|Middle Class Abbayi;MCA Middle Class Abbayi
 Hello|2017|0e0w0x130s
 Amar Akbar Anthony|2018|0i0o2d2f0j161v0y09
 Aravindha Sametha|2018|0e0i111w3e0j0z1v1c151g31|Aravinda Sametha Veera Raghava
@@ -175,7 +175,7 @@ Aata|2007|000c0j2f2v4216100y0u
 Allari Bullodu|2005|00010a0f181u2o0u0j370b2x091h
 Allari Pidugu|2005|01050m2k1j3t210l03080023092h
 Allari Ramudu|2002|00111l3a1c0k
-Badri|2000|000108121e0k0b4926
+Badri|2000|000108121e0k0b49260c
 Balu|2005|1e1o0400190j050k090u|Balu ABCDEFG
 Bava Nachadu|2001|0a0g3l092x
 Bhalevadivi Basu|2001|0005080m
@@ -197,7 +197,7 @@ Ishq|2012|0w0x1u470b2x3i1g
 Jagadam|2007|080c283x330l09371h2h
 Janda Pai Kapiraju|2015|031n3j090s4l
 Kalisundam Raa|2000|0h203l0b1x000k232x
-Konchem Ishtam Konchem Kashtam|2009|0008131m2v3q1h0l
+Konchem Ishtam Konchem Kashtam|2009|0008131m2v3q1h0l05
 Life Is Beautiful|2012|1o1q3w2z
 Okkadunnadu|2007|000a0z1y463t19091a0l3s3q
 Palnati Brahmanayudu|2003|0002050m3a161j0b
@@ -214,7 +214,7 @@ Narasimhudu|2005|0005113a0b1809333t1t2x3k161h
 Sye|2004|090a0x1h1u272p2s33
 Tagore|2003|010506080j0y1o2e4i0k231h0u
 Takkari Donga|2002|05173t09
-Nuvva Nena|2012|00051o2m140b1g
+Nuvva Nena|2012|00051o2m140b1g2h
 Gunde Jaari Gallanthayyinde|2013|0b0l0w1u2347
 Johnny|2003|1e0b150k
 Astram|2006|301i103t0l
@@ -246,7 +246,7 @@ Agnyaathavaasi|2018|090z1e1g1k1w2j3o3r4r|Agnyaathavaasi: Prince in Exile
 Chalo|2018|0l0t1c3h3s3v0s
 Naa Nuvve|2018|1m2q090s0t34
 N.T.R: Kathanayukudu|2019|0a0m2u
-U Turn|2018|1r263o
+U Turn|2018|1r263o4r
 Love Story|2021|25272u3w48
 Most Eligible Bachelor|2021|030s0t0x1a1k3e3s41
 Miss India|2020|070e1c3r0i
@@ -320,7 +320,7 @@ Maharadhi|2007|0m2c0b1h33161c3k1g
 Manasantha Nuvve|2001|1l3m09030j2x
 Kamli|2006|091b
 Prasthanam|2010|0s2m362h16
-Raam|2006|000v1u2p3n0b0k371h0u
+Raam|2006|000v1u2p3n0b0k371h0u05
 Raghavendra|2003|00050t1f0l011b3l
 Rajanna|2011|0a0g0x1j2c2s33
 Rama Rama Krishna Krishna|2010|000a2815
@@ -499,6 +499,7 @@ Ontari|2008|050b0j0y1t1y0x0l1c032x001527
 Pavitra|2013|00091o1p
 Payanam|2011|000g083k
 Pedababu|2004|010e0n0j100x|Peda Babu
+Nuvvila|2011|2z0a0p0n
 Adhipathi|2001|00010p0q0g0b09150k1j161b
 Bachi|2000|010e0n12080u0b2h
 Devaraya|2012|0n0r0k16
@@ -521,7 +522,7 @@ Routine Love Story|2012|031q363q0s0k
 Sakhiya|2004|05220b0k
 Sambaram|2003|0k1a1l1u1h2x3k
 Sandade Sandadi|2002|0001070e0p29
-Saradaga Ammayitho|2013|00192y
+Saradaga Ammayitho|2013|00192y35
 Sarocharu|2012|03040c0o1d0k1g
 Satyameva Jeyathe|2009|00290y
 Seema Sastri|2007|000b0k14180l161b0u1h
@@ -534,7 +535,7 @@ Moguds-Pellams|2005|030k0l0b1x1b3k
 Political Rowdy|2005|0001080q2k090l1h
 Naa Autograph|2004|080a0j0o0u181h26|Naa Autograph Sweet Memories
 Nee Manasu Naaku Telusu|2003|2239
-Ninne Istapaddanu|2003|000b0k0u101a1l22270j2x093q1h
+Ninne Istapaddanu|2003|000b0k0u101a1l22270j2x093q1h42
 Oka Laila Kosam|2014|000b0w0y191v252x3e1x0s
 Ullasamga Utsahamga|2008|00031h0j2x1b0u
 Rabhasa|2014|00040i111r0y160b08
@@ -581,7 +582,7 @@ Seema Tapakai|2011|000k0s0y0z14161b2x18
 Chinnadana Nee Kosam|2014|0w1u1c0b3i1e
 Eduruleni Manishi|2001|000102030g1b0b1h2x
 Errabassu|2014|000n
-Pandaga Chesko|2015|000i28443g0z2j0l0s0k153k16
+Pandaga Chesko|2015|000i28443g0z2j0l0s0k153k162h
 Manoharam|2000|03050e0t081j1b0k15
 Pataas|2015|003b2q1g0k160t2h
 Suryam|2004|01300q0b1a0l000n1j0j1h21
@@ -616,8 +617,8 @@ Pellamtho Panenti|2003|00010b
 Ammayi Kosam|2001|0o0b080k
 Inttelligent|2018|0i2e1t0y3t00160t0l2h
 Patel S. I. R.|2017|0e0l210t1v
-PSV Garuda Vega|2017|430b0t0y35
-MLA|2018|00052q1d0s160x0t3j
+PSV Garuda Vega|2017|430b0t0y352h
+MLA|2018|00052q1d0s160x0t2h3j
 Seenu Vasanthi Lakshmi|2004|091l
 Andagadu|2005|07033q1h0k2x
 Chuttalabbai|2016|000i0b0t1x0l1k
@@ -638,7 +639,7 @@ Chal Mohan Ranga|2018|0i0z1c1u3s3v
 O Chinadana|2002|01090016
 Srinivasa Kalyanam|2018|041q1u081c0x3k071a031x1v
 Goodachari|2018|080e0s
-Souryam|2008|051i1y0x0b0u0l102x090k2h
+Souryam|2008|051i1y0x0b0u0l102x090k2h3b
 Sreeram|2002|1l1t3m0k2x000j03090u3k
 Srimannarayana|2012|010m0n1618230z0u0k2x
 State Rowdy|2007|0206031h29
@@ -661,6 +662,7 @@ Wanted|2011|0003040n1y0821
 Yagam|2010|00050x262r3t0b
 Yagnam|2004|05080u1y0l
 Yamaho Yama|2012|200k
+Hope|2006|0d3p
 Kante Koothurne Kanu|2000|00040b131p
 Idiot|2002|0102080b0n0o121a0k
 Takkari|2007|030n1u0y0l0b1h3k
@@ -755,7 +757,7 @@ Darbar|2020|2b2t4r
 Annaatthe|2021|2b2t3r0e08
 Jailer|2023|2b1m0j134r
 Vettaiyan|2024|2b2u0z4r
-Dasavathaaram|2008|2l4j
+Dasavathaaram|2008|2l4j0c
 Vikram|2022|2l4f4b4o4r
 Indian 2|2024|2l2v3g3j004p4r
 Thug Life|2025|2l2o4n39
@@ -789,7 +791,7 @@ Iru Mugan (Inkokkadu)|2016|4c2t4745
 Ponniyin Selvan: I|2022|4c4e2o4n0839|Ponniyin Selvan: Part I
 Ponniyin Selvan: II|2023|4c4e2o4n0839|Ponniyin Selvan: Part Two
 3 (Moonu)|2012|4d2n3i4r
-Velaiilla Pattadhari (Raghuvaran B.Tech)|2014|4d4l3j
+Velaiilla Pattadhari (Raghuvaran B.Tech)|2014|4d4l3j4r
 Maari|2015|4d1d4r
 Thiruchitrambalam|2022|4d47084r
 Captain Miller|2024|4d36
@@ -820,7 +822,7 @@ Alcohol|2026|3v0l14
 Amma Naaku aa Abbayi Kaavaali|2026|190z
 Anaganaga Oka Raju|2026|0z1q
 Ananthan Kaadu|2026|0j0x
-Bad Boy Karthik|2026|150s1c45
+Bad Boy Karthik|2026|150s1c453j
 Bala 369 : Atajani Kaanche|2026|0s41
 Bang Bang|2026|323n
 Bhartha Mahasayulaku Wignyapthi|2026|0o3v0s0j1v
@@ -853,3 +855,13 @@ Itllu Arjuna|2026|1j0s0l150i
 Jailer 2|2026|2b4f134r
 Jana Nayagan|2026|494o2n3e083f4r
 Jayannth & The Jingo Pen|2026|093k
+Jetlee|2026|3v0s0x1g
+Karuppu|2026|4b2o
+King 100|2026|0g0c
+Korean Kanakaraju|2026|3v0j380i
+Kotha Malupu|2026|0l2h
+Krishna from Brundavanam|2026|29410l
+Lenin|2026|0j15290i
+Mahendragiri Varahi|2026|2a000b0s
+Mana ShankaraVaraprasad Garu|2026|062t0h3b
+Marshal|2026|4e3u1k
