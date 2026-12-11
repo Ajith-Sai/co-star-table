@@ -1,0 +1,8 @@
+# Search engines are welcome on the public pages.
+# Game tables and the game's API are private and change every minute.
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /t/
+
+Sitemap: https://cast-a-trophy.onrender.com/sitemap.xml

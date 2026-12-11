@@ -47,8 +47,8 @@ Engine.hooks.check = (S, cl) => {
 Engine.hooks.webok = (S, cl) => { if (S.mode === 'online') console.log(JSON.stringify(Object.assign(tag(S, cl.c, cl.f), {ev: 'web-confirmed', page: cl.web && cl.web.pg}))); };
 
 /* ---------- small utilities ---------- */
-const MIME = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json'};
-const GZ = new Set(['.html', '.js', '.css', '.json', '.txt', '.svg', '.webmanifest']);
+const MIME = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json', '.xml': 'application/xml; charset=utf-8'};
+const GZ = new Set(['.html', '.js', '.css', '.json', '.txt', '.svg', '.webmanifest', '.xml']);
 const SEC = {
   'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin', 'Permissions-Policy': 'camera=(self), microphone=(self), geolocation=()',
   'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.mzstatic.com; media-src 'self' blob: https:; connect-src 'self' https://itunes.apple.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
