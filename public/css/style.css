@@ -102,6 +102,9 @@ button.card.sel{transform:translateY(-6px);box-shadow:0 0 0 3px var(--gold),0 12
 button.card.hl{box-shadow:0 0 0 3px var(--ok),0 0 18px color-mix(in srgb,var(--ok) 55%,transparent);transform:translateY(-4px)}
 .card .tag{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);background:var(--ok);color:#06241a;font:800 9.5px/1 var(--body);letter-spacing:.05em;text-transform:uppercase;padding:4px 7px;border-radius:999px;white-space:nowrap;z-index:2}
 .card.dim{opacity:.5;filter:saturate(.55)}
+button.card.clue{box-shadow:0 0 0 3px var(--gold),0 0 18px color-mix(in srgb,var(--gold) 55%,transparent);transform:translateY(-4px)}
+.card .tag.clue-tag{background:var(--gold);color:#241800}
+
 .card.l{max-width:176px}
 .card.l .nm{font-size:16px}
 .card.fresh{animation:flip .5s ease-out both}

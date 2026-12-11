@@ -91,11 +91,11 @@ function initials(name) {
   if (!w.length) return '?';
   return (w[0][0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase();
 }
-/* o: {size, btn, act, sel, hl, dim, fresh} */
+/* o: {size, btn, act, sel, hl, clue, dim, fresh} */
 function html(i, o = {}) {
   const p = D.people[i], [label, cls] = ROLE[p.role], tag = o.btn ? 'button' : 'div', url = photoOf(p);
-  const attrs = o.btn ? ` type="button" data-act="${o.act || 'pick'}" data-card="${i}" aria-pressed="${!!o.sel}" aria-label="${esc(p.name)}, ${label}${o.hl ? ', can play' : ''}"` : '';
-  return `<${tag} class="card r-${cls}${o.size ? ' ' + o.size : ''}${o.sel ? ' sel' : ''}${o.hl ? ' hl' : ''}${o.dim ? ' dim' : ''}${o.fresh ? ' fresh' : ''}"${attrs}><span class="pic"><span class="ph" aria-hidden="true"><span class="ini">${esc(initials(p.name))}</span></span>${url ? `<img class="face" src="${esc(url)}" alt="" loading="lazy" decoding="async" draggable="false">` : ''}<span class="band">${label}</span>${o.hl ? '<span class="tag">Can play</span>' : ''}</span><span class="nm">${esc(p.name)}</span><span class="ct">${p.films.length} films</span></${tag}>`;
+  const attrs = o.btn ? ` type="button" data-act="${o.act || 'pick'}" data-card="${i}" aria-pressed="${!!o.sel}" aria-label="${esc(p.name)}, ${label}${o.clue ? ', the clue is for this card' : o.hl ? ', can play' : ''}"` : '';
+  return `<${tag} class="card r-${cls}${o.size ? ' ' + o.size : ''}${o.sel ? ' sel' : ''}${o.hl ? ' hl' : ''}${o.clue ? ' clue' : ''}${o.dim ? ' dim' : ''}${o.fresh ? ' fresh' : ''}"${attrs}><span class="pic"><span class="ph" aria-hidden="true"><span class="ini">${esc(initials(p.name))}</span></span>${url ? `<img class="face" src="${esc(url)}" alt="" loading="lazy" decoding="async" draggable="false">` : ''}<span class="band">${label}</span>${o.clue ? '<span class="tag clue-tag">Clue is for this</span>' : o.hl ? '<span class="tag">Can play</span>' : ''}</span><span class="nm">${esc(p.name)}</span><span class="ct">${p.films.length} films</span></${tag}>`;
 }
 /* a photo that fails to load just disappears and the initials tile shows instead */
 document.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'IMG' && t.classList.contains('face')) t.remove(); }, true);

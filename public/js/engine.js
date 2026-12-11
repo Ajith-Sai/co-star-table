@@ -240,7 +240,7 @@ function view(S, seat) {
   const V = {r: S.rev, ph: S.ph, code: S.code, rd: S.rd, tn: S.tn, f: S.face, dn: S.draw.length, hl: S.hl, w: S.w, lf: S.lf, note: S.note || '', lg: S.lg.slice(0, 8),
     seat: loc ? -1 : seat, host: hostSeat(S), vs: S.vs === undefined ? 1 : S.vs, dl: S.dl ? Math.max(0, S.dl - Date.now()) : 0, ev: S.ev, vt: S.vt, rv: S.rv, local: loc,
     players: S.pl.map((p, i) => { const q = {uid: p.uid, name: p.name, pts: p.pts, on: p.on && !p.left ? 1 : 0, n: p.hand.length, vc: p.vc ? 1 : 0}; if (loc || i === seat) q.hand = p.hand.slice(); return q; }),
-    ha: (loc || seat === S.tn) && S.ha ? {none: S.ha.c < 0 ? 1 : 0, x: S.hl >= 2 ? S.ha.x : -1, f: S.hl >= 3 ? S.ha.f : -1, yr: S.hl >= 2 && S.ha.x < 0 && S.ha.f >= 0 ? D.films[S.ha.f].y : ''} : null, hd: []};
+    ha: (loc || seat === S.tn) && S.ha ? {none: S.ha.c < 0 ? 1 : 0, c: S.hl >= 2 ? S.ha.c : -1, x: S.hl >= 2 ? S.ha.x : -1, f: S.hl >= 3 ? S.ha.f : -1, yr: S.hl >= 2 && S.ha.x < 0 && S.ha.f >= 0 ? D.films[S.ha.f].y : ''} : null, hd: []};
   if (S.cl) {
     const c = S.cl, mine = loc || seat === c.p;
     V.cl = {id: c.id, q: c.q || '', web: c.web, wk: c.wk ? 1 : 0, p: c.p, c: c.c, f: c.f, ok: c.ok === null ? -1 : +c.ok, k: c.k, tier: c.tier, disputed: c.disputed ? 1 : 0, nd: c.drew.length, drew: mine ? c.drew.slice() : []};

@@ -16,7 +16,7 @@ for (let g=0; g<60; g++) {
     if(S.ph==='turn'){
       const pi=S.tn, pl=E.playableOf(S,pi), r=Math.random();
       if(r<0.15) E.act(S,pi,{t:'hint',k:1});
-      if(r>0.8 && pl.length){ const before=S.pl[pi].hand.length; ck(E.act(S,pi,{t:'hint',k:2}),'clue'); ck(S.hl===2&&S.pl[pi].hand.length===before&&S.ha&&S.ha.c>=0,'clue draws nothing'); const v=E.view(S,pi); ck(v.ha&&v.ha.f===-1&&!('c' in v.ha),'clue hides the film and the card'); ck(E.act(S,pi,{t:'hint',k:2})===false,'clue once'); if(Math.random()<0.5){ ck(E.act(S,pi,{t:'hint',k:3}),'film name'); ck(E.view(S,pi).ha.f>=0&&S.hl===3,'film name shown'); } }
+      if(r>0.8 && pl.length){ const before=S.pl[pi].hand.length; ck(E.act(S,pi,{t:'hint',k:2}),'clue'); ck(S.hl===2&&S.pl[pi].hand.length===before&&S.ha&&S.ha.c>=0,'clue draws nothing'); const v=E.view(S,pi); ck(v.ha&&v.ha.f===-1&&v.ha.c===S.ha.c&&S.pl[pi].hand.includes(v.ha.c)&&E.shared(v.ha.c,S.face).length>0,'clue hides the film but says which card it is for'); ck(E.act(S,pi,{t:'hint',k:2})===false,'clue once'); if(Math.random()<0.5){ ck(E.act(S,pi,{t:'hint',k:3}),'film name'); ck(E.view(S,pi).ha.f>=0&&S.hl===3,'film name shown'); } }
       const cur=E.playableOf(S,pi);
       if(cur.length && Math.random()<0.9){ const c=(S.ha&&S.ha.c>=0)?S.ha:{c:cur[0].c,f:cur[0].f[0]}; ck(E.act(S,pi,{t:'claim',c:c.c,f:c.f}),'claim'); }
       else if(Math.random()<0.5 && S.pl[pi].hand.length){ // wrong claim
@@ -58,7 +58,7 @@ ck(S4.ev&&S4.ev.id===1&&S4.ev.f>=0,'song emitted at claim'); E.act(S4,1-S4.tn===
 function force(T){ for(const f of D.films){ if(f.m.length>=3){ const a=f.m[0],b=f.m[1],pi=T.tn; T.face=a; T.pl.forEach(p=>{p.hand=p.hand.filter(x=>x!==a&&x!==b);}); T.draw=T.draw.filter(x=>x!==a&&x!==b); T.pl[pi].hand.unshift(b); return {a,b,f}; } } }
 for(const k of [0,1,2,3]){ const T=E.newState('H'+k,'online'); E.addPlayer(T,'A','a'); E.addPlayer(T,'B','b'); E.act(T,0,{t:'start'}); const pi=T.tn, F=force(T);
   for(let h=1;h<=k;h++) ck(E.act(T,pi,{t:'hint',k:h}),'hint '+h+' accepted');
-  if(k>=2){ const v=E.view(T,pi); ck(v.ha.x>=0&&F.f.m.includes(v.ha.x)&&v.ha.x!==F.a&&v.ha.x!==F.b,'clue is a third person from the film'); ck((v.ha.f>=0)===(k===3),'film name only after hint 3'); ck(!E.view(T,1-pi).ha,'other players see no hint'); }
+  if(k>=2){ const v=E.view(T,pi); ck(v.ha.x>=0&&F.f.m.includes(v.ha.x)&&v.ha.x!==F.a&&v.ha.x!==F.b,'clue is a third person from the film'); ck(v.ha.c>=0&&T.pl[pi].hand.includes(v.ha.c)&&E.shared(v.ha.c,T.face).length>0&&D.films[T.ha.f].set.has(v.ha.c)&&D.films[T.ha.f].set.has(v.ha.x),'clue names the card of your hand it is for, and its star is in that same film'); ck((v.ha.f>=0)===(k===3),'film name only after hint 3'); ck(!E.view(T,1-pi).ha,'other players see no hint'); }
   E.act(T,pi,{t:'claim',c:F.b,f:F.f.i}); E.act(T,1-pi,{t:'ack'}); ck(T.pl[pi].pts===E.PTS[k]&&T.ph==='turn','tier '+k+' scores '+E.PTS[k]+' (got '+T.pl[pi].pts+')'); }
 ck(E.PTS.join()==='10,5,2,-3','points table is 10, 5, 2, -3');
 { const T=E.newState('HS','online'); E.addPlayer(T,'A','a'); E.addPlayer(T,'B','b'); E.act(T,0,{t:'start'}); const pi=T.tn, n=T.pl[pi].hand.length, pts=T.pl[pi].pts; E.act(T,pi,{t:'nomatch'}); ck(T.pl[pi].hand.length===n+1&&T.pl[pi].pts===pts,'skip: draw 1, no points'); }

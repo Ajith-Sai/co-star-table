@@ -33,7 +33,7 @@ function client(name){ const c={name,V:null,sig:[],closed:false,evs:0};
   // hint 2 draws two
   const pl=act.V.players[act.V.seat].hand.map(c=>({c,f:E.shared(c,act.V.f)})).filter(x=>x.f.length);
   let pair;
-  if(pl.length){ await act.act({t:'hint',k:3}); await sleep(250); ck(act.V.hl===3&&act.V.ha&&act.V.ha.f>=0&&!('c' in act.V.ha)&&act.V.players[act.V.seat].hand.length===6,'hint 3: film name shown, nothing drawn, answer card not sent'); const other=cl.find(x=>x!==act); ck(!other.V.ha&&other.V.players[act.V.seat].n===6,'others see no hint'); const f0=act.V.ha.f, hc=pl.find(x=>x.f.includes(f0)); pair={c:hc.c,f:f0}; }
+  if(pl.length){ await act.act({t:'hint',k:3}); await sleep(250); ck(act.V.hl===3&&act.V.ha&&act.V.ha.f>=0&&act.V.players[act.V.seat].hand.includes(act.V.ha.c)&&act.V.players[act.V.seat].hand.length===6,'hint 3: film name shown, nothing drawn, clue card named'); const other=cl.find(x=>x!==act); ck(!other.V.ha&&other.V.players[act.V.seat].n===6,'others see no hint'); const f0=act.V.ha.f, hc=pl.find(x=>x.f.includes(f0)); pair={c:hc.c,f:f0}; }
   else { await act.act({t:'nomatch'}); await sleep(250); }
   if(pair){ r=await act.act({t:'claim',c:pair.c,f:pair.f}); await sleep(300); ck(act.V.ph==='review'&&act.V.cl.ok===1,'review after correct claim'); ck(act.V.ev&&act.V.ev.f===pair.f&&B.V.ev&&B.V.ev.id===act.V.ev.id,'song event reaches everyone');
     ck(act.V.dl>5000,'review timer running'); const oth=cl.filter(x=>x!==act);
