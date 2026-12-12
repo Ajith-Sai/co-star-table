@@ -68,7 +68,7 @@ function searchPeople(q, limit = 6) {
   return out.slice(0, limit).map(x => ({p: x[1], label: x[1].name}));
 }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-const renderFilmOpt = it => `<span>${esc(it.f.t)}</span><small>${esc(it.f.y)}</small>`;
+const renderFilmOpt = it => `<span>${esc(it.f.t)}${it.f.tel && it.f.tel.length ? ` <em class="tel">Telugu: ${esc(it.f.tel[0])}</em>` : ''}</span><small>${esc(it.f.y)}</small>`;
 const renderPersonOpt = it => `<span>${esc(it.p.name)}</span><small>${Engine.ROLE[it.p.role][0]}</small>`;
 
 /* Autocomplete: wires an input and a <ul> into a combobox. */

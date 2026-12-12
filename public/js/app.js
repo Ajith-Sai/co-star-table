@@ -1,7 +1,7 @@
 /* Cast-a-Trophy: the website. Pages, the table screens, and the glue between the server, songs and video. */
 (() => {
 'use strict';
-const {D, ROLE, PTS, HAND, MAXP, WIN_BONUS, filmLabel, shared, verdict, cleanName} = Engine;
+const {D, ROLE, PTS, HAND, MAXP, WIN_BONUS, filmLabel, filmShow, shared, verdict, cleanName} = Engine;
 const {esc, squeeze} = Search;
 let people = [], films = [];
 const $ = (s, r = document) => r.querySelector(s);
@@ -45,8 +45,8 @@ function chipsHTML(f, skip, max = 16) {
 function verdictHTML(a, b, fi, forQuick) {
   const v = verdict(a, b, fi), f = v.f;
   const head = v.ok
-    ? `<div class="verdict ok" role="status"><span class="vmark">✓ Correct</span><p><b>${nm(a)}</b> and <b>${nm(b)}</b> are both in <b>${esc(filmLabel(f))}</b>.${forQuick ? ' Go ahead and play it.' : ''}</p></div>`
-    : `<div class="verdict bad" role="status"><span class="vmark">✕ Wrong</span><p>${joinAnd(v.miss.map(i => `<b>${nm(i)}</b>`))} ${v.miss.length > 1 ? 'are' : 'is'} not listed in <b>${esc(filmLabel(f))}</b>.${forQuick ? ' Draw a card from the deck.' : ''}</p></div>`;
+    ? `<div class="verdict ok" role="status"><span class="vmark">✓ Correct</span><p><b>${nm(a)}</b> and <b>${nm(b)}</b> are both in <b>${esc(filmShow(f))}</b>.${forQuick ? ' Go ahead and play it.' : ''}</p></div>`
+    : `<div class="verdict bad" role="status"><span class="vmark">✕ Wrong</span><p>${joinAnd(v.miss.map(i => `<b>${nm(i)}</b>`))} ${v.miss.length > 1 ? 'are' : 'is'} not listed in <b>${esc(filmShow(f))}</b>.${forQuick ? ' Draw a card from the deck.' : ''}</p></div>`;
   return head + (forQuick ? chipsHTML(f, [a, b]) : '') + `<p class="fine" style="margin-top:12px">Data can be incomplete. <a href="${srcLink(f)}" target="_blank" rel="noopener">Look up this film</a> if the table disagrees.</p>`;
 }
 const worthTxt = n => n < 0 ? `Costs ${-n} pts` : `Worth ${n} pts`;
@@ -98,7 +98,7 @@ function turnHTML(V, seat) {
   const worth = PTS[V.hl], hand = V.players[s].hand;
   const playable = hand.filter(c => shared(c, V.f).length);
   const noPlay = `<div class="note"><p>No card in your hand shares a film with <b>${nm(V.f)}</b>. Skip and draw a card.</p></div>`;
-  const bits = V.ha && !V.ha.none ? [V.hl >= 2 ? (V.ha.c >= 0 ? `Clue for your card <b>${nm(V.ha.c)}</b>, which shares a film with ${nm(V.f)}: ` : 'Clue: ') + (V.ha.x >= 0 ? `<b>${nm(V.ha.x)}</b> is in that film.` : `the film came out in <b>${esc(V.ha.yr)}</b>.`) : '', V.hl >= 3 && V.ha.f >= 0 ? `The film is <b>${esc(filmLabel(films[V.ha.f]))}</b>.` : ''].filter(Boolean) : [];
+  const bits = V.ha && !V.ha.none ? [V.hl >= 2 ? (V.ha.c >= 0 ? `Clue for your card <b>${nm(V.ha.c)}</b>, which shares a film with ${nm(V.f)}: ` : 'Clue: ') + (V.ha.x >= 0 ? `<b>${nm(V.ha.x)}</b> is in that film.` : `the film came out in <b>${esc(V.ha.yr)}</b>.`) : '', V.hl >= 3 && V.ha.f >= 0 ? `The film is <b>${esc(filmShow(films[V.ha.f]))}</b>.` : ''].filter(Boolean) : [];
   const ans = V.ha && V.ha.none ? noPlay : bits.length ? `<div class="note" role="status">${bits.map(b => `<p style="margin:0 0 4px">${b}</p>`).join('')}</div>` : '';
   const none = (A.ui.h1 || V.hl >= 1) && !V.ha && !playable.length ? noPlay : '';
   const choose = A.ui.clueK && !V.ha ? `<div class="note" role="status"><p style="margin:0"><b>Pick the card you want ${A.ui.clueK === 3 ? 'the film name' : 'a clue'} for.</b> Tap one of the glowing cards.</p></div>` : '';
@@ -127,12 +127,12 @@ function webHTML(V) {
 function castHTML(V) {
   const cl = V.cl; if (!cl || !cl.cast || !cl.cast.length) return '';
   const w = cl.web, viaWeb = cl.f < 0 || (w && w.st === 'yes' && w.pg);
-  const name = viaWeb ? (w && w.url ? `<a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.pg)}</a>` : esc((w && w.pg) || cl.q)) : esc(filmLabel(films[cl.f]));
+  const name = viaWeb ? (w && w.url ? `<a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.pg)}</a>` : esc((w && w.pg) || cl.q)) : esc(filmShow(films[cl.f]));
   return `<div class="castbox"><h3>${name}</h3><p class="muted" style="margin:0 0 8px">Cards from the deck who are in this film, lead first</p><div class="castrow">${cl.cast.map(c => Cards.html(c)).join('')}</div></div>`;
 }
 function checkHTML(V, seat) {
   const cl = V.cl, who = V.players[cl.p];
-  const film = cl.f >= 0 ? `<b>${esc(filmLabel(films[cl.f]))}</b>` : `“<b>${esc(cl.q)}</b>”`;
+  const film = cl.f >= 0 ? `<b>${esc(filmShow(films[cl.f]))}</b>` : `“<b>${esc(cl.q)}</b>”`;
   const why = cl.f >= 0 ? `Our film list says one of them is not in ${film}, but the list can be incomplete.` : `${film} is not in our film list.`;
   return roomHTML(`${tableHTML(V)}<div class="panel" role="status" aria-live="polite"><h2 style="font-size:24px">Checking Wikipedia…</h2><p class="lead" style="margin:0 0 10px"><b>${esc(who.name)}</b> played <b>${nm(cl.c)}</b> on <b>${nm(V.f)}</b>.</p><p>${why} Asking Wikipedia whether both are in the film, before the verdict…${countdownHTML(V)}</p><div class="spin" aria-hidden="true"></div></div>`, V, V.local ? -1 : seat);
 }
@@ -168,7 +168,7 @@ function voteHTML(V, seat) {
 function overHTML(V, seat) {
   const w = V.players[V.w >= 0 ? V.w : 0], rank = V.players.map((p, i) => ({p, i})).sort((a, b) => b.p.pts - a.p.pts);
   const score = `<div class="score">${rank.map(r => `<div><span>${esc(r.p.name)}${r.i === V.w ? ' 🏆' : ''}</span><b>${r.p.pts} pts</b></div>`).join('')}</div>`;
-  const last = V.cl ? `<p class="lead" style="margin:0 auto 6px">Last card: <b>${nm(V.cl.c)}</b>${V.cl.f >= 0 ? ` with <b>${esc(filmLabel(films[V.cl.f]))}</b>` : ''}.</p>` : '';
+  const last = V.cl ? `<p class="lead" style="margin:0 auto 6px">Last card: <b>${nm(V.cl.c)}</b>${V.cl.f >= 0 ? ` with <b>${esc(filmShow(films[V.cl.f]))}</b>` : ''}.</p>` : '';
   const again = V.local || V.host === seat ? `<button type="button" class="btn primary big" data-act="again">Play another round</button>` : `<p class="muted">Waiting for the host to deal the next round…</p>`;
   return roomHTML(`<div class="panel win"><h2>${esc(w.name)} wins the round</h2>${last}${songBtn(V.lf)}${score}<div class="row" style="justify-content:center">${again}</div>${V.local ? '' : '<p class="fine" style="margin-top:12px">Friends with the invite link can still join before the next round.</p>'}</div>`, V, V.local ? -1 : seat);
 }
@@ -390,7 +390,7 @@ function renderCards() {
 function showDetail(i, scroll = true) {
   const p = people[i], mates = new Set();
   p.films.forEach(fi => films[fi].m.forEach(m => m !== i && mates.add(m)));
-  const top = p.films.slice(0, 12).map(fi => `<li>${esc(filmLabel(films[fi]))}</li>`).join('');
+  const top = p.films.slice(0, 12).map(fi => `<li>${esc(filmShow(films[fi]))}</li>`).join('');
   const file = Cards.slug(p.name) + '.jpg';
   $('#card-detail').innerHTML = `<div class="panel detail"><div class="row" style="align-items:flex-start;gap:18px"><div style="width:160px">${Cards.html(i, {size: 'l'})}</div><div style="flex:1;min-width:220px"><h2>${esc(p.name)}</h2><p class="muted" style="margin:0">${ROLE[p.role][0]}. In ${p.films.length} films with ${mates.size} other cards.</p>
 <h3 style="margin-top:14px">Films in the data</h3><ol>${top}</ol>

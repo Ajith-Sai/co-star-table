@@ -101,7 +101,7 @@ function startAudio(tr) {
 function showBar(tr, f) {
   const bar = $('#songbar'); if (!bar) return;
   $('#song-title').textContent = tr.title;
-  $('#song-sub').textContent = Engine.filmLabel(f) + (tr.artist ? ' · ' + tr.artist : '');
+  $('#song-sub').textContent = Engine.filmShow(f) + (tr.artist ? ' · ' + tr.artist : '');
   const img = $('#song-art'); if (tr.art) { img.src = tr.art; img.hidden = false; } else img.hidden = true;
   $('#song-prog').style.width = '0';
   bar.hidden = false; clearTimeout(hideT);

@@ -22,9 +22,9 @@ function loadData(texts) {
   });
   for (const t of texts.slice(1)) for (const l of t.split('\n')) {
     if (!l) continue;
-    const [title, y, m, alt] = l.split('|'), ids = [];
+    const [title, y, m, alt, tel] = l.split('|'), ids = [];
     for (let k = 0; k < m.length; k += 2) ids.push(parseInt(m.slice(k, k + 2), 36));
-    films.push({i: films.length, t: title, y: y || '', m: ids, set: new Set(ids), alt: alt ? alt.split(';') : []});
+    films.push({i: films.length, t: title, y: y || '', m: ids, set: new Set(ids), alt: alt ? alt.split(';') : [], tel: tel ? tel.split(';') : []});
   }
   films.forEach(f => f.m.forEach(p => people[p].films.push(f.i)));
   D.people = people; D.films = films;
@@ -42,6 +42,8 @@ function clueFor(S, fi, c) {
   return actor ? actor.i : rest.length ? rest[0].i : -1;
 }
 const filmLabel = f => f.y ? `${f.t} (${f.y})` : f.t;
+/* The name to show a player: the Telugu release name goes beside the title, for Tamil films that were dubbed (Theri, Telugu: Policeodu). */
+const filmShow = f => filmLabel(f) + (f.tel && f.tel.length ? ` · Telugu: ${f.tel[0]}` : '');
 function shared(a, b) {
   const A = D.people[a].films, B = D.people[b].films, out = []; let i = 0, j = 0;
   while (i < A.length && j < B.length) { if (A[i] === B[j]) { out.push(A[i]); i++; j++; } else if (A[i] < B[j]) i++; else j++; }
@@ -259,5 +261,5 @@ function view(S, seat) {
   return V;
 }
 
-return {hooks, HAND, MAXP, REVIEW_MS, VOTE_MS, CHECK_MS, PTS, WIN_BONUS, ROLE, D, loadData, filmLabel, shared, verdict, cleanName, shuffle, rid, newState, addPlayer, hostSeat, deal, drawN, playableOf, act, view, lg};
+return {hooks, HAND, MAXP, REVIEW_MS, VOTE_MS, CHECK_MS, PTS, WIN_BONUS, ROLE, D, loadData, filmLabel, filmShow, shared, verdict, cleanName, shuffle, rid, newState, addPlayer, hostSeat, deal, drawN, playableOf, act, view, lg};
 });

@@ -248,8 +248,8 @@ Slum Dog Husband|2023|0b15
 Spark: L.I.F.E.|2023|0s3v15
 Spy|2023|092u
 Thamilarasan|2023|2w0d
-Thunivu|2023|4a3j0x|Thegimpu
-Vaathi|2023|4d3j09
+Thunivu|2023|4a3j0x|Thegimpu|Thegimpu
+Vaathi|2023|4d3j09|Sir|Sir
 Veera Khadgam|2023|002h
 Viduthalai: Part 1|2023|4f0d
 Virupaksha|2023|0j150x
@@ -278,7 +278,7 @@ Dhamaka|2022|0o090z0b0l
 Don|2022|3j4r
 Dongalunnaru Jagratta|2022|3j1k
 Drishyam 2|2022|1o0c
-Etharkkum Thunindhavan|2022|4b3u
+Etharkkum Thunindhavan|2022|4b3u|ET;Evariki Thalavanchadu|ET;Evariki Thalavanchadu
 First Day First Show|2022|090s1g
 Focus|2022|0l0y
 Gandharwa|2022|0t3i
@@ -295,7 +295,7 @@ Hubli Dhaba|2022|312h
 Itlu Maredumilli Prajaneekam|2022|0l0s142j
 James|2022|0r1j
 K.G.F: Chapter 2|2022|080z
-Kaathu Vaakula Rendu Kaadhal|2022|4f2t1r4r
+Kaathu Vaakula Rendu Kaadhal|2022|4f2t1r4r|Kanmani Rambo Khatija|Kanmani Rambo Khatija
 Khiladi|2022|0o400z0s1k1j0c
 Krishna Vrinda Vihari|2022|3v0s151x
 Laththi|2022|4g3n
@@ -310,7 +310,7 @@ Macherla Niyojakavargam|2022|1u3j070s1k1v
 Mahaan|2022|4c3l
 Malli Modalaindi|2022|2a1x0s0t2h
 Masooda|2022|1v3k
-Naane Varuvean|2022|4d3n
+Naane Varuvean|2022|4d3n|Nene Vastunna|Nene Vastunna
 Ninne Chusthu|2022|0y19
 Ori Devuda|2022|0h1k
 Pakka Commercial|2022|1y3u0z1v
@@ -344,7 +344,7 @@ Aakashavaani|2021|3j41
 Aaradugula Bullet|2021|1y2t08010016050z0y0k1t
 Akhanda|2021|0m0e0r3c0i
 Alludu Adhurs|2021|2w08150s161g0c
-Annabelle Sethupathi|2021|4f3z0e070s
+Annabelle Sethupathi|2021|4f3z0e070s|Annabelle Rathore|Annabelle Rathore
 Anubhavinchu Raja|2021|0x0t
 April 28 Em Jarigindi|2021|0x09
 Ardha Shathabdham|2021|1v0x

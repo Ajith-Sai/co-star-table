@@ -150,6 +150,7 @@ button.card.clue{box-shadow:0 0 0 3px var(--gold),0 0 18px color-mix(in srgb,var
 .ac li{display:flex;justify-content:space-between;gap:10px;align-items:baseline;min-height:44px;padding:9px 12px;border-radius:8px;cursor:pointer}
 .ac li[aria-selected=true],.ac li:hover{background:var(--panel2)}
 .ac li small{color:var(--muted);white-space:nowrap}
+.ac li em.tel{display:block;font-style:normal;font-size:13px;color:var(--gold)}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .actions .btn{flex:1 1 150px}
 .verdict{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;border:2px solid}

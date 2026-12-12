@@ -6,7 +6,8 @@
    1. Billing order. Each film line lists its cast as card numbers. They are put in billing order (lead first), taken from the IMDb
       list (tools/imdb-films.txt), then the Wikipedia cast order (tools/wiki-films.txt), then the hand-made list (tools/dubbed-hits.txt).
       The game uses the order to give clues about the real lead of a film and to show the cast with the lead first.
-   2. Telugu names. tools/telugu-titles.txt gives the Telugu release names of Tamil films, added as other names of the film.
+   2. Telugu names. tools/telugu-titles.txt gives the Telugu release names of Tamil films, added as other names of the film (so the search finds them)
+      and kept in a fifth column (so the screens show them next to the title).
    The set of people in a film never changes, only their order and the film's other names. */
 const fs = require('fs'), path = require('path');
 const {titleKeys} = require('./titlekey.js');
@@ -68,7 +69,8 @@ for (const fn of ['films1.txt', 'films2.txt', 'films3.txt']) {
       const add = extra.filter(t => !titleKeys(t).some(k => have.has(k)));
       if (add.length) { newAlt = [...alt, ...add]; stats.alt += add.length; }
     }
-    return [title, parts[1], order.map(b36).join(''), ...(newAlt.length ? [newAlt.join(';')] : [])].join('|');
+    const tel = extra ? extra : (parts[4] ? parts[4].split(';') : []);            // the Telugu release names, kept in their own column so the screens can show them
+    return [title, parts[1], order.map(b36).join(''), ...(newAlt.length || tel.length ? [newAlt.join(';')] : []), ...(tel.length ? [tel.join(';')] : [])].join('|');
   });
   fs.writeFileSync(file, out.join('\n'));
 }

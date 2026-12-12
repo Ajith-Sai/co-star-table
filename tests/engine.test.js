@@ -103,4 +103,11 @@ E.hooks.check=null;
   ck(E.act(T,-1,{t:'webres',id:T.cl.id,r:{st:'no',pg:'Thalapathi',url:'https://en.wikipedia.org/wiki/Thalapathi',a:0,b:0,cast:[5,6,9999,-1,'x',6.5]}}),'unlisted film, web answers');
   ck(JSON.stringify(E.view(T,pi).cl.cast)==='[5,6]','the article cast is kept, cleaned of anything that is not a card'); }
 E.hooks.check=null;
+// Telugu release names of dubbed Tamil films: kept in their own column, shown beside the title, and found by search
+{ const th=D.films.find(f=>f.t==='Theri'), kh=D.films.find(f=>f.t==='Kaithi');
+  ck(th&&th.tel.join()==='Policeodu','Theri has its Telugu name'); ck(kh&&kh.tel[0]==='Khaidi','Kaithi has its Telugu name');
+  ck(E.filmShow(th)==='Theri (2016) · Telugu: Policeodu','filmShow puts the Telugu name beside the title: '+E.filmShow(th));
+  ck(E.filmShow(D.films.find(f=>f.t==='Pokiri'))==='Pokiri (2006)','a Telugu film shows no extra name');
+  const {titleKeys}=require('../tools/titlekey.js');
+  ck(D.films.every(f=>f.tel.every(t=>f.alt.includes(t)||titleKeys(t).some(k=>titleKeys(f.t).includes(k)))),'every Telugu name is an alternate name (or spells the title another way), so search finds it'); }
 console.log(fails?'FAILURES '+fails:'ENGINE OK');

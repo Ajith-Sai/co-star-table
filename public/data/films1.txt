@@ -42,7 +42,7 @@ Once Upon a Warrior|2011|2v2n090b00
 Ala Vaikunthapurramloo|2020|0007090i0j0s151k1s1w2r3e3i3j
 O Baby! Yentha Sakkagunnave|2019|071r
 Chhatrapati|2005|1f1o3316010x2s0a1h1g1b3a
-Nanban|2012|492f3u4p450r|Snehitudu
+Nanban|2012|492f3u4p450r|Snehitudu|Snehitudu
 Julai|2012|000107090c0k0u0z151s1w2f2w3q3s0t0s0l0b08
 Maryada Ramanna|2010|0j150o2s0a
 Race Gurram|2014|1s2n0008091j3y0i0b0k0t163s010y1g271a0l
@@ -121,7 +121,7 @@ Athidhi|2007|171k1t010x3y05000j3s213q1h27
 Bhai|2013|0g2w1t003t0y0k0c
 Cameraman Gangatho Rambabu|2012|1e1m080b0001090k1205
 Chennakeshava Reddy|2002|00050m1o2e160b1x1b1h230l0k
-Deiva Thirumagal|2011|4c1i4l
+Deiva Thirumagal|2011|4c1i4l|Nanna|Nanna
 Vedam|2010|1s1i2g003k0a0l
 Gaayam 2|2010|0e01090x0d
 Ramayya Vasthavayya|2013|111r2n1j010z093s420i
@@ -754,34 +754,34 @@ Chandramukhi|2005|2b2t4i
 Lingaa|2014|2b1i0e0039
 Petta|2019|2b4f3l2o4r
 Darbar|2020|2b2t4r
-Annaatthe|2021|2b3r2t0e08|Peddannaiah
+Annaatthe|2021|2b3r2t0e08|Peddannaiah|Peddannaiah
 Jailer|2023|2b131m0j4r
 Vettaiyan|2024|2b2u0z4r
-Dasavathaaram|2008|2l4j0c
+Dasavathaaram|2008|2l4j0c||Dasavatharam;Dasavataram
 Vikram|2022|2l4f4b4o4r
-Indian 2|2024|2l2v3g003j4p4r|Bharateeyudu 2
+Indian 2|2024|2l2v3g003j4p4r|Bharateeyudu 2|Bharateeyudu 2
 Thug Life|2025|2l2o4n39
 Thuppakki|2012|491d45
 Kaththi|2014|491r1n4r
-Theri|2016|491r|Policeodu
-Mersal|2017|49471r1d3u394r|Adirindi;Adhirindhi
-Bigil|2019|492t39|Whistle
+Theri|2016|491r|Policeodu|Policeodu
+Mersal|2017|49471r1d3u394r|Adirindi;Adhirindhi|Adirindi;Adhirindhi
+Bigil|2019|492t39|Whistle|Whistle
 Master|2021|494f4o4r
 Leo|2023|492o2l4o4r
 Varisu (Vaarasudu)|2023|493h080r044m0i19
-The Greatest of All Time|2024|49322c3n2o|GOAT
+The Greatest of All Time|2024|49322c3n2o|GOAT|GOAT
 Billa|2007|4a2t3n
-Veeram|2014|4a1m0c
-Yennai Arindhaal|2015|4a2o1i1t1945|Yentha Vaadu Gaani
+Veeram|2014|4a1m0c|Veerudokkade|Veerudokkade
+Yennai Arindhaal|2015|4a2o1i1t1945|Yentha Vaadu Gaani|Yentha Vaadu Gaani
 Vedalam|2015|4a2n3t4r
-Vivegam|2017|4a1d4r|Vivekam
+Vivegam|2017|4a1d4r|Vivekam|Vivekam
 Viswasam|2019|4a2t0e
 Good Bad Ugly|2025|2o4a0j3l3t
 Kaakha Kaakha|2003|4b13454i
 Ayutha Ezhuthu (Yuva)|2004|2w4n394b4h2v2o4e
 Ghajini|2005|4b4j2t3345
 Singam (Yamudu)|2010|4b1i080c1d
-Singam II|2013|4b1i4k1j0c|Yamudu 2
+Singam II|2013|4b1i4k1j0c|Yamudu 2|Yamudu 2
 24|2016|4b1r470x392x
 Soorarai Pottru (Aakaasam Nee Haddhu Ra)|2020|4b0q
 Retro|2025|4b3e1o08
@@ -793,7 +793,7 @@ Ponniyin Selvan: II|2023|4c4e2o4n3908|Ponniyin Selvan: Part Two
 3 (Moonu)|2012|4d2n3i4r
 Velaiilla Pattadhari (Raghuvaran B.Tech)|2014|4l4d3j4r
 Maari|2015|4d1d4r
-Thiruchitrambalam|2022|4d47084r|Thiru
+Thiruchitrambalam|2022|4d47084r|Thiru|Thiru
 Captain Miller|2024|4d36
 Kubera|2025|4d0g3h0y3w0c
 Paiyaa (Awara)|2010|4e1m3n
@@ -803,17 +803,17 @@ Irumbu Thirai (Abhimanyudu)|2018|4g1r193n
 Sandakozhi 2 (Pandem Kodi 2)|2018|4g3r3n0l
 Mark Antony|2023|4g0j
 Nishabdham|2020|1i4h21
-Alaipayuthey|2000|4h4n3904|Sakhi
-Kannathil Muthamittal|2002|3l4h084n39|Amrutha
-Raavanan|2010|4c3f4n3908|Villain
-Chekka Chivantha Vaanam|2018|4f08044n394i|Nawab
-Maanagaram|2017|364o|Nagaram
-Kaithi|2019|4e4o|Khaidi
+Alaipayuthey|2000|4h4n3904|Sakhi|Sakhi
+Kannathil Muthamittal|2002|3l4h084n39|Amrutha|Amrutha
+Raavanan|2010|4c3f4n3908|Villain|Villain
+Chekka Chivantha Vaanam|2018|4f08044n394i|Nawab|Nawab
+Maanagaram|2017|364o|Nagaram|Nagaram
+Kaithi|2019|4e4o|Khaidi|Khaidi
 Coolie|2025|2b0g2n3u3e4o4r
 Boys|2003|2v0i2p4p39
-Anniyan|2005|4c084p45|Aparichitudu
-Enthiran|2010|2b4p39|Robo
-I|2015|4c4p39
+Anniyan|2005|4c084p45|Aparichitudu|Aparichitudu
+Enthiran|2010|2b4p39|Robo|Robo
+I|2015|4c4p39|Manoharudu|Manoharudu
 2.0|2018|2b4p39
 Narappa|2021|0h3f4q050z
 Beast|2022|493e4r
