@@ -86,4 +86,21 @@ function wrongFilm(T,card){ return D.films.find(f=>!f.set.has(card)||!f.set.has(
 { const L=E.newState('LOCAL','local'); E.addPlayer(L,'A',''); E.addPlayer(L,'B',''); E.deal(L); const card=L.pl[L.tn].hand[0], f=wrongFilm(L,card); E.hooks.check=()=>{};
   E.act(L,L.tn,{t:'claim',c:card,f}); ck(L.ph==='check','same-phone game also checks'); E.act(L,-1,{t:'webres',id:L.cl.id,r:{st:'yes',a:1,b:1}}); ck(L.ph==='review'&&L.cl.k==='ok','same-phone: yes is accepted'); E.act(L,L.tn,{t:'next'}); ck(L.ph==='turn','same-phone: next player'); }
 E.hooks.check=null;
+// the player chooses which playable card the clue is about, and the clue names the film's lead
+{ const T=table(), pi=T.tn; const a=D.people.findIndex(p=>p.films.length>=8); T.face=a;
+  const fa=D.people[a].films, b=D.films[fa[0]].m.find(i=>i!==a), c=D.films[fa[fa.length-1]].m.find(i=>i!==a&&i!==b), dud=D.people.findIndex((p,i)=>i!==a&&i!==b&&i!==c&&!E.shared(i,a).length);
+  T.pl.forEach(p=>{p.hand=p.hand.filter(x=>x!==a&&x!==b&&x!==c&&x!==dud);}); T.draw=T.draw.filter(x=>x!==a&&x!==b&&x!==c&&x!==dud); T.pl[pi].hand.unshift(dud,b,c);
+  ck(!E.act(T,pi,{t:'hint',k:2,c:dud}),'a clue for a card that cannot play is refused'); ck(T.hl===0&&!T.ha,'and nothing was used up');
+  ck(E.act(T,pi,{t:'hint',k:2,c}),'clue for the card the player picked'); ck(T.ha.c===c&&E.view(T,pi).ha.c===c,'the clue is about that card, and the player is told which');
+  const ff=D.films[T.ha.f], lead=ff.m.map((i,r)=>({i,r})).find(x=>x.i!==c&&x.i!==a&&x.r<5&&'HE'.includes(D.people[x.i].role));
+  if(lead) ck(T.ha.x===lead.i,'the clue is the first-billed hero or heroine who is not in play'); else ck(T.ha.x!==c&&T.ha.x!==a,'clue is a third person');
+  ck(E.act(T,pi,{t:'hint',k:3}),'the film name follows, for the same card'); ck(T.ha.c===c,'still about the same card'); }
+// who was in the film is shown after every answer, right or wrong
+{ const T=table(), pi=T.tn, card=T.pl[pi].hand[0], f=wrongFilm(T,card); E.hooks.check=()=>{}; E.act(T,pi,{t:'claim',c:card,f});
+  ck(E.act(T,-1,{t:'webres',id:T.cl.id,r:{st:'no',pg:'X',a:0,b:0,cast:[3,4]}}),'web says no'); const v=E.view(T,pi);
+  ck(JSON.stringify(v.cl.cast)===JSON.stringify(D.films[f].m.slice(0,14)),'a listed film shows its own cast, lead first'); }
+{ const T=table(), pi=T.tn, card=T.pl[pi].hand[0]; E.hooks.check=()=>{}; E.act(T,pi,{t:'claim',c:card,f:-1,q:'Dalapathi'});
+  ck(E.act(T,-1,{t:'webres',id:T.cl.id,r:{st:'no',pg:'Thalapathi',url:'https://en.wikipedia.org/wiki/Thalapathi',a:0,b:0,cast:[5,6,9999,-1,'x',6.5]}}),'unlisted film, web answers');
+  ck(JSON.stringify(E.view(T,pi).cl.cast)==='[5,6]','the article cast is kept, cleaned of anything that is not a card'); }
+E.hooks.check=null;
 console.log(fails?'FAILURES '+fails:'ENGINE OK');

@@ -82,10 +82,11 @@ function lobbyHTML(V, seat) {
 }
 function handHTML(V, s, mine) {
   const hand = V.players[s].hand || [];
-  const showHl = mine && (A.ui.h1 || V.hl >= 1);
+  const choosing = mine && !!A.ui.clueK && !V.ha;                                   // picking which playable card the clue or film name is for
+  const showHl = mine && (A.ui.h1 || V.hl >= 1 || choosing);
   const playSet = showHl ? new Set(hand.filter(c => shared(c, V.f).length)) : null;
   const fresh = new Set(mine ? (V.hd || []) : []);
-  return `<div class="hand" id="hand">${hand.map(c => mine ? Cards.html(c, {btn: true, sel: c === A.ui.sel, hl: playSet && playSet.has(c), clue: mine && V.hl >= 2 && V.ha && V.ha.c === c, dim: playSet && !playSet.has(c), fresh: fresh.has(c)}) : Cards.html(c, {dim: true})).join('')}</div>`;
+  return `<div class="hand" id="hand">${hand.map(c => mine ? Cards.html(c, {btn: true, act: choosing ? (playSet && playSet.has(c) ? 'cluepick' : 'noop') : undefined, sel: !choosing && c === A.ui.sel, hl: playSet && playSet.has(c), clue: mine && V.hl >= 2 && V.ha && V.ha.c === c, dim: playSet && !playSet.has(c), fresh: fresh.has(c)}) : Cards.html(c, {dim: true})).join('')}</div>`;
 }
 function turnHTML(V, seat) {
   const cur = V.players[V.tn], local = V.local;
@@ -100,6 +101,7 @@ function turnHTML(V, seat) {
   const bits = V.ha && !V.ha.none ? [V.hl >= 2 ? (V.ha.c >= 0 ? `Clue for your card <b>${nm(V.ha.c)}</b>, which shares a film with ${nm(V.f)}: ` : 'Clue: ') + (V.ha.x >= 0 ? `<b>${nm(V.ha.x)}</b> is in that film.` : `the film came out in <b>${esc(V.ha.yr)}</b>.`) : '', V.hl >= 3 && V.ha.f >= 0 ? `The film is <b>${esc(filmLabel(films[V.ha.f]))}</b>.` : ''].filter(Boolean) : [];
   const ans = V.ha && V.ha.none ? noPlay : bits.length ? `<div class="note" role="status">${bits.map(b => `<p style="margin:0 0 4px">${b}</p>`).join('')}</div>` : '';
   const none = (A.ui.h1 || V.hl >= 1) && !V.ha && !playable.length ? noPlay : '';
+  const choose = A.ui.clueK && !V.ha ? `<div class="note" role="status"><p style="margin:0"><b>Pick the card you want ${A.ui.clueK === 3 ? 'the film name' : 'a clue'} for.</b> Tap one of the glowing cards.</p></div>` : '';
   const sel = A.ui.sel != null && hand.includes(A.ui.sel);
   const claim = `<div class="claim panel" id="claim" ${sel ? '' : 'hidden'}><div class="field" style="margin-top:0"><label for="film-in">Which film has ${sel ? `${nm(V.f)} and ${nm(A.ui.sel)}` : 'both cards'}? <span class="muted">${worthTxt(worth)}</span></label>
 <div class="ac"><input id="film-in" role="combobox" aria-expanded="false" aria-controls="film-list" aria-autocomplete="list" autocomplete="off" placeholder="Type the film, then pick it from the list"><ul id="film-list" role="listbox" hidden></ul></div></div>
@@ -107,8 +109,8 @@ function turnHTML(V, seat) {
   const warn = A.ui.warn ? `<div class="note"><p style="margin-bottom:10px">Our film data says ${playable.length} of your cards can play on ${nm(V.f)}. Draw anyway?</p><div class="row"><button type="button" class="btn small" data-act="draw1">Draw 1 anyway</button><button type="button" class="btn small ghost" data-act="back">Go back</button></div></div>` : '';
   const h1used = V.hl >= 1 || A.ui.h1, h2used = V.hl >= 2, h3used = V.hl >= 3, noneLeft = !!(V.ha && V.ha.none);
   return roomHTML(`${tableHTML(V)}${noteHTML(V)}<div class="who"><h2>${esc(cur.name)}, your turn</h2><p class="lead" style="margin:0">Pick a card that shares a film with <b>${nm(V.f)}</b>.</p></div>
-${handHTML(V, s, true)}${claim}${none}${ans}${warn}
-<div class="actions"><button type="button" class="btn" data-act="hint1" ${h1used || noneLeft ? 'disabled' : ''}>Show my playable cards<small>${h1used ? 'Used' : 'A correct play then scores 5'}</small></button><button type="button" class="btn" data-act="hint2" ${h2used || noneLeft ? 'disabled' : ''}>Give me a clue<small>${h2used ? 'Used' : 'Shows which card it is for and names another star from that film. A correct play scores 2'}</small></button><button type="button" class="btn" data-act="hint3" ${h3used || noneLeft ? 'disabled' : ''}>Tell me the film<small>${h3used ? 'Used' : 'Shows the film name. A correct play costs 3 points'}</small></button><button type="button" class="btn" data-act="nomatch">Skip: draw 1<small>No points, you draw a card</small></button></div>`, V, local ? -1 : seat);
+${handHTML(V, s, true)}${claim}${none}${choose}${ans}${warn}
+<div class="actions"><button type="button" class="btn" data-act="hint1" ${h1used || noneLeft ? 'disabled' : ''}>Show my playable cards<small>${h1used ? 'Used' : 'A correct play then scores 5'}</small></button><button type="button" class="btn" data-act="hint2" ${h2used || noneLeft ? 'disabled' : ''}>Give me a clue<small>${h2used ? 'Used' : 'You pick the card, then it names the lead star. A correct play scores 2'}</small></button><button type="button" class="btn" data-act="hint3" ${h3used || noneLeft ? 'disabled' : ''}>Tell me the film<small>${h3used ? 'Used' : 'Shows the film name. A correct play costs 3 points'}</small></button><button type="button" class="btn" data-act="nomatch">Skip: draw 1<small>No points, you draw a card</small></button></div>`, V, local ? -1 : seat);
 }
 /* What Wikipedia said about the play. Shown to the whole table, under the film list's own verdict. */
 function webHTML(V) {
@@ -121,6 +123,13 @@ function webHTML(V) {
     : esc(w.n || 'Wikipedia could not settle it.');
   return `<div class="verdict web ${w.st === 'yes' ? 'ok' : w.st === 'no' ? 'bad' : 'unk'}" role="status" style="margin-top:10px"><span class="vmark">${head}</span><p>${body}<br><small class="muted">Cast lists from Wikipedia (CC BY-SA 4.0). They can be incomplete too.</small></p></div>`;
 }
+/* Right or wrong, the table sees the film and who was in it: the deck cards in the film, lead first, with their faces. */
+function castHTML(V) {
+  const cl = V.cl; if (!cl || !cl.cast || !cl.cast.length) return '';
+  const w = cl.web, viaWeb = cl.f < 0 || (w && w.st === 'yes' && w.pg);
+  const name = viaWeb ? (w && w.url ? `<a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.pg)}</a>` : esc((w && w.pg) || cl.q)) : esc(filmLabel(films[cl.f]));
+  return `<div class="castbox"><h3>${name}</h3><p class="muted" style="margin:0 0 8px">Cards from the deck who are in this film, lead first</p><div class="castrow">${cl.cast.map(c => Cards.html(c)).join('')}</div></div>`;
+}
 function checkHTML(V, seat) {
   const cl = V.cl, who = V.players[cl.p];
   const film = cl.f >= 0 ? `<b>${esc(filmLabel(films[cl.f]))}</b>` : `“<b>${esc(cl.q)}</b>”`;
@@ -130,7 +139,7 @@ function checkHTML(V, seat) {
 function reviewHTML(V, seat) {
   const cl = V.cl, who = V.players[cl.p], local = V.local, isC = !local && seat === cl.p;
   const head = `<p class="lead" style="margin:0 0 10px"><b>${esc(who.name)}</b> played <b>${nm(cl.c)}</b> on <b>${nm(V.f)}</b>${cl.k === 'ok' ? ` · ${worthTxt(PTS[cl.tier] === undefined ? PTS[0] : PTS[cl.tier]).toLowerCase()}` : ''}</p>`;
-  let body = cl.wk ? webHTML(V) : (cl.f >= 0 ? verdictHTML(cl.c, V.f, cl.f) : '') + webHTML(V), btns = '';
+  let body = (cl.wk ? webHTML(V) : (cl.f >= 0 ? verdictHTML(cl.c, V.f, cl.f) : '') + webHTML(V)) + castHTML(V), btns = '';
   if (cl.k === 'ok') {
     body += songBtn(cl.f);
     if (local) btns = `<button type="button" class="btn primary" data-act="next">Next player</button><button type="button" class="btn" data-act="challenge">Challenge: table decides</button>`;
@@ -166,7 +175,7 @@ function overHTML(V, seat) {
 function renderGame() {
   const root = $('#play-root'); if (!root || !A.V) return;
   const V = A.V, seat = V.local ? -1 : V.seat;
-  if (V.ph === 'turn') { const key = V.rd + ':' + V.tn; if (A.ui.key !== key) { A.ui.key = key; A.ui.sel = null; A.ui.h1 = false; A.ui.warn = false; A.ui.revealed = false; } }
+  if (V.ph === 'turn') { const key = V.rd + ':' + V.tn; if (A.ui.key !== key) { A.ui.key = key; A.ui.sel = null; A.ui.h1 = false; A.ui.warn = false; A.ui.revealed = false; A.ui.clueK = 0; } }
   const html = V.ph === 'lobby' ? lobbyHTML(V, seat) : V.ph === 'turn' ? turnHTML(V, seat) : V.ph === 'check' ? checkHTML(V, seat) : V.ph === 'review' ? reviewHTML(V, seat) : V.ph === 'vote' ? voteHTML(V, seat) : overHTML(V, seat);
   const ae = document.activeElement, keep = ae && root.contains(ae) && ae.id ? {id: ae.id, s: ae.selectionStart, e: ae.selectionEnd} : null;
   const film = $('#film-in'), fv = film ? film.value : '';
@@ -437,6 +446,12 @@ function renderPage() {
 }
 
 /* ================= events ================= */
+/* A clue or the film name is about one of your playable cards. With one, it is that card; with several, you choose. */
+function askHint(k) {
+  const V = A.V, s = V.local ? V.tn : V.seat, playable = V.players[s].hand.filter(c => shared(c, V.f).length);
+  if (V.ha || playable.length <= 1) { A.ui.clueK = 0; send({t: 'hint', k}); return; }
+  A.ui.clueK = k; A.ui.h1 = true; send({t: 'hint', k: 1}); renderGame();       // choosing shows which cards play, so the first hint is used up
+}
 document.addEventListener('click', e => {
   const a = e.target.closest('a[data-link]');
   if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) { e.preventDefault(); A.err = ''; go(a.getAttribute('href')); return; }
@@ -457,8 +472,10 @@ document.addEventListener('click', e => {
     case 'reveal': A.ui.revealed = true; renderGame(); break;
     case 'pick': selectCard(+t.dataset.card); break;
     case 'hint1': A.ui.h1 = true; send({t: 'hint', k: 1}); renderGame(); break;
-    case 'hint2': send({t: 'hint', k: 2}); break;
-    case 'hint3': send({t: 'hint', k: 3}); break;
+    case 'hint2': askHint(2); break;
+    case 'hint3': askHint(3); break;
+    case 'cluepick': { const k = A.ui.clueK || 2; A.ui.clueK = 0; send({t: 'hint', k, c: +t.dataset.card}); break; }
+    case 'noop': break;
     case 'nomatch': { const s = V.local ? V.tn : V.seat; if (V.players[s].hand.some(c => shared(c, V.f).length)) { A.ui.warn = true; renderGame(); } else send({t: 'nomatch'}); break; }
     case 'draw1': A.ui.warn = false; send({t: 'nomatch'}); break;
     case 'back': A.ui.warn = false; renderGame(); break;

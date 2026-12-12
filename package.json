@@ -9,6 +9,7 @@
     "test": "node tests/engine.test.js",
     "test:api": "node tests/api.test.js",
     "test:wiki": "node tests/wiki.test.js",
+    "test:songs": "node tests/songs.test.js",
     "test:webcheck": "node tests/webcheck.test.js"
   },
   "engines": {

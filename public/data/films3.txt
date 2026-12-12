@@ -1,7 +1,7 @@
 People's War|2012|0t3720
 Poola Rangadu|2012|0j330b3k0l3s012x
 Ramadandu|2012|0k18
-Siva Manasulo Sruthi|2012|0s3i213n|SMS - Siva Manasulo Sruthi
+Siva Manasulo Sruthi|2012|0s3n3i21|SMS - Siva Manasulo Sruthi
 Saguni|2012|4e0801
 Six|2012|0e3k2h
 Sudigaadu|2012|14163q00030l
@@ -38,7 +38,7 @@ Keratam|2011|1h3g
 Ko|2011|080145
 Kudirithe Kappu Coffee|2011|2y090k
 Mambattiyan|2011|08010i
-Mankatha|2011|4a2o3n
+Mankatha|2011|4a2o3n|Gambler
 Mappillai|2011|4d4k1t05
 Maryade Ramanna|2011|1j0a
 Mayagadu|2011|0b0y0n2k
@@ -220,7 +220,7 @@ Gita|2008|153q1g
 Idhi Sangathi|2008|3q1h0k0j011b15
 Jaane Tu... Ya Jaane Na|2008|2p39
 Jodhaa Akbar|2008|2w39
-John Apparao 40+|2008|183l0y1h0b160l3k2h|John Apparao 40 Plus
+John Apparao 40+|2008|0b181h0y3l160l3k2h|John Apparao 40 Plus
 Kausalya Supraja Rama|2008|0b0l1809003q1h0p0r01290u1b
 King|2008|0g2o20000j03160y180c0u2x0k0x1h1g2h3p2p2k1i3f2d
 Koncham Kottaga...|2008|0b1t
@@ -519,7 +519,7 @@ Oka Raju Oka Rani|2003|0o0b0900030k0n
 Ori Nee Prema Bangaramkanu|2003|0005160b0j1h090l1a0u0k
 Ottesi Chepthunna|2003|290b18000r0j0k1b2x16
 Ottran|2003|3l10
-Parasuram|2002|3t39201a0016
+Parasuram|2002|201a00163t39
 Pellam Oorelithe|2003|0r0j00010b0905
 Piliste Palukutha|2003|0u0a0j1b0k033q
 Pithamagan|2003|4c4b0d3l
@@ -597,7 +597,7 @@ Thamizhan|2002|491t
 Thulluvadho Ilamai|2002|4d3n
 Trinetram|2002|0k1b
 Unnai Ninaithu|2002|4b2c
-Youth|2001|49054c090k
+Youth|2001|4c090k4905
 Yuva Ratna|2002|09030k1b0a
 12 B|2001|3l45
 Alli Thandha Vaanam|2001|3208

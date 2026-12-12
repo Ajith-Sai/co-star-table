@@ -31,9 +31,10 @@ Engine.hooks.dispute = (S, cl) => { if (S.mode === 'online') console.log(JSON.st
    the server asks Wikipedia whether both people are in the film. The answer reaches the table as a normal state update. */
 const NAMES = WebCheck.loadTargets(WebCheck.NAMES_FILE);
 const checker = WebCheck.create();
+const ALLPEOPLE = Engine.D.people.map((p, i) => ({id: i, name: p.name, targets: NAMES.get(p.name) || []}));
 function jobFor(c, face, f, q) {
   const D = Engine.D, person = i => ({name: D.people[i].name, targets: NAMES.get(D.people[i].name) || []}), film = f >= 0 ? D.films[f] : null;
-  return {title: film ? film.t : '', year: film ? film.y : '', q: film ? '' : q, people: [person(c), person(face)]};
+  return {title: film ? film.t : '', year: film ? film.y : '', q: film ? '' : q, people: [person(c), person(face)], all: ALLPEOPLE};
 }
 Engine.hooks.check = (S, cl) => {
   if (S.mode !== 'online') return;
@@ -51,7 +52,7 @@ const MIME = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; char
 const GZ = new Set(['.html', '.js', '.css', '.json', '.txt', '.svg', '.webmanifest', '.xml']);
 const SEC = {
   'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin', 'Permissions-Policy': 'camera=(self), microphone=(self), geolocation=()',
-  'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.mzstatic.com; media-src 'self' blob: https:; connect-src 'self' https://itunes.apple.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+  'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.mzstatic.com; media-src 'self' blob: https:; connect-src 'self' https://itunes.apple.com https://*.itunes.apple.com https://*.mzstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
 };
 const rand = n => crypto.randomBytes(n).toString('hex');
 const ipOf = req => String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();

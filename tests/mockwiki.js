@@ -16,7 +16,7 @@ function start(port, cb) {
     if (q.get('list') === 'search') {
       const raw = String(q.get('srsearch') || '').toLowerCase().replace(/\bfilm\b/g, '').replace(/\b(19|20)\d\d\b/g, '').replace(/[^a-z0-9 ]+/g, ' ').trim().replace(/\s+/g, ' ');
       const fix = mock.typos[raw];
-      const hits = fix ? [] : mock.pages.filter(p => p.title.toLowerCase().replace(/\(.*\)/, '').replace(/[^a-z0-9 ]+/g, ' ').trim().replace(/\s+/g, ' ').startsWith(raw.split(' ')[0].slice(0, 4))).map(p => ({title: p.title, snippet: `<span>${p.title}</span> is a ${p.year} Indian Telugu-language film`}));
+      const hits = fix ? [] : mock.pages.filter(p => p.title.toLowerCase().replace(/\(.*\)/, '').replace(/[^a-z0-9 ]+/g, ' ').trim().replace(/\s+/g, ' ').startsWith(raw.split(' ')[0].slice(0, 4)) || (p.aka || []).some(a => a.toLowerCase() === raw)).map(p => ({title: p.title, snippet: (p.aka || []).some(a => a.toLowerCase() === raw) ? `${p.year} Indian Tamil-language film, dubbed in Telugu as <span class="searchmatch">${raw}</span>` : `<span>${p.title}</span> is a ${p.year} Indian Telugu-language film`}));
       return res.end(JSON.stringify({query: {search: hits, searchinfo: fix ? {suggestion: fix} : {}}}));
     }
     const want = String(q.get('titles') || '').split('|');

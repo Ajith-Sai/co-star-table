@@ -45,5 +45,15 @@ const mock = M.start(PORT, async () => {
   ck(r.st === 'unk' && /reach/i.test(r.n), 'Wikipedia down: unknown, never an exception'); mock.down = false;
   ck(W.personIn(P('Jr. NTR'), {links: [{target: 'N. T. Rama Rao Jr.', text: 'Jr NTR'}], names: []}), 'known alias matches (Jr. NTR)');
   ck(W.personIn(P('Nani', ['Nani (actor)']), {links: [{target: 'Nani (actor)', text: 'Nani'}], names: []}), 'link name recorded by the importer matches');
+  /* the Telugu name of a Tamil film, and the deck cast of an article */
+  mock.pages.push({title: 'Anniyan', year: 2005, cast: ['Vikram (actor)', 'Prakash Raj', 'Sadha'], director: 'S. Shankar', aka: ['Aparichitudu']});
+  const ALL = [{id: 0, name: 'Vikram', targets: ['Vikram (actor)']}, {id: 1, name: 'Prakash Raj', targets: []}, {id: 2, name: 'Nani', targets: ['Nani (actor)']}, {id: 3, name: 'Sadha', targets: []}];
+  r = await wc.run({q: 'Aparichitudu', people: [P('Vikram', ['Vikram (actor)']), P('Prakash Raj')], all: ALL});
+  ck(r.st === 'yes' && r.pg === 'Anniyan', 'typed by its Telugu name, the Tamil film is found through its article text (' + JSON.stringify(r) + ')');
+  ck(JSON.stringify(r.cast) === '[0,1,3]', 'the deck cards in the article come back, in the order the article lists them (' + JSON.stringify(r.cast) + ')');
+  r = await wc.run({q: 'Aparichitudu', people: [P('Nani'), P('Prakash Raj')], all: ALL});
+  ck(r.st === 'no' && r.pg === 'Anniyan', 'and a wrong pair for that film is still a no, naming the article');
+  r = await wc.run({title: 'Eega', year: 2012, people: [P('Nani', ['Nani (actor)']), P('Sadha')], all: ALL});
+  ck(r.cast.includes(2) && !r.cast.includes(0), 'a listed film also returns its cast cards');
   mock.close(); console.log(fails ? 'FAILURES ' + fails : 'WEBCHECK OK'); process.exit(fails ? 1 : 0);
 });

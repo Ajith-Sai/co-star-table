@@ -1,0 +1,24 @@
+# The Telugu names of Tamil films that were released in Telugu under another title (dubbed). Players know these names, not the Tamil ones.
+# "Title in the deck|year|Telugu name;Telugu name". tools/deck-extras.js adds them as other names the film search also finds.
+Enthiran|2010|Robo
+Annaatthe|2021|Peddannaiah
+Dasavathaaram|2008|Dasavatharam;Dasavataram
+Indian 2|2024|Bharateeyudu 2
+Theri|2016|Policeodu
+Mersal|2017|Adirindi;Adhirindhi
+Bigil|2019|Whistle
+Yennai Arindhaal|2015|Yentha Vaadu Gaani
+Vivegam|2017|Vivekam
+Singam II|2013|Yamudu 2
+Thiruchitrambalam|2022|Thiru
+Anniyan|2005|Aparichitudu
+Nanban|2012|Snehitudu
+Raavanan|2010|Villain
+Chekka Chivantha Vaanam|2018|Nawab
+Maanagaram|2017|Nagaram
+Kaithi|2019|Khaidi
+Alaipayuthey|2000|Sakhi
+Kannathil Muthamittal|2002|Amrutha
+Mankatha|2011|Gambler
+Thunivu|2023|Thegimpu
+The Greatest of All Time|2024|GOAT

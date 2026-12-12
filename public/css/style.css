@@ -170,6 +170,8 @@ button.card.clue{box-shadow:0 0 0 3px var(--gold),0 0 18px color-mix(in srgb,var
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}
 .chips li{padding:4px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:13.5px}
 .drew{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.castbox{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}.castbox h3{margin:0 0 2px;font-size:20px}.castbox a{color:var(--gold2)}
+.castrow{display:flex;gap:10px;flex-wrap:wrap}.castrow .card{width:96px}.castrow .card .ct{display:none}
 .drew .card{width:112px}
 .log{color:var(--muted);font-size:14px}
 .log summary{cursor:pointer;min-height:32px}

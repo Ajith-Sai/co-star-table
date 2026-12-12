@@ -248,7 +248,7 @@ Slum Dog Husband|2023|0b15
 Spark: L.I.F.E.|2023|0s3v15
 Spy|2023|092u
 Thamilarasan|2023|2w0d
-Thunivu|2023|4a3j0x
+Thunivu|2023|4a3j0x|Thegimpu
 Vaathi|2023|4d3j09
 Veera Khadgam|2023|002h
 Viduthalai: Part 1|2023|4f0d
@@ -400,7 +400,7 @@ Thirgusomeese|2021|3i35
 Tuck Jagadish|2021|1n0e1c0z3i0i
 Tughlaq Durbar|2021|4f3u
 Vivaha Bhojanambu|2021|3v36
-WWW|2020|343k1n090i0s1c3i0j0l41
+WWW|2020|1n090i0s1c3i0j0l41343k
 Wild Dog|2021|0g0i
 Yuvarathnaa|2021|080i
 Zombie Reddy|2021|412h1x0l
@@ -409,7 +409,7 @@ Aakatayi|2020|3319000t05312h1g
 Angulika|2020|3f01
 BomBhaat|2020|34093q
 Disco Raja|2020|0o0j0s1c0i
-HIT|2020|151k35|HIT: The First Case
+HIT|2020|1k1535|HIT: The First Case
 Maa Vintha Gaadha Vinuma|2020|093s
 Mike Testing 143|2020|001c0y
 Naatu Kodi|2020|0z010r
@@ -441,7 +441,7 @@ Dev|2019|4e3g081345
 Devi 2|2019|321m
 Ek|2019|2h19
 Gaddalakonda Ganesh|2019|383e1x0l09421q
-Gang Leader|2019|1n0s343v413x4r|Nani's Gang Leader
+Gang Leader|2019|1n0s3v344r413x|Nani's Gang Leader
 Hippi|2019|151z430s
 Housefull 4|2019|3e2u
 Iddari Lokam Okate|2019|2h3i1q

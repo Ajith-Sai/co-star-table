@@ -31,16 +31,15 @@ function loadData(texts) {
   return D;
 }
 const sg = n => (n > 0 ? '+' : '') + n;
-const LEAD = 'HEVCKSXY';   // who makes a good clue: leads first, then the villain, comedian and the rest
-/* A third person from the film, to hint at it without naming it: the best-known lead that is neither card in play. */
+const ACTING = 'HECVKSXY';   // roles that act. A director or music director is only a clue when no actor is left.
+/* A third person from the film, to hint at it without naming it. A film's cast is kept in billing order, lead first, so the clue is the lead:
+   the first-billed hero or heroine (among the top five) who is neither card in play; failing that the next actor in billing order, then a director or music director. */
 function clueFor(S, fi, c) {
-  let best = -1, br = 99, bf = -1;
-  for (const i of D.films[fi].m) {
-    if (i === c || i === S.face) continue;
-    const r = LEAD.indexOf(D.people[i].role), rr = r < 0 ? 50 : r, fm = D.people[i].films.length;
-    if (rr < br || (rr === br && fm > bf)) { best = i; br = rr; bf = fm; }
-  }
-  return best;
+  const rest = D.films[fi].m.map((i, rank) => ({i, rank, role: D.people[i].role})).filter(x => x.i !== c && x.i !== S.face);
+  const lead = rest.find(x => x.rank < 5 && (x.role === 'H' || x.role === 'E'));
+  if (lead) return lead.i;
+  const actor = rest.find(x => ACTING.includes(x.role));
+  return actor ? actor.i : rest.length ? rest[0].i : -1;
 }
 const filmLabel = f => f.y ? `${f.t} (${f.y})` : f.t;
 function shared(a, b) {
@@ -113,12 +112,19 @@ function startCheck(S) {
   S.ph = 'check'; S.rv = null; S.vt = null;
   if (hooks.check) hooks.check(S, S.cl);
 }
+/* Who was in the film the player named, for the result screen: from Wikipedia when it settled the question, else from our film list. Lead first. */
+function castOf(cl) {
+  const w = cl.web && cl.web.cast && cl.web.cast.length ? cl.web.cast : null;
+  const list = cl.f >= 0 ? D.films[cl.f].m : [];
+  return ((w && (cl.f < 0 || cl.web.st === 'yes')) ? w : list.length ? list : w || []).slice(0, 14);
+}
 const webFlag = v => v === 1 ? 1 : v === 0 ? 0 : -1;
 const webText = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f<>]/g, '').slice(0, n);
 function cleanWeb(r) {
   r = r && typeof r === 'object' ? r : {};
   const url = typeof r.url === 'string' && /^https:\/\/en\.wikipedia\.org\/wiki\/[^\s"'<>]{1,200}$/.test(r.url) ? r.url : '';
-  return {st: r.st === 'yes' || r.st === 'no' ? r.st : 'unk', pg: webText(r.pg, 90), url, a: webFlag(r.a), b: webFlag(r.b), n: webText(r.n, 120)};
+  const cast = Array.isArray(r.cast) ? r.cast.filter(i => Number.isInteger(i) && i >= 0 && i < D.people.length).slice(0, 14) : [];
+  return {st: r.st === 'yes' || r.st === 'no' ? r.st : 'unk', pg: webText(r.pg, 90), url, a: webFlag(r.a), b: webFlag(r.b), n: webText(r.n, 120), cast};
 }
 /* The lookup is done (or timed out). Both found: the play counts. Otherwise it is the old verdict: a listed film we say no to is "wrong", an unlisted film goes to the table. */
 function finishCheck(S, r) {
@@ -205,7 +211,12 @@ function act(S, pi, a) {
     if (!turnOk || (a.k !== 1 && a.k !== 2 && a.k !== 3) || S.hl >= a.k) return false;
     const pl = playableOf(S, who);
     if (!pl.length) { if (S.ha) return false; S.ha = {c: -1, f: -1, x: -1}; return true; }      // nothing to play: nothing to give away, and no penalty
-    if (a.k >= 2 && !S.ha) { pl.sort((x, y) => x.f[0] - y.f[0]); S.ha = {c: pl[0].c, f: pl[0].f[0], x: clueFor(S, pl[0].f[0], pl[0].c)}; }
+    if (a.k >= 2 && !S.ha) {                                          // the clue (and the film name) are about one playable card: the one the player picks, else the first
+      pl.sort((x, y) => x.f[0] - y.f[0]);
+      const pick = a.c === undefined ? pl[0] : pl.find(x => x.c === a.c);
+      if (!pick) return false;
+      S.ha = {c: pick.c, f: pick.f[0], x: clueFor(S, pick.f[0], pick.c)};
+    }
     S.hl = a.k;
     if (a.k >= 2) { S.note = `${P[who].name} asked for ${a.k === 2 ? 'a clue' : 'the film name'}.`; lg(S, S.note); }
     return true;
@@ -243,7 +254,7 @@ function view(S, seat) {
     ha: (loc || seat === S.tn) && S.ha ? {none: S.ha.c < 0 ? 1 : 0, c: S.hl >= 2 ? S.ha.c : -1, x: S.hl >= 2 ? S.ha.x : -1, f: S.hl >= 3 ? S.ha.f : -1, yr: S.hl >= 2 && S.ha.x < 0 && S.ha.f >= 0 ? D.films[S.ha.f].y : ''} : null, hd: []};
   if (S.cl) {
     const c = S.cl, mine = loc || seat === c.p;
-    V.cl = {id: c.id, q: c.q || '', web: c.web, wk: c.wk ? 1 : 0, p: c.p, c: c.c, f: c.f, ok: c.ok === null ? -1 : +c.ok, k: c.k, tier: c.tier, disputed: c.disputed ? 1 : 0, nd: c.drew.length, drew: mine ? c.drew.slice() : []};
+    V.cl = {id: c.id, q: c.q || '', cast: castOf(c), web: c.web, wk: c.wk ? 1 : 0, p: c.p, c: c.c, f: c.f, ok: c.ok === null ? -1 : +c.ok, k: c.k, tier: c.tier, disputed: c.disputed ? 1 : 0, nd: c.drew.length, drew: mine ? c.drew.slice() : []};
   }
   return V;
 }
