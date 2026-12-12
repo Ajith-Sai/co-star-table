@@ -3,6 +3,16 @@
   const texts = await Promise.all(['people', 'films1', 'films2', 'films3'].map(n => fetch('/data/' + n + '.txt').then(r => r.text())));
   Engine.loadData(texts);
   const q = new URLSearchParams(location.search), names = (q.get('t') || 'Dil,Devara').split(',');
+  if (q.get('raw')) {
+    const f = Engine.D.films.find(x => x.t.toLowerCase().startsWith(q.get('raw').toLowerCase())), ctx = SongMatch.context(Engine.D, f);
+    log('film ' + f.t + ' ' + f.y + ' md=' + ctx.mdName + ' forms=' + ctx.forms.map(x => x.key).join(','));
+    for (const [e, term] of [['album', q.get('term') || f.t], ['song', q.get('term') || f.t]]) {
+      const u = new URL('https://itunes.apple.com/search'); u.searchParams.set('term', term); u.searchParams.set('country', q.get('c') || 'IN'); u.searchParams.set('media', 'music'); u.searchParams.set('entity', e); u.searchParams.set('limit', e === 'song' ? '40' : '25');
+      const res = (await (await fetch(u)).json()).results || []; log('== ' + e + ' ' + term + ': ' + res.length);
+      res.forEach(r => { const j = SongMatch.judge(ctx, r); log((j ? '[' + j.kind + ' ' + j.s + '] ' : '[x] ') + (r.collectionName || '') + ' | ' + (r.trackName || '') + ' | ' + r.artistName + ' | ' + r.primaryGenreName + ' | ' + String(r.releaseDate).slice(0, 10)); });
+    }
+    log('done'); return;
+  }
   const prep = q.get('prep') !== '0';
   out.textContent = 'films ' + Engine.D.films.length;
   for (const n of names) {
