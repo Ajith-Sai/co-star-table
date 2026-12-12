@@ -4,7 +4,7 @@
   Engine.loadData(texts);
   const q = new URLSearchParams(location.search), names = (q.get('t') || 'Dil,Devara').split(',');
   if (q.get('raw')) {
-    const f = Engine.D.films.find(x => x.t.toLowerCase().startsWith(q.get('raw').toLowerCase())), ctx = SongMatch.context(Engine.D, f);
+    const f = Engine.D.films.find(x => x.t.toLowerCase() === q.get('raw').toLowerCase()) || Engine.D.films.find(x => x.t.toLowerCase().startsWith(q.get('raw').toLowerCase())), ctx = SongMatch.context(Engine.D, f);
     log('film ' + f.t + ' ' + f.y + ' md=' + ctx.mdName + ' forms=' + ctx.forms.map(x => x.key).join(','));
     for (const [e, term] of [['album', q.get('term') || f.t], ['song', q.get('term') || f.t]]) {
       const u = new URL('https://itunes.apple.com/search'); u.searchParams.set('term', term); u.searchParams.set('country', q.get('c') || 'IN'); u.searchParams.set('media', 'music'); u.searchParams.set('entity', e); u.searchParams.set('limit', e === 'song' ? '40' : '25');
