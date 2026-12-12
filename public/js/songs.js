@@ -46,15 +46,19 @@ async function lookup(f) {
   if (cache.has(f.i)) return cache.get(f.i);
   const ctx = SongMatch.context(Engine.D, f), terms = SongMatch.terms(ctx);
   let list = [], failed = false, pool = [];
-  const rounds = [['IN', [['album', terms[0]], ['song', terms[0]]]], ['IN', ctx.mdName ? [['album', terms[1]]] : []], ['IN', terms.slice(2, 4).map(t => ['album', t])], ['US', [['album', terms[0]], ['song', terms[0]]]]];
+  const o = ctx.mdName ? 2 : 1, local = (ctx.local || []).slice(0, 2);                 // the Telugu name is asked for in the first round, so a dubbed film's Telugu album is not missed behind its Tamil one
+  const rounds = [['IN', [['album', terms[0]], ['song', terms[0]], ...local.map(t => ['album', t])]], ['IN', ctx.mdName ? [['album', terms[1]]] : []], ['IN', terms.slice(o + local.length, o + local.length + 2).map(t => ['album', t])], ['US', [['album', terms[0]], ['song', terms[0]], ...local.slice(0, 1).map(t => ['album', t])]]];
   for (const [country, qs] of rounds) {
     if (!qs.length) continue;
     let got = await Promise.allSettled(qs.map(([e, t]) => search(t, e, country)));
     if (got.every(g => g.status === 'rejected')) { failed = true; continue; }
     pool = pool.concat(got.flatMap(g => g.status === 'fulfilled' ? g.value : []));
     let r = SongMatch.rank(ctx, pool);
-    if (SongMatch.topTier(r) === 0) {
-      try { pool = pool.concat(await search(terms[0] + ' telugu', 'song', country), await search(terms[0] + ' telugu', 'album', country)); r = SongMatch.rank(ctx, pool); } catch (e) { failed = true; }
+    if (ctx.dubbed ? SongMatch.topTier(r) < 2 : SongMatch.topTier(r) === 0) {                 // a dubbed film needs its Telugu release; others settle for another language only after asking for Telugu once
+      try {
+        const more = [[terms[0] + ' telugu', 'song'], [terms[0] + ' telugu', 'album'], ...(ctx.dubbed ? [[ctx.local[0] + ' telugu', 'album'], [ctx.local[0], 'song']] : [])];
+        pool = pool.concat(...await Promise.all(more.map(([t, e]) => search(t, e, country).catch(() => [])))); r = SongMatch.rank(ctx, pool);
+      } catch (e) { failed = true; }
     }
     for (const src of SongMatch.sources(r)) {
       if (src.type === 'singles') { list = src.tracks.map(shape); break; }

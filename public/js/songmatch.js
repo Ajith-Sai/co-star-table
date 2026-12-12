@@ -14,16 +14,28 @@ const DECOR_WORDS = ('original motion picture soundtrack score ost from the film
 const DECOR = new Set(DECOR_WORDS.map(fuzz));
 const NOISE = /\b(bgm|theme|instrumental|karaoke|score|background|jukebox|mashup|remix|lofi|lo fi|reprise|trailer|dialogue|promo)\b/;
 
+/* "Paiyaa (Awara)" is the film Paiyaa, released in Telugu as Awara. Brackets that hold a name (not a year or a language) give it. */
+const NOT_A_NAME = /^(19|20)\d\d$|^(film|movie|telugu|tamil|hindi|kannada|malayalam|dubbed)$/;
+const parens = t => [...String(t).matchAll(/\(([^)]*)\)/g)].map(m => m[1].trim()).filter(x => clean(x).replace(/ /g, '').length >= 4 && !NOT_A_NAME.test(clean(x)));
+const bareTitle = t => { const b = String(t).replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim(); return clean(b).replace(/ /g, '').length >= 2 ? b : ''; };
 /* every way the film's title may be written on Apple Music, as lists of words */
 function forms(f) {
-  const out = [], add = (t, base) => { const c = clean(t), key = c.split(' ').map(fuzz).join(''); if (c && key.length >= 2 && !out.some(o => o.key === key)) out.push({key, words: c.split(' '), base}); };
+  const tel = new Set((f.tel || []).map(clean));                                  // the Telugu release names of a dubbed film
+  const out = [], add = (t, base, local) => {
+    const c = clean(t), key = c.split(' ').map(fuzz).join(''), at = out.find(o => o.key === key);
+    if (at) { if (local) at.local = true; return; }
+    if (c && key.length >= 2) out.push({key, words: c.split(' '), base, local: !!local});
+  };
   add(f.t, 3);
-  for (const a of f.alt || []) add(a, 3);
+  for (const a of f.alt || []) add(a, 3, tel.has(clean(a)));
   [f.t, ...(f.alt || [])].forEach(t => {
+    const loc = tel.has(clean(t));
+    /* "Paiyaa (Awara)": the Tamil title and the Telugu one are both names of the film */
+    if (/\(/.test(t)) { const bare = bareTitle(t); if (bare) add(bare, 3); parens(t).forEach(p => add(p, 3, true)); }
     const main = String(t).split(/\s*[:\-–—]\s+/)[0], c = clean(main);
-    if (main !== t && (c.replace(/ /g, '').length >= 5 || /\d/.test(c)) && c !== 'the') add(main, 2);
+    if (main !== t && (c.replace(/ /g, '').length >= 5 || /\d/.test(c)) && c !== 'the') add(main, 2, loc);
     const noThe = clean(t).replace(/^the /, '');
-    if (noThe !== clean(t) && noThe.replace(/ /g, '').length >= 4) add(noThe, 2);
+    if (noThe !== clean(t) && noThe.replace(/ /g, '').length >= 4) add(noThe, 2, loc);
   });
   return out;
 }
@@ -56,7 +68,7 @@ function judge(ctx, c) {
       let k = before.length - 1; if (before[k] === 'movie' || before[k] === 'film') k -= 2;
       if (before[k] === 'from' && !leftover(after, own).length) { kind = 'single'; s = form.base - 2; }
     }
-    if (kind && (!best || s > best.s)) best = {s, kind};
+    if (kind && (!best || s > best.s)) best = {s, kind, local: !!form.local};
   }
   if (!best) return null;
   let s = best.s;
@@ -65,6 +77,8 @@ function judge(ctx, c) {
   /* the language it is released in: Telugu first, then unlabelled, then another language (kept as a last resort) */
   const other = / (tamil|hindi|kannada|malayalam) /.test(name) || /\b(tamil|kannada|malayalam|bollywood|hindi)\b/.test(genre);
   const tier = / telugu /.test(name) || /\btelugu\b/.test(genre) ? 2 : other ? 0 : 1;
+  /* A Tamil film released in Telugu (it has a Telugu name): only the Telugu release counts. The Tamil album, or an unlabelled one named after the Tamil title, is the wrong language. */
+  if (ctx.dubbed && !(tier === 2 || (tier === 1 && best.local))) return null;
   if (/\b(bollywood|hindi)\b/.test(genre)) s -= 6;
   const y = +String(c.releaseDate || '').slice(0, 4), fy = +ctx.y;
   if (y && fy) { const d = Math.abs(y - fy); s += d <= 1 ? 2 : d === 2 ? 1 : d > 3 ? -3 : 0; }
@@ -84,13 +98,16 @@ function judge(ctx, c) {
 function context(D, f) {
   const fs = forms(f), md = (f.m || []).map(i => D.people[i]).find(p => p && p.role === 'M');
   const own = new Set(); [f.t, ...(f.alt || [])].forEach(t => clean(t).split(' ').forEach(w => own.add(fuzz(w))));
-  return {forms: fs, own, y: f.y, md: md ? clean(md.name) : '', mdName: md ? md.name : '', short: fs.length ? fs[0].key.length <= 4 : false, title: f.t};
+  const bare = bareTitle(f.t) || f.t, local = [...parens(f.t), ...(f.tel || [])].filter((x, i, a) => a.findIndex(y => clean(y) === clean(x)) === i && clean(x) !== clean(bare));   // other names the film is known by in Telugu
+  return {forms: fs, own, y: f.y, md: md ? clean(md.name) : '', mdName: md ? md.name : '', short: fs.length ? fs[0].key.length <= 4 : false, title: bare, local, dubbed: local.length > 0};
 }
 /* the search words, best first: the title, then the title with the music director, then other spellings */
 function terms(ctx) {
   const t = [ctx.title];
   if (ctx.mdName) t.push(ctx.title + ' ' + ctx.mdName);
-  ctx.forms.forEach(f => { const w = f.words.join(' '); if (!t.includes(w)) t.push(w); });
+  const seen = new Set(t.map(clean)), push = w => { if (!seen.has(clean(w))) { seen.add(clean(w)); t.push(w); } };
+  (ctx.local || []).forEach(push);
+  ctx.forms.forEach(f => push(f.words.join(' ')));
   return t;
 }
 

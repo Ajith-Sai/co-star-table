@@ -63,4 +63,19 @@ ck(accepts(film('Arya 2', '2009'), [alb('Aarya - 2 (Original Motion Picture Soun
 ck(accepts(film('Bahubali: The Beginning', '2015'), [alb('Baahubali - The Beginning (Original Motion Picture Soundtrack)', {releaseDate: '2015-06-01T00:00:00Z'})]), 'Bahubali is Baahubali');
 { const r = S.rank(S.context(D, film('Arya', '2004')), [alb('Aarya (Original Motion Picture Soundtrack)', {collectionId: 1, primaryGenreName: 'Malayalam', releaseDate: '2004-04-16T00:00:00Z'}), alb('Aarya (Original Motion Picture Soundtrack)', {collectionId: 2, primaryGenreName: 'Telugu', releaseDate: '2004-01-01T00:00:00Z'})]);
   ck(r.albums[0].id === 2, 'the Telugu Aarya, not the Malayalam dub'); }
+/* A Tamil film released in Telugu: names in brackets are names of the film, and only the Telugu release plays */
+const dub = (t, y, tel = [], alt = tel) => ({i: 1, t, y, m: [0], alt, tel});
+ck(accepts(film('Paiyaa (Awara)', '2010'), [alb('Awara (Original Motion Picture Soundtrack)', {releaseDate: '2010-04-01T00:00:00Z'})]), 'Paiyaa (Awara) finds the Telugu album Awara');
+{ const f = film('Paiyaa (Awara)', '2010'), r = S.rank(S.context(D, f), [alb('Paiyaa (Original Motion Picture Soundtrack)', {collectionId: 31, primaryGenreName: 'Tamil', releaseDate: '2010-04-01T00:00:00Z'}), alb('Paiyaa (Original Motion Picture Soundtrack)', {collectionId: 32, primaryGenreName: 'Soundtrack', releaseDate: '2010-04-01T00:00:00Z'}), alb('Awara (Original Motion Picture Soundtrack)', {collectionId: 33, releaseDate: '2010-04-01T00:00:00Z'})]);
+  ck(r.albums.length === 1 && r.albums[0].id === 33, 'a bracketed Telugu name means Telugu only: the Tamil Paiyaa albums are dropped'); }
+{ const c = S.context(D, film('Singam (Yamudu)', '2010')); ck(c.dubbed && c.local[0] === 'Yamudu' && c.title === 'Singam', 'the name in brackets is the Telugu name, the rest is the title'); }
+{ const f = dub('Theri', '2016', ['Policeodu']);
+  ck(!accepts(f, [alb('Theri (Original Motion Picture Soundtrack)', {primaryGenreName: 'Tamil', releaseDate: '2016-01-01T00:00:00Z'})]), 'Theri: the Tamil album does not play');
+  ck(!accepts(f, [alb('Theri (Original Motion Picture Soundtrack)', {primaryGenreName: 'Soundtrack', releaseDate: '2016-01-01T00:00:00Z'})]), 'Theri: nor an unlabelled album under the Tamil title');
+  ck(accepts(f, [alb('Policeodu (Original Motion Picture Soundtrack)', {primaryGenreName: 'Soundtrack', releaseDate: '2016-04-01T00:00:00Z'})]), 'Theri: the album under its Telugu name plays');
+  ck(accepts(f, [alb('Theri (Telugu)', {releaseDate: '2016-01-01T00:00:00Z'})]), 'Theri: a release labelled Telugu plays');
+  ck(!accepts(f, [alb('Policeodu (Original Motion Picture Soundtrack)', {primaryGenreName: 'Tamil', releaseDate: '2016-04-01T00:00:00Z'})]), 'Theri: a Tamil-labelled album never plays, whatever its name');
+  const t = S.terms(S.context(D, f)); ck(t[0] === 'Theri' && t.includes('Policeodu'), 'the Telugu name is one of the search words'); }
+ck(accepts(film('Kaithi', '2019', [0], ['Khaidi']), [alb('Kaithi (Original Motion Picture Soundtrack)', {primaryGenreName: 'Tamil', releaseDate: '2019-10-01T00:00:00Z'})]), 'a film with no Telugu name listed keeps the old behaviour (Tamil as last resort)');
+
 console.log(fails ? 'FAILURES ' + fails : 'SONGS OK'); process.exit(fails ? 1 : 0);
