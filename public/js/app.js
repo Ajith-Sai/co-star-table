@@ -163,7 +163,7 @@ function voteHTML(V, seat) {
   if (local) btns = `<button type="button" class="btn primary" data-act="decide-y">Table says accept</button><button type="button" class="btn" data-act="decide-n">Table says reject</button>`;
   else if (seat >= 0 && !vt.v[seat]) btns = `<button type="button" class="btn primary" data-act="vote-y">Accept the play</button><button type="button" class="btn" data-act="vote-n">Reject the play</button><span class="muted">Closes in${countdownHTML(V)}</span>`;
   else btns = `<p class="muted">${seat >= 0 ? 'Vote cast. ' : ''}Waiting for the others…${countdownHTML(V)}</p>`;
-  return roomHTML(`${tableHTML(V)}<div class="panel" role="status"><h2 style="font-size:24px">${title}</h2><p class="lead" style="margin:0 0 10px">Ties go to the film data. If you challenge and lose by a clear majority, you draw 1.</p><p style="margin:0 0 10px"><b>${esc(who.name)}</b> played <b>${nm(cl.c)}</b> on <b>${nm(V.f)}</b>.</p>${data}${webHTML(V)}${chips}<div class="actions">${btns}</div></div>`, V, local ? -1 : seat);
+  return roomHTML(`${tableHTML(V)}<div class="panel" role="status"><h2 style="font-size:24px">${title}</h2><p class="lead" style="margin:0 0 10px">Ties go to the film data. If you challenge and lose by a clear majority, you draw 1.</p><p style="margin:0 0 10px"><b>${esc(who.name)}</b> played <b>${nm(cl.c)}</b> on <b>${nm(V.f)}</b>.</p>${data}${webHTML(V)}${castHTML(V)}${chips}<div class="actions">${btns}</div></div>`, V, local ? -1 : seat);
 }
 function overHTML(V, seat) {
   const w = V.players[V.w >= 0 ? V.w : 0], rank = V.players.map((p, i) => ({p, i})).sort((a, b) => b.p.pts - a.p.pts);
