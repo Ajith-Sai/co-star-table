@@ -24,7 +24,7 @@ ck(accepts(film('Anniyan', '2005', [0], ['Aparichitudu']), [alb('Aparichitudu (O
 { const r = S.rank(S.context(D, film('Leo', '2023')), [trk('Naa Ready', 'Naa Ready (From "Leo") - Single', {primaryGenreName: 'Tamil', releaseDate: '2023-06-01T00:00:00Z'}), trk('Leo Das Entry', 'Leo Das Entry - Single')]);
   ck(r.albums.length === 0 && r.singles.length === 1 && r.singles[0].track.trackName === 'Naa Ready', 'a single named for the film counts, a song that merely has the word does not'); }
 { const r = S.rank(S.context(D, film('Devara', '2024')), [alb('Devara Part 1 (Telugu)', {collectionId: 11}), alb('Devara Part 1 (Tamil)', {collectionId: 12, primaryGenreName: 'Tamil'}), alb('Devara Part 1', {collectionId: 13, primaryGenreName: 'Telugu', artistName: 'Anirudh Ravichander'})]);
-  ck(r.albums.length === 3 && r.albums[0].id !== 12, 'Telugu album comes before the Tamil one'); }
+  ck(r.albums.length >= 2 && r.albums[0].id !== 12 && r.albums[0].tier === 2, 'a Telugu album comes before the Tamil one (a bare Tamil dub is dropped)'); }
 { const r = S.rank(S.context(D, film('Pushpa', '2021')), [alb('Pushpa (Original Motion Picture Soundtrack)', {collectionId: 21, artistName: 'Devi Sri Prasad', releaseDate: '2021-12-01T00:00:00Z'}), alb('Pushpa (Original Motion Picture Soundtrack)', {collectionId: 22, artistName: 'Someone Else', releaseDate: '1999-01-01T00:00:00Z', primaryGenreName: 'Telugu'})]);
   ck(r.albums[0].id === 21, 'music director and year pick between two albums of the same name'); }
 { const t = S.playable([trk('Pushpa Theme BGM', 'A', {trackNumber: 1}), trk('Srivalli', 'A', {trackNumber: 2}), trk('Silent', 'A', {trackNumber: 3, previewUrl: ''}), trk('Oo Antava', 'A', {trackNumber: 4}), {wrapperType: 'collection', collectionName: 'A'}]);
@@ -47,4 +47,13 @@ ck(accepts(film('Anniyan', '2005', [0], ['Aparichitudu']), [alb('Aparichitudu (O
   ck(S.topTier(r) === 0 && S.sources(r)[0].type === 'album', 'a Tamil original is still used when nothing else exists, and flagged as another language'); }
 { const r = S.rank(S.context(D, film('Thandel', '2025')), [alb('Thandel (Original Motion Picture Soundtrack)', {primaryGenreName: 'Soundtrack', releaseDate: '2025-01-01T00:00:00Z'})]);
   ck(S.topTier(r) === 1, 'an unlabelled soundtrack is accepted without asking again'); }
+/* Mirai on Apple: unrelated music with the same name, and the real Telugu singles */
+{ const f = film('Mirai', '2025', []), r = S.rank(S.context(D, f), [
+    alb('Mirai - Single', {artistName: 'Bibas Music', primaryGenreName: 'Pop', releaseDate: '2024-03-07T00:00:00Z'}),
+    alb('MIRAI - EP', {artistName: 'ME:I', primaryGenreName: 'J-Pop', releaseDate: '2024-04-15T00:00:00Z'}),
+    alb('Mirai (Original Motion Picture Soundtrack)', {artistName: 'Masakatsu Takagi', primaryGenreName: 'Soundtrack', releaseDate: '2020-01-31T00:00:00Z'}),
+    trk('Vibe Undi', 'Vibe Undi (From "Mirai") [Telugu] - Single', {primaryGenreName: 'Soundtrack', releaseDate: '2025-07-26T00:00:00Z'})]);
+  ck(r.albums.length === 0 && r.singles.length === 1 && r.singles[0].tier === 2, 'Mirai: pop single, J-Pop EP and the anime score are out, the Telugu single is in (' + r.albums.length + ' albums, ' + r.singles.length + ' singles)'); }
+{ const r = S.rank(S.context(D, film('Thandel', '2025', [])), [alb('Thandel (Original Motion Picture Soundtrack)', {primaryGenreName: 'Soundtrack', artistName: 'Devi Sri Prasad'})]);
+  ck(r.albums.length === 1, 'an unlabelled soundtrack from the right year is kept'); }
 console.log(fails ? 'FAILURES ' + fails : 'SONGS OK'); process.exit(fails ? 1 : 0);

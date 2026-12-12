@@ -65,7 +65,14 @@ function judge(ctx, c) {
   if (/\b(bollywood|hindi)\b/.test(genre)) s -= 6;
   const y = +String(c.releaseDate || '').slice(0, 4), fy = +ctx.y;
   if (y && fy) { const d = Math.abs(y - fy); s += d <= 1 ? 2 : d === 2 ? 1 : d > 3 ? -3 : 0; }
-  if (ctx.md && clean(c.artistName || '').includes(ctx.md)) s += 2;
+  const mdHit = !!(ctx.md && clean(c.artistName || '').includes(ctx.md));
+  if (mdHit) s += 2;
+  /* Without a Telugu label or the music director, a look-alike must at least be from the right years and look like a film soundtrack:
+     "Mirai - Single" by a pop artist and a Japanese anime score are not the Telugu film Mirai. */
+  if (tier < 2 && !mdHit) {
+    if (y && fy && Math.abs(y - fy) > 3) return null;
+    if (best.kind === 'album' && !/ (soundtrack|ost|score|from) /.test(name) && !/soundtrack/.test(genre)) return null;
+  }
   const need = ctx.short ? 3 : 1;          // a very short title ("Dil") needs more than the title to go on
   return s >= need ? {s, kind: best.kind, tier} : null;
 }
