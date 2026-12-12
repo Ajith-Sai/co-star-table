@@ -56,4 +56,11 @@ ck(accepts(film('Anniyan', '2005', [0], ['Aparichitudu']), [alb('Aparichitudu (O
   ck(r.albums.length === 0 && r.singles.length === 1 && r.singles[0].tier === 2, 'Mirai: pop single, J-Pop EP and the anime score are out, the Telugu single is in (' + r.albums.length + ' albums, ' + r.singles.length + ' singles)'); }
 { const r = S.rank(S.context(D, film('Thandel', '2025', [])), [alb('Thandel (Original Motion Picture Soundtrack)', {primaryGenreName: 'Soundtrack', artistName: 'Devi Sri Prasad'})]);
   ck(r.albums.length === 1, 'an unlabelled soundtrack from the right year is kept'); }
+/* Apple spells it Aarya, Baahubali: spelling differences between the deck and the catalogue */
+ck(accepts(film('Arya', '2004'), [alb('Aarya (Original Motion Picture Soundtrack)', {releaseDate: '2004-01-01T00:00:00Z'})]), 'Arya is Aarya');
+ck(!accepts(film('Arya', '2004'), [alb('Aarya - 2 (Original Motion Picture Soundtrack)', {releaseDate: '2009-11-01T00:00:00Z'})]), 'but Arya is not Aarya - 2');
+ck(accepts(film('Arya 2', '2009'), [alb('Aarya - 2 (Original Motion Picture Soundtrack)', {releaseDate: '2009-11-01T00:00:00Z'})]), 'and Arya 2 is');
+ck(accepts(film('Bahubali: The Beginning', '2015'), [alb('Baahubali - The Beginning (Original Motion Picture Soundtrack)', {releaseDate: '2015-06-01T00:00:00Z'})]), 'Bahubali is Baahubali');
+{ const r = S.rank(S.context(D, film('Arya', '2004')), [alb('Aarya (Original Motion Picture Soundtrack)', {collectionId: 1, primaryGenreName: 'Malayalam', releaseDate: '2004-04-16T00:00:00Z'}), alb('Aarya (Original Motion Picture Soundtrack)', {collectionId: 2, primaryGenreName: 'Telugu', releaseDate: '2004-01-01T00:00:00Z'})]);
+  ck(r.albums[0].id === 2, 'the Telugu Aarya, not the Malayalam dub'); }
 console.log(fails ? 'FAILURES ' + fails : 'SONGS OK'); process.exit(fails ? 1 : 0);

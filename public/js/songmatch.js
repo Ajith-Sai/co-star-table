@@ -6,14 +6,17 @@
 'use strict';
 const fold = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const clean = s => fold(s).replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').map(w => ({ii: '2', iii: '3', iv: '4'}[w] || w)).join(' ');
+/* Romanised Telugu is spelled every which way ("Arya", "Aarya"; "Bahubali", "Baahubali"): doubled letters collapse, th is t, w is v. */
+const fuzz = w => w.replace(/(.)\1+/g, '$1').replace(/([bcdgjkpt])h/g, '$1').replace(/w/g, 'v');
 /* words that may sit around the title in an album name without making it another film */
-const DECOR = new Set(('original motion picture soundtrack score ost from the film movie music songs song jukebox single ep album deluxe edition version ' +
-  'telugu tamil hindi kannada malayalam dubbed bgm background official audio complete full vol volume theme').split(' '));
+const DECOR_WORDS = ('original motion picture soundtrack score ost from the film movie music songs song jukebox single ep album deluxe edition version ' +
+  'telugu tamil hindi kannada malayalam dubbed bgm background official audio complete full vol volume theme').split(' ');
+const DECOR = new Set(DECOR_WORDS.map(fuzz));
 const NOISE = /\b(bgm|theme|instrumental|karaoke|score|background|jukebox|mashup|remix|lofi|lo fi|reprise|trailer|dialogue|promo)\b/;
 
 /* every way the film's title may be written on Apple Music, as lists of words */
 function forms(f) {
-  const out = [], add = (t, base) => { const c = clean(t); if (c && c.replace(/ /g, '').length >= 2 && !out.some(o => o.key === c.replace(/ /g, ''))) out.push({key: c.replace(/ /g, ''), words: c.split(' '), base}); };
+  const out = [], add = (t, base) => { const c = clean(t), key = c.split(' ').map(fuzz).join(''); if (c && key.length >= 2 && !out.some(o => o.key === key)) out.push({key, words: c.split(' '), base}); };
   add(f.t, 3);
   for (const a of f.alt || []) add(a, 3);
   [f.t, ...(f.alt || [])].forEach(t => {
@@ -39,9 +42,9 @@ function leftover(rest, own) {
 }
 /* Judge one collection (album or single). Returns {s, kind} or null. */
 function judge(ctx, c) {
-  const words = clean(c.collectionName || c.collectionCensoredName || '').split(' ').filter(Boolean);
-  if (!words.length) return null;
-  const own = ctx.own;
+  const plain = clean(c.collectionName || c.collectionCensoredName || '').split(' ').filter(Boolean);
+  if (!plain.length) return null;
+  const words = plain.map(fuzz), own = ctx.own;
   let best = null;
   for (const form of ctx.forms) {
     const at = locate(words, form.key); if (!at) continue;
@@ -57,7 +60,7 @@ function judge(ctx, c) {
   }
   if (!best) return null;
   let s = best.s;
-  const name = ' ' + words.join(' ') + ' ', genre = clean(c.primaryGenreName || '');
+  const name = ' ' + plain.join(' ') + ' ', genre = clean(c.primaryGenreName || '');
   if (/ (soundtrack|ost|score) /.test(name)) s += 2;
   /* the language it is released in: Telugu first, then unlabelled, then another language (kept as a last resort) */
   const other = / (tamil|hindi|kannada|malayalam) /.test(name) || /\b(tamil|kannada|malayalam|bollywood|hindi)\b/.test(genre);
@@ -80,7 +83,7 @@ function judge(ctx, c) {
 /* What the matcher needs to know about a film. people and films come from Engine.D. */
 function context(D, f) {
   const fs = forms(f), md = (f.m || []).map(i => D.people[i]).find(p => p && p.role === 'M');
-  const own = new Set(); [f.t, ...(f.alt || [])].forEach(t => clean(t).split(' ').forEach(w => own.add(w)));
+  const own = new Set(); [f.t, ...(f.alt || [])].forEach(t => clean(t).split(' ').forEach(w => own.add(fuzz(w))));
   return {forms: fs, own, y: f.y, md: md ? clean(md.name) : '', mdName: md ? md.name : '', short: fs.length ? fs[0].key.length <= 4 : false, title: f.t};
 }
 /* the search words, best first: the title, then the title with the music director, then other spellings */
@@ -142,6 +145,6 @@ function hookStart(ch, rate, clip) {
   return Math.max(0, bestI * 0.25 - 0.25);           // a hair early, so the first beat is not clipped
 }
 
-const api = {clean, forms, locate, judge, context, terms, rank, sources, topTier, playable, hookStart, NOISE};
+const api = {clean, fuzz, forms, locate, judge, context, terms, rank, sources, topTier, playable, hookStart, NOISE};
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.SongMatch = api;
 })(typeof self !== 'undefined' ? self : this);
