@@ -16,10 +16,14 @@ function prefixDist(q, t) {
   }
   return best;
 }
+/* "O.M" and "D.J." are typed as one word: single letters that follow each other are joined ("o m operation mole" -> "om operation mole"). */
+const initials = t => clean(t).split(' ').reduce((a, w) => { if (w.length === 1 && a.length && a[a.length - 1].one) a[a.length - 1].w += w; else a.push({w, one: w.length === 1}); return a; }, []).map(x => x.w).join(' ');
 const D = Engine.D;
 function index() {
   D.people.forEach(p => { p.ck = clean(p.name); p.sk = squeeze(p.name); p.skw = p.sk.split(' '); p.lk = loose(p.sk); });
-  D.films.forEach(f => { f.ck = clean(f.t); f.sk = squeeze(f.t); f.skw = f.sk.split(' '); f.lk = loose(f.sk); f.ak = (f.alt || []).map(a => ({ck: clean(a), sk: squeeze(a), lk: loose(squeeze(a))})); });   // alt = other titles of the same film
+  D.films.forEach(f => { f.ck = clean(f.t); f.sk = squeeze(f.t); f.skw = f.sk.split(' '); f.lk = loose(f.sk); f.ak = (f.alt || []).map(a => ({ck: clean(a), sk: squeeze(a), lk: loose(squeeze(a))}));   // alt = other titles of the same film
+    const dotless = initials(f.t); if (dotless !== f.ck) f.ak.push({ck: dotless, sk: squeeze(dotless), lk: loose(squeeze(dotless))});   // "O.M: Operation Mole" is also typed "om operation mole"
+  });
 }
 function scoreFilm(qc, qs, qt, ck, sk, skw, ql, lk) {
   if (ck === qc) return 1000;

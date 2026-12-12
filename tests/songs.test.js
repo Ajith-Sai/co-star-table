@@ -78,6 +78,9 @@ ck(accepts(film('Paiyaa (Awara)', '2010'), [alb('Awara (Original Motion Picture 
   const t = S.terms(S.context(D, f)); ck(t[0] === 'Theri' && t.includes('Policeodu'), 'the Telugu name is one of the search words'); }
 ck(!accepts(dub('Kaithi', '2019', ['Khaidi']), [alb('Khaidi (Original Motion Picture Soundtrack) - EP', {releaseDate: '1983-01-01T00:00:00Z', artistName: 'S. P. Balasubrahmanyam & S. Janaki'})]), 'Kaithi: the 1983 Telugu Khaidi is another film');
 ck(accepts(dub('Kaithi', '2019', ['Khaidi']), [alb('Khaidi (Original Motion Picture Soundtrack) - EP', {releaseDate: '2019-10-25T00:00:00Z'})]), 'Kaithi: a Khaidi album from the same year is');
+{ const f = dub('Dasavathaaram', '2008', ['Dasavatharam']);
+  ck(!accepts(f, [alb('Dasavatharam (Original Motion Picture Soundtrack)', {primaryGenreName: 'Soundtrack', releaseDate: '2008-06-01T00:00:00Z'})]), 'same title in both languages: an unlabelled album is not taken for the Telugu one');
+  ck(accepts(f, [alb('Dasavatharam (Telugu)', {releaseDate: '2008-06-01T00:00:00Z'})]), 'but the one labelled Telugu is'); }
 ck(accepts(film('Kaithi', '2019', [0], ['Khaidi']), [alb('Kaithi (Original Motion Picture Soundtrack)', {primaryGenreName: 'Tamil', releaseDate: '2019-10-01T00:00:00Z'})]), 'a film with no Telugu name listed keeps the old behaviour (Tamil as last resort)');
 
 console.log(fails ? 'FAILURES ' + fails : 'SONGS OK'); process.exit(fails ? 1 : 0);

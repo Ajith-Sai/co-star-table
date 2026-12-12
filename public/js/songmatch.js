@@ -23,7 +23,7 @@ function forms(f) {
   const tel = new Set((f.tel || []).map(clean));                                  // the Telugu release names of a dubbed film
   const out = [], add = (t, base, local) => {
     const c = clean(t), key = c.split(' ').map(fuzz).join(''), at = out.find(o => o.key === key);
-    if (at) { if (local) at.local = true; return; }
+    if (at) return;                                                                 // the same name written the same way: the first one stands (a Telugu name equal to the Tamil title does not make the Tamil album Telugu)
     if (c && key.length >= 2) out.push({key, words: c.split(' '), base, local: !!local});
   };
   add(f.t, 3);
