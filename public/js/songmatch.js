@@ -84,6 +84,7 @@ function judge(ctx, c) {
   if (y && fy) { const d = Math.abs(y - fy); s += d <= 1 ? 2 : d === 2 ? 1 : d > 3 ? -3 : 0; }
   const mdHit = !!(ctx.md && clean(c.artistName || '').includes(ctx.md));
   if (mdHit) s += 2;
+  if (ctx.dubbed && y && fy && Math.abs(y - fy) > 3 && !mdHit) return null;          // a dubbed film's Telugu album came out with it: the 1983 "Khaidi" is not Kaithi
   /* Without a Telugu label or the music director, a look-alike must at least be from the right years and look like a film soundtrack:
      "Mirai - Single" by a pop artist and a Japanese anime score are not the Telugu film Mirai. */
   if (tier < 2 && !mdHit) {
