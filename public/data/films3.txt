@@ -14,11 +14,11 @@ Vettai|2012|4h4l3n31
 Yamudiki Mogudu|2012|140y1c13180l090p
 Yeto Vellipoyindhi Manasu|2012|1n1r0d
 Yuganiki Okka Premikudu|2012|3k0119
-7 Aum Arivu|2011|4b2n45
+7 Aum Arivu|2011|4b2n45|7th Sense|7th Sense
 8aam number veedu|2011|010u
 Aadukalam|2011|4d3z
 Aayiram Vilakku|2011|3u19
-Avan Ivan|2011|4g3n
+Avan Ivan|2011|4g3n|Vaadu Veedu|Vaadu Veedu
 Babloo|2011|0l001h
 Bbuddah... Hoga Terra Baap|2011|2w082112
 Bejawada|2011|254l010x1v
@@ -35,7 +35,7 @@ Hare Rama Hare Krishna|2011|000d
 It's My Love Story|2011|04103s0s
 Kaavalan|2011|494j
 Keratam|2011|1h3g
-Ko|2011|080145
+Ko|2011|080145|Rangam|Rangam
 Kudirithe Kappu Coffee|2011|2y090k
 Mambattiyan|2011|08010i
 Mankatha|2011|4a2o3n|Gambler|Gambler
@@ -108,7 +108,7 @@ Lady Tiger|2010|2t08
 Lahore|2010|431j0a
 Maa Nanna Chiranjeevi|2010|0e0b000k3k163p37
 Maa annaya bangaram|2010|3d16
-Manmadhan Ambu|2010|2l4h2o0c
+Manmadhan Ambu|2010|2l4h2o0c|Manmadhabanam|Manmadhabanam
 Mansara|2010|1x0k
 Mondi Mogullu Penki Pellalu|2010|0l00
 Moscowin Kaveri|2010|1r3i0i
@@ -187,7 +187,7 @@ Srisailam|2009|003120
 Target|2009|431h0p
 Thali Kadithe 90 Kotulu|2009|0l1h37
 Thoranai|2009|4g1o080b0y05
-Unnaipol Oruvan|2009|2l2n0h
+Unnaipol Oruvan|2009|2l2n0h|Eenadu|Eenadu
 Vaade Kavali|2009|0b1x0l3q1h1c
 Vaamanan|2009|2j3i3n
 Vettaikaaran|2009|491i0y20
@@ -252,7 +252,7 @@ Subham|2008|001h31
 Sundarakanda|2008|14011b
 Thotta|2008|3f2j
 Tinnama Padukunnama Tellarinda!|2008|0b161b2x
-Vaaranam Aayiram|2008|4b3l45
+Vaaranam Aayiram|2008|4b3l45|Suriya S/O Krishnan|Suriya S/O Krishnan
 Vaazhthugal|2008|4h3n
 Vambu Sandai|2008|3u3m
 Veetho Vastha|2008|0019
@@ -355,7 +355,7 @@ Tirupathi|2006|4a2j
 Vallavan|2006|2t3n
 Varalaaru|2006|4a4j39
 Veedhi|2006|2m000k
-Vettaiyaadu Vilaiyaadu|2006|2l083d45
+Vettaiyaadu Vilaiyaadu|2006|2l083d45|Raghavan|Raghavan
 Vijay IPS|2006|2a1x0k16021b
 123 from Amalapuram|2005|1x183q
 786|2005|0l00
@@ -404,7 +404,7 @@ Poramboku|2005|002r05
 Prayatnam|2005|0l1831
 Relax|2005|0b1a090k2100162h
 Sachien|2005|492p0c
-Sandakozhi|2005|4g3n
+Sandakozhi|2005|4g3n|Pandem Kodi|Pandem Kodi
 Sankharavam|2005|1000271623
 Sivakaasi|2005|494j08
 Sravanamasam|2005|0b1a1809000t3119010j0k1b0u1h03373q
@@ -522,7 +522,7 @@ Ottran|2003|3l10
 Parasuram|2002|201a00163t39
 Pellam Oorelithe|2003|0r0j00010b0905
 Piliste Palukutha|2003|0u0a0j1b0k033q
-Pithamagan|2003|4c4b0d3l
+Pithamagan|2003|4c4b0d3l|Sivaputrudu|Sivaputrudu
 Popcarn|2003|3l3n
 Pranam|2003|0k14
 Premayanamaha|2003|092x
@@ -771,7 +771,7 @@ Manmadhan|2004|4i3n
 Mantra|2007|2k29
 Maragadha Naanayam|2017|3o0001
 Markandeyan|2011|203s
-Massu Engira Masilamani|2015|2t3j003n0i
+Massu Engira Masilamani|2015|2t3j003n0i|Rakshasudu|Rakshasudu
 Mehbooba|2018|1k0y12
 Mithunam|2012|080009
 Mugavaree|2000|4a4i

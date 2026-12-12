@@ -64,7 +64,7 @@ Failure Boys|2025|0919
 Flashback|2025|4032
 Ghaati|2025|1i0e13
 HIT: The 3rd Case|2025|1n4e0z3j1q
-Idli Kadai|2025|4d3u473j
+Idli Kadai|2025|4d3u473j|Idli Kottu|Idli Kottu
 Jaat|2025|0e440i
 Jack|2025|151c08
 Jigel|2025|0l0t0y
@@ -219,7 +219,7 @@ Kisi Ka Bhai Kisi Ki Jaan|2023|3e0h0e0c
 Kolambi|2023|473i
 Kota Bommali PS|2023|0r1k
 Maa Oori Polimera 2|2023|3k4135
-Maamannan|2023|3r39
+Maamannan|2023|3r39|Nayakudu|Nayakudu
 Malli Pelli|2023|1x10041c
 Michael|2023|364f2y40
 Mohankrishnas Gang Leader|2023|192x
@@ -445,7 +445,7 @@ Gang Leader|2019|1n0s3v344r413x|Nani's Gang Leader
 Hippi|2019|151z430s
 Housefull 4|2019|3e2u
 Iddari Lokam Okate|2019|2h3i1q
-Kaappaan|2019|4b3j45
+Kaappaan|2019|4b3j45|Bandobast|Bandobast
 Kanne Kalaimane|2019|1m3n
 Kempe Gowda 2|2019|0b31
 Khamoshi|2019|321m
@@ -478,7 +478,7 @@ Sindhubaadh|2019|4f3n
 Sita|2019|1d2w0001091a03
 Super Deluxe|2019|4f1r133n
 Tenali Ramakrishna BA.BL|2019|360s4k1k0l0t1x
-Thambi|2019|4e3u4i
+Thambi|2019|4e3u4i|Donga|Donga
 Tholubommalata|2019|0s2j07
 Vantha Rajavathaan Varuven|2019|1319
 Voter|2019|15300t3s0i2j1b
@@ -553,7 +553,7 @@ Idi Maa Prema Katha|2017|3441
 Inkenti Nuvve Cheppu|2017|193q
 Jawaan|2017|21010i313k
 Jayadev|2017|090t1j3305
-Kaatru Veliyidai|2017|4e4n39
+Kaatru Veliyidai|2017|4e4n39|Cheliyaa|Cheliyaa
 Kalavaadiya Pozhuthugal|2017|32083u26
 Keshava|2017|0x150s34
 Kittu Unnadu Jagratha|2017|310l0s
@@ -579,7 +579,7 @@ Rocket Raja|2017|0l07
 Rogue|2017|0b2112
 Saranam Gacchami|2017|0t162x
 Shamantakamani|2017|09360507193q3k3p
-Singam 3|2017|4b1i2n1045
+Singam 3|2017|4b1i2n1045|Yamudu 3|Yamudu 3
 Smuggler|2017|0y19
 The Ghazi Attack|2017|2u3z06
 Theeran Adhigaram Ondru|2017|4e3g
@@ -601,7 +601,7 @@ Abhinetri|2016|1m323q
 Achamindri|2016|3i3j
 Amma Kanakku|2016|4l3j0d
 Appa|2016|3j0d
-Aranmanai 2|2016|2v2o4k
+Aranmanai 2|2016|2v2o4k|Kalavathi|Kalavathi
 Attack|2016|2g0e08
 Babu Bangaram|2016|0h2t2j0t001k0s152h0l
 Bangalore Naatkal|2016|2u1r08
@@ -625,7 +625,7 @@ Kaashmora|2016|4e2t
 Kadhalum Kadandhu Pogum|2016|4f3j
 Kalyana Vaibhogame|2016|3s1t
 Kaththi Sandai|2016|4g1m0e
-Kodi|2016|4d2o
+Kodi|2016|4d2o|Dharmayogi|Dharmayogi
 Kotigobba 2|2016|4708
 Krishna Gaadi Veera Prema Gaadha|2016|1n1k2j153k2h1x
 Lacchimdeviki O Lekkundi|2016|0x0a1615
@@ -664,7 +664,7 @@ Aa Okkadu|2015|0x0k0u0j05
 Aambala|2015|4g4k13
 Anaganaga Oka Chitram|2015|160y
 Anandam Malli Modalaindi|2015|3k16
-Anegan|2015|4d1t45
+Anegan|2015|4d1t45|Anekudu|Anekudu
 Baby|2015|2u3z0a
 Bandipotu|2015|090343140t
 Bhale Manchi Roju|2015|0t2h
@@ -692,7 +692,7 @@ Masss|2015|4b2t3j3n
 Mirchi Lanti Kurradu|2015|0z2h
 Naanum Rowdy Thaan|2015|4f2t4r
 Nannbenda|2015|2t0y45
-OK Kanmani|2015|47084n39
+OK Kanmani|2015|47084n39|OK Bangaram|OK Bangaram
 Ori Devudoy|2015|0b091c0p
 Ouija: Game Never Ends|2015|430y
 Paayum Puli|2015|4g1d3j1k
@@ -708,7 +708,7 @@ Singh Is Bliing|2015|3332
 Superstar Kidnap|2015|430s2g1n140t
 Surya vs. Surya|2015|093v0y0z
 Thanga Magan|2015|4d1r4r
-Thoongaa Vanam|2015|2l082o2j
+Thoongaa Vanam|2015|2l082o2j|Cheekati Rajyam|Cheekati Rajyam
 Tiger|2015|3609310i3v
 Tippu|2015|31180t05
 Top Rankers|2015|1a0v07
@@ -724,7 +724,7 @@ Aaha Kalyanam|2014|1n3l
 Action Jackson|2014|1f32
 Aggiravva|2014|001t
 Amara|2014|2j1t
-Anjaan|2014|4b1r1k3n
+Anjaan|2014|4b1r1k3n|Sikandar|Sikandar
 Appaavin Meesai|2014|473i
 Aranmanai|2014|4k01
 Basanti|2014|0y0905
@@ -749,7 +749,7 @@ Jump Jilani|2014|14010l0t3q0k0z1h1602
 Kaaviya Thalaivan|2014|2v39
 Kalavaram|2014|093u
 Karthikeya|2014|090z3v
-Kochadaiiyaan|2014|2b39
+Kochadaiiyaan|2014|2b39|Vikramasimha|Vikramasimha
 Kshatriya|2014|01160r
 Lakshmi Raave Maa Intiki|2014|0s1c3s3k0z
 Love Dot Com|2014|0k0u
@@ -763,7 +763,7 @@ Ninnindale|2014|0005
 Nuvve Naa Bangaram|2014|0919
 Pannaiyarum Padminiyum|2014|4f2c
 Poga|2014|1h0k
-Poojai|2014|4g2n3u3n
+Poojai|2014|4g2n3u3n|Pooja|Pooja
 Power|2014|0o4k00081j010t2j0i2o
 Prathighatana|2014|18000a
 Prathinidhi|2014|1a0t0116
@@ -797,7 +797,7 @@ DK Bose|2013|362j35
 Endrendrum Punnagai|2013|2o45
 Gola Gola|2013|3k29
 Haridas|2013|2c33
-Irandam Ulagam|2013|1i4r45
+Irandam Ulagam|2013|1i4r45|Varna|Varna
 Ishta Sakhi|2013|0x2000
 Jagan nirdoshi|2013|15000k3k1g20
 Kadal|2013|4n39
@@ -856,7 +856,7 @@ Jayahey|2012|1521
 Khiladi 786|2012|4j1j
 Ko Ko|2012|3f20
 Lovely|2012|070s3t
-Maattrraan|2012|4b1d45
+Maattrraan|2012|4b1d45|Brothers|Brothers
 Maximum|2012|2w0c
 Mr. 7|2012|0k1g
 Murattu Kaalai|2012|2c19
