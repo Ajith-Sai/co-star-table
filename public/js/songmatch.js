@@ -59,13 +59,15 @@ function judge(ctx, c) {
   let s = best.s;
   const name = ' ' + words.join(' ') + ' ', genre = clean(c.primaryGenreName || '');
   if (/ (soundtrack|ost|score) /.test(name)) s += 2;
-  if (/ telugu /.test(name)) s += 1; else if (/ (tamil|hindi|kannada|malayalam) /.test(name)) s -= 1;
-  if (/\btelugu\b/.test(genre)) s += 3; else if (/\b(tamil|kannada|malayalam)\b/.test(genre)) s += 1; else if (/\b(bollywood|hindi)\b/.test(genre)) s -= 6;
+  /* the language it is released in: Telugu first, then unlabelled, then another language (kept as a last resort) */
+  const other = / (tamil|hindi|kannada|malayalam) /.test(name) || /\b(tamil|kannada|malayalam|bollywood|hindi)\b/.test(genre);
+  const tier = / telugu /.test(name) || /\btelugu\b/.test(genre) ? 2 : other ? 0 : 1;
+  if (/\b(bollywood|hindi)\b/.test(genre)) s -= 6;
   const y = +String(c.releaseDate || '').slice(0, 4), fy = +ctx.y;
   if (y && fy) { const d = Math.abs(y - fy); s += d <= 1 ? 2 : d === 2 ? 1 : d > 3 ? -3 : 0; }
   if (ctx.md && clean(c.artistName || '').includes(ctx.md)) s += 2;
   const need = ctx.short ? 3 : 1;          // a very short title ("Dil") needs more than the title to go on
-  return s >= need ? {s, kind: best.kind} : null;
+  return s >= need ? {s, kind: best.kind, tier} : null;
 }
 
 /* What the matcher needs to know about a film. people and films come from Engine.D. */
@@ -82,25 +84,33 @@ function terms(ctx) {
   return t;
 }
 
-/* From a pile of search results: the albums that are the film (best first) and singles named for it. */
+/* From a pile of search results: the albums that are the film and singles named for it, each list best first (language, then score). */
 function rank(ctx, results) {
-  const albums = new Map(), singles = [];
+  const albums = new Map(), singles = [], byBest = (x, y) => y.tier - x.tier || y.s - x.s || x.order - y.order;
+  const put = (r, j, order) => { const a = albums.get(r.collectionId); if (!a || a.tier < j.tier || (a.tier === j.tier && a.s < j.s)) albums.set(r.collectionId, {id: r.collectionId, s: j.s, tier: j.tier, order, name: r.collectionName}); };
   results.forEach((r, order) => {
     if (!r) return;
     const j = judge(ctx, r); if (!j) return;
-    if (r.wrapperType === 'track' || r.kind === 'song') {
-      if (!r.previewUrl) { if (j.kind === 'album' && r.collectionId && !albums.has(r.collectionId)) albums.set(r.collectionId, {id: r.collectionId, s: j.s, order, name: r.collectionName}); return; }
-      if (j.kind === 'single') singles.push({s: j.s, order, track: r});
-      else if (r.collectionId) { const a = albums.get(r.collectionId); if (!a || a.s < j.s) albums.set(r.collectionId, {id: r.collectionId, s: j.s, order, name: r.collectionName}); }
-    } else if (r.collectionId && j.kind === 'album') {
-      const a = albums.get(r.collectionId); if (!a || a.s < j.s) albums.set(r.collectionId, {id: r.collectionId, s: j.s, order, name: r.collectionName});
-    }
+    const isTrack = r.wrapperType === 'track' || r.kind === 'song';
+    if (j.kind === 'single') { if (isTrack && r.previewUrl) singles.push({s: j.s, tier: j.tier, order, track: r}); }
+    else if (r.collectionId) put(r, j, order);
   });
-  return {
-    albums: [...albums.values()].sort((a, b) => b.s - a.s || a.order - b.order),
-    singles: singles.sort((a, b) => b.s - a.s || a.order - b.order).map(x => x.track)
-  };
+  return {albums: [...albums.values()].sort(byBest), singles: singles.sort(byBest)};
 }
+/* Where to get songs from, best first: the album, or the singles when they are in a better language than any album. */
+function sources(r) {
+  const a = r.albums[0], s = r.singles[0];
+  const tier = s && (!a || s.tier > a.tier) ? s.tier : null;
+  const singles = s ? r.singles.filter(x => x.tier === s.tier).map(x => x.track) : [];
+  const out = [];
+  if (tier !== null) out.push({type: 'singles', tracks: singles});
+  r.albums.slice(0, 2).forEach(x => out.push({type: 'album', id: x.id}));
+  if (tier === null && singles.length) out.push({type: 'singles', tracks: singles});
+  return out;
+}
+/* the best language tier on offer: 2 Telugu, 1 unlabelled, 0 another language, -1 nothing */
+function topTier(r) { return Math.max(-1, r.albums.length ? r.albums[0].tier : -1, r.singles.length ? r.singles[0].tier : -1); }
+
 /* the playable songs of one album, songs before score pieces, in track order */
 function playable(tracks) {
   const t = (tracks || []).filter(r => r && r.previewUrl && (r.wrapperType === 'track' || r.kind === 'song'));
@@ -125,6 +135,6 @@ function hookStart(ch, rate, clip) {
   return Math.max(0, bestI * 0.25 - 0.25);           // a hair early, so the first beat is not clipped
 }
 
-const api = {clean, forms, locate, judge, context, terms, rank, playable, hookStart, NOISE};
+const api = {clean, forms, locate, judge, context, terms, rank, sources, topTier, playable, hookStart, NOISE};
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.SongMatch = api;
 })(typeof self !== 'undefined' ? self : this);

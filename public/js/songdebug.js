@@ -9,7 +9,7 @@
     for (const [e, term] of [['album', q.get('term') || f.t], ['song', q.get('term') || f.t]]) {
       const u = new URL('https://itunes.apple.com/search'); u.searchParams.set('term', term); u.searchParams.set('country', q.get('c') || 'IN'); u.searchParams.set('media', 'music'); u.searchParams.set('entity', e); u.searchParams.set('limit', e === 'song' ? '40' : '25');
       const res = (await (await fetch(u)).json()).results || []; log('== ' + e + ' ' + term + ': ' + res.length);
-      res.forEach(r => { const j = SongMatch.judge(ctx, r); log((j ? '[' + j.kind + ' ' + j.s + '] ' : '[x] ') + (r.collectionName || '') + ' | ' + (r.trackName || '') + ' | ' + r.artistName + ' | ' + r.primaryGenreName + ' | ' + String(r.releaseDate).slice(0, 10)); });
+      res.forEach(r => { const j = SongMatch.judge(ctx, r); if (q.get('ok') && !j) return; log((j ? 't' + j.tier + ' ' : '') + ((j ? '[' + j.kind + ' ' + j.s + '] ' : '[x] ') + (r.collectionName || '') + ' | ' + (r.trackName || '') + ' | ' + r.artistName + ' | ' + r.primaryGenreName + ' | ' + String(r.releaseDate).slice(0, 10))); });
     }
     log('done'); return;
   }

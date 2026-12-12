@@ -22,7 +22,7 @@ ck(!accepts(film('Pushpa', '2021'), [alb('Pushpa 2 - The Rule (Telugu)')]), '"Pu
 ck(accepts(film('Singam II', '2013'), [alb('Singam 2 (Original Motion Picture Soundtrack)', {primaryGenreName: 'Tamil', releaseDate: '2013-01-01T00:00:00Z'})]), 'Roman numerals: Singam II is Singam 2');
 ck(accepts(film('Anniyan', '2005', [0], ['Aparichitudu']), [alb('Aparichitudu (Original Motion Picture Soundtrack)', {releaseDate: '2005-01-01T00:00:00Z'})]), 'a Telugu dubbed title finds its album');
 { const r = S.rank(S.context(D, film('Leo', '2023')), [trk('Naa Ready', 'Naa Ready (From "Leo") - Single', {primaryGenreName: 'Tamil', releaseDate: '2023-06-01T00:00:00Z'}), trk('Leo Das Entry', 'Leo Das Entry - Single')]);
-  ck(r.albums.length === 0 && r.singles.length === 1 && r.singles[0].trackName === 'Naa Ready', 'a single named for the film counts, a song that merely has the word does not'); }
+  ck(r.albums.length === 0 && r.singles.length === 1 && r.singles[0].track.trackName === 'Naa Ready', 'a single named for the film counts, a song that merely has the word does not'); }
 { const r = S.rank(S.context(D, film('Devara', '2024')), [alb('Devara Part 1 (Telugu)', {collectionId: 11}), alb('Devara Part 1 (Tamil)', {collectionId: 12, primaryGenreName: 'Tamil'}), alb('Devara Part 1', {collectionId: 13, primaryGenreName: 'Telugu', artistName: 'Anirudh Ravichander'})]);
   ck(r.albums.length === 3 && r.albums[0].id !== 12, 'Telugu album comes before the Tamil one'); }
 { const r = S.rank(S.context(D, film('Pushpa', '2021')), [alb('Pushpa (Original Motion Picture Soundtrack)', {collectionId: 21, artistName: 'Devi Sri Prasad', releaseDate: '2021-12-01T00:00:00Z'}), alb('Pushpa (Original Motion Picture Soundtrack)', {collectionId: 22, artistName: 'Someone Else', releaseDate: '1999-01-01T00:00:00Z', primaryGenreName: 'Telugu'})]);
@@ -34,4 +34,17 @@ ck(accepts(film('Anniyan', '2005', [0], ['Aparichitudu']), [alb('Aparichitudu (O
   const at = S.hookStart(ch, rate, 10); ck(at >= 8.5 && at <= 12, 'the clip starts where it gets loud, not at the intro (' + at + 's)'); }
 { const rate = 8000, ch = new Float32Array(rate * 30).fill(0.3); const at = S.hookStart(ch, rate, 10); ck(at >= 1.5 && at <= 20, 'an even song is not started at second zero (' + at + 's)'); }
 { const at = S.hookStart(new Float32Array(8000 * 8).fill(0.3), 8000, 10); ck(at === 0, 'a preview shorter than the clip starts at zero'); }
+/* Hari Hara Veera Mallu on Apple: Telugu only as singles, plus a full Kannada album. The Telugu singles must win. */
+{ const f = film('Hari Hara Veera Mallu', '2025'), ctx = S.context(D, f);
+  const r = S.rank(ctx, [alb('Hari Hara Veera Mallu (Kannada) [Original Motion Picture Soundtrack]', {collectionId: 5, primaryGenreName: 'Kannada', releaseDate: '2025-07-24T00:00:00Z'}),
+    trk('Taara Taara', 'Taara Taara (From "Hari Hara Veera Mallu") [Telugu] - Single', {primaryGenreName: 'Soundtrack', releaseDate: '2025-05-28T00:00:00Z'}),
+    trk('Taara Taara', 'Taara Taara (From "Hari Hara Veera Mallu") [Kannada] - Single', {primaryGenreName: 'Kannada', releaseDate: '2025-05-28T00:00:00Z', previewUrl: 'https://a/k.m4a'}),
+    trk('Taara Taara', 'Hari Hara Veera Mallu (Hindi) [Original Motion Picture Soundtrack]', {primaryGenreName: 'Bollywood', releaseDate: '2025-05-28T00:00:00Z'})]);
+  const src = S.sources(r);
+  ck(src[0].type === 'singles' && src[0].tracks.length === 1 && /Telugu/.test(src[0].tracks[0].collectionName), 'Telugu singles come before a Kannada album (' + JSON.stringify(src.map(x => x.type)) + ')');
+  ck(S.topTier(r) === 2, 'top language tier is Telugu'); }
+{ const r = S.rank(S.context(D, film('Kaithi', '2019')), [alb('Kaithi (Original Motion Picture Soundtrack)', {primaryGenreName: 'Tamil', releaseDate: '2019-01-01T00:00:00Z'})]);
+  ck(S.topTier(r) === 0 && S.sources(r)[0].type === 'album', 'a Tamil original is still used when nothing else exists, and flagged as another language'); }
+{ const r = S.rank(S.context(D, film('Thandel', '2025')), [alb('Thandel (Original Motion Picture Soundtrack)', {primaryGenreName: 'Soundtrack', releaseDate: '2025-01-01T00:00:00Z'})]);
+  ck(S.topTier(r) === 1, 'an unlabelled soundtrack is accepted without asking again'); }
 console.log(fails ? 'FAILURES ' + fails : 'SONGS OK'); process.exit(fails ? 1 : 0);

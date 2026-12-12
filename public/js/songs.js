@@ -40,24 +40,29 @@ async function ask(params, country, kind) {
 }
 const search = (term, entity, country) => ask({term, media: 'music', entity, limit: entity === 'song' ? '40' : '25'}, country);
 const shape = r => ({url: r.previewUrl, title: r.trackName || 'Song', album: r.collectionName || '', artist: r.artistName || '', art: (r.artworkUrl100 || '').replace(/^http:/, 'https:')});
-/* Songs of a film, best first. One round per storefront: what the title finds, then what the title plus its music director finds, then other spellings. */
+/* Songs of a film, best first. One round per storefront: what the title finds, then what the title plus its music director finds, then other spellings.
+   If all that turns up is another language's release (Kannada, Tamil, Hindi), ask once more with "telugu" before settling for it. */
 async function lookup(f) {
   if (cache.has(f.i)) return cache.get(f.i);
   const ctx = SongMatch.context(Engine.D, f), terms = SongMatch.terms(ctx);
-  let list = [], failed = false;
+  let list = [], failed = false, pool = [];
   const rounds = [['IN', [['album', terms[0]], ['song', terms[0]]]], ['IN', ctx.mdName ? [['album', terms[1]]] : []], ['IN', terms.slice(2, 4).map(t => ['album', t])], ['US', [['album', terms[0]], ['song', terms[0]]]]];
   for (const [country, qs] of rounds) {
     if (!qs.length) continue;
-    const got = await Promise.allSettled(qs.map(([e, t]) => search(t, e, country)));
+    let got = await Promise.allSettled(qs.map(([e, t]) => search(t, e, country)));
     if (got.every(g => g.status === 'rejected')) { failed = true; continue; }
-    const r = SongMatch.rank(ctx, got.flatMap(g => g.status === 'fulfilled' ? g.value : []));
-    for (const al of r.albums.slice(0, 2)) {
+    pool = pool.concat(got.flatMap(g => g.status === 'fulfilled' ? g.value : []));
+    let r = SongMatch.rank(ctx, pool);
+    if (SongMatch.topTier(r) === 0) {
+      try { pool = pool.concat(await search(terms[0] + ' telugu', 'song', country), await search(terms[0] + ' telugu', 'album', country)); r = SongMatch.rank(ctx, pool); } catch (e) { failed = true; }
+    }
+    for (const src of SongMatch.sources(r)) {
+      if (src.type === 'singles') { list = src.tracks.map(shape); break; }
       try {
-        const tracks = SongMatch.playable(await ask({id: al.id, entity: 'song', limit: '60'}, country, 'lookup'));
+        const tracks = SongMatch.playable(await ask({id: src.id, entity: 'song', limit: '60'}, country, 'lookup'));
         if (tracks.length) { list = tracks.map(shape); break; }
       } catch (e) { failed = true; }
     }
-    if (!list.length && r.singles.length) list = r.singles.map(shape);
     if (list.length) break;
   }
   if (!list.length && failed) return [];      /* network trouble: do not remember the miss */
