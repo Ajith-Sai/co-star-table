@@ -152,16 +152,22 @@ listFile('wiki-tamil.txt').forEach(l => { const [t, y, who] = l.split('|'); tami
 listFile('telugu-titles.txt').forEach(l => { const [t, y] = l.split('|'); tamilFilms.push({keys: titleKeys(t), y: +y, names: null}); });
 const byTamilKey = new Map(); tamilFilms.forEach(tf => tf.keys.forEach(k => { if (!byTamilKey.has(k)) byTamilKey.set(k, []); byTamilKey.get(k).push(tf); }));
 {
-  let dropped = 0; const keep = [];
+  const dropped = [], keep = [];
   for (const f of store) {
-    const keys = new Set([f.t, ...(f.alt || [])].flatMap(titleKeys));
-    // the same title and year (a year either side) and, for a film read from Wikipedia, the same people: two different films with one name stay apart
-    const tamil = [...keys].some(k => (byTamilKey.get(k) || []).some(tf => Math.abs(tf.y - f.y) <= 1 && (!tf.names || [...f.names].filter(n => tf.names.has(n)).length >= Math.min(2, f.names.size, tf.names.size))));
-    if (tamil) dropped++; else keep.push(f);
+    const keys = new Set([f.t, ...(f.alt || [])].flatMap(titleKeys)), mine = [...f.names].filter(n => roster.has(n));
+    // The same title (a year either side) is not enough for a film from Wikipedia: "Pokiri" (Telugu, 2006) and its Tamil remake "Pokkiri" (2007) share a title key, and the sources have
+    // already put the remake's cast into the Telugu film. So look at the people who are NOT Tamil cards: a film is the Tamil one only when most of them are in the
+    // Tamil article too ("Mersal": Samantha and Kajal both are). A film from the Telugu-name list is Tamil by definition and is matched on its exact title and year.
+    const telugu = mine.filter(n => !tamilPeople.includes(n)), hasTamilCard = mine.some(n => tamilPeople.includes(n) && 'HEVSKC'.includes(roster.get(n)));   // a Tamil actor in it (not just a composer, who often works on Telugu films)
+    const tamil = [...keys].some(k => (byTamilKey.get(k) || []).some(tf => Math.abs(tf.y - f.y) <= 1 && (tf.names
+      ? (sh => telugu.length === 0 || (sh >= 1 && (telugu.length <= 2 || sh >= 0.6 * telugu.length || (hasTamilCard && telugu.length <= 5))))(telugu.filter(n => tf.names.has(n)).length)
+      : tf.y === f.y)));                      // the Telugu-name list gives the exact title and year of a Tamil film
+    if (tamil) dropped.push(f); else keep.push(f);
   }
   store.length = 0; keep.forEach(f => store.push(f));
   tamilPeople.forEach(n => roster.delete(n));
-  console.log(`Telugu only: ${dropped} Tamil films and ${tamilPeople.length} Tamil cards taken out.`);
+  fs.writeFileSync(path.join(__dirname, 'tamil-dropped.txt'), '# Tamil films taken out of the deck by tools/trim-deck.js (for a look by eye): title|year|deck cards\n' + dropped.map(f => `${f.t}|${f.y}|${[...f.names].filter(n => roster.has(n) || tamilPeople.includes(n)).join(';')}`).sort().join('\n') + '\n');
+  console.log(`Telugu only: ${dropped.length} Tamil films and ${tamilPeople.length} Tamil cards taken out (the films are listed in tools/tamil-dropped.txt).`);
 }
 
 // 3. Keep films with two or more deck actors; drop cards with too few usable films

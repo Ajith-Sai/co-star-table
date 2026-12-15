@@ -1,0 +1,441 @@
+# Tamil films taken out of the deck by tools/trim-deck.js (for a look by eye): title|year|deck cards
+10 Endrathukulla|2015|Vikram;Samantha;Rahul Dev
+12B|2001|Simran;Jyothika;Harris Jayaraj
+13B|2009|Madhavan;Sampath Raj;Murali Sharma
+2.0|2018|Shankar;Rajinikanth;A. R. Rahman
+24|2016|Suriya;Samantha;Nithya Menen;Ajay;A. R. Rahman;Sudha
+3 (Moonu)|2012|Dhanush;Shruti Haasan;Rohini;Anirudh Ravichander
+60 Vayadu Maaniram|2018|Prakash Raj;Samuthirakani;Ilaiyaraaja
+7 Aum Arivu|2011|Suriya;Shruti Haasan;Harris Jayaraj
+96|2018|Vijay Sethupathi;Trisha
+Aadukalam|2011|Dhanush;Taapsee Pannu
+Aaha Kalyanam|2014|Nani;Simran
+Aalwar|2007|Ajith Kumar;Asin
+Aambala|2015|Vishal;Hansika Motwani;Ramya Krishna
+Aandan Adimai|2001|Sathyaraj;Ilaiyaraaja
+Aaranya Kaandam|2010|Sampath Raj;Yuvan Shankar Raja
+Aarumugam|2009|Ramya Krishna;Priyamani
+Aaru|2005|Suriya;Trisha;Ashish Vidyarthi;Jaya Prakash Reddy;Devi Sri Prasad
+Aarya|2007|Madhavan;Prakash Raj;Mani Sharma
+Aathi|2006|Vijay;Trisha;Prakash Raj
+Aayiram Vilakku|2011|Sathyaraj;Suman
+Action|2019|Vishal;Tamannaah;Sayaji Shinde
+Adhu|2004|Sneha;Yuvan Shankar Raja
+Aethiree|2004|Madhavan;Yuvan Shankar Raja
+Alaipayuthey|2000|Mani Ratnam;Madhavan;Jayasudha;A. R. Rahman
+Alaudin|2003|Prabhu Deva;Mani Sharma
+Alex Pandian|2013|Karthi;Anushka Shetty;Suman;Devi Sri Prasad
+All in All Azhagu Raja|2013|Karthi;Kajal Aggarwal;Kota Srinivasa Rao;Thaman S
+Amara|2014|Sampath Raj;Ashish Vidyarthi
+Amma Kanakku|2016|Amala Paul;Samuthirakani;Ilaiyaraaja
+Ananda Thandavam|2009|Tamannaah
+Ananthan Kaadu|2026|Sunil;Ajay
+Anbanavan Asaradhavan Adangadhavan|2017|Tamannaah;Shriya Saran;Yuvan Shankar Raja
+Anbe Sivam|2003|Kamal Haasan;Madhavan
+Andhagan|2024|Simran;Samuthirakani
+Anegan|2015|Dhanush;Ashish Vidyarthi;Harris Jayaraj
+Anjaan|2014|Suriya;Samantha;Murali Sharma;Yuvan Shankar Raja
+Anjala|2016|Karthi;Samuthirakani;Vijay Sethupathi
+Anjaneya|2003|Ajith Kumar;Jaya Prakash Reddy;Mani Sharma
+Annaatthe|2021|Rajinikanth;Nayanthara;Keerthy Suresh;Jagapathi Babu;Prakash Raj
+Annabelle Sethupathi|2021|Vijay Sethupathi;Taapsee Pannu;Jagapathi Babu;Rajendra Prasad;Vennela Kishore
+Annapoorani|2023|Nayanthara;Sathyaraj;Thaman S
+Anniyan|2005|Shankar;Vikram;Prakash Raj;Harris Jayaraj
+Appa|2016|Samuthirakani;Ilaiyaraaja
+April Maadhaathil|2002|Sneha;Yuvan Shankar Raja
+Arai Enn 305-il Kadavul|2008|Prakash Raj;Sampath Raj
+Aranmanai 2|2016|Siddharth;Trisha;Hansika Motwani
+Arasu|2003|Simran;Sudha;Mani Sharma
+Are You Ok Baby?|2023|Samuthirakani;Ilaiyaraaja
+Arrambam|2013|Ajith Kumar;Nayanthara;Taapsee Pannu;Rana Daggubati;Yuvan Shankar Raja;Murali Sharma
+Aruvam|2019|Siddharth;Thaman S
+Asal|2010|Ajith Kumar;Sampath Raj;Pradeep Rawat
+Asathal|2001|Sathyaraj;Ramya Krishna
+Avan Ivan|2011|Vishal;Yuvan Shankar Raja
+Ayalaan|2024|Rakul Preet Singh;Siddharth;A. R. Rahman
+Ayan|2009|Suriya;Tamannaah;Harris Jayaraj
+Ayogya|2019|Vishal;Thaman S
+Ayutha Ezhuthu (Yuva)|2004|Suriya;Madhavan;Siddharth;Trisha;Mani Ratnam;Karthi;A. R. Rahman;Sonu Sood
+Ayyanar|2010|Aadhi Pinisetty;Thaman S
+Ayya|2005|Nayanthara;Prakash Raj;Rohini
+Baana Kaathadi|2010|Samantha;Yuvan Shankar Raja
+Baba|2002|Rajinikanth;A. R. Rahman
+Bairavaa|2017|Vijay;Keerthy Suresh;Jagapathi Babu
+Bangalore Naatkal|2016|Rana Daggubati;Samantha;Prakash Raj
+Beast|2022|Anirudh Ravichander;Vijay;Pooja Hegde
+Bharathi|2000|Sayaji Shinde;Ilaiyaraaja
+Bhavani|2010|Brahmanandam;Kota Srinivasa Rao;Sneha;Sampath Raj
+Bheemaa|2008|Vikram;Trisha;Prakash Raj;Ashish Vidyarthi;Sampath Raj;Tanikella Bharani;Harris Jayaraj
+Bigil|2019|Vijay;Nayanthara;A. R. Rahman
+Billa 2|2012|Ajith Kumar;Yuvan Shankar Raja
+Billa|2007|Ajith Kumar;Nayanthara;Yuvan Shankar Raja
+Biriyani|2013|Karthi;Hansika Motwani;Sampath Raj;Yuvan Shankar Raja
+Bose|2004|Sneha;Yuvan Shankar Raja
+Boss Engira Baskaran|2010|Nayanthara;Yuvan Shankar Raja
+Boys|2003|Shankar;Siddharth;Thaman S;Genelia;A. R. Rahman
+Brother|2024|Rao Ramesh;Harris Jayaraj;Bhumika Chawla
+Captain Miller|2024|Dhanush;Sundeep Kishan
+Chakra|2021|Vishal;Yuvan Shankar Raja
+Chandramukhi|2005|Rajinikanth;Jyothika;Nayanthara
+Chandra|2013|Shriya Saran;Ramya Krishna
+Chekka Chivantha Vaanam|2018|Mani Ratnam;Vijay Sethupathi;Jyothika;Prakash Raj;Jayasudha;A. R. Rahman
+Chennai Kadhal|2006|Genelia;Brahmanandam
+Cobra|2022|Vikram;A. R. Rahman
+Coffee with Kadhal|2022|Srikanth;Yuvan Shankar Raja
+Connect|2022|Nayanthara;Sathyaraj
+Coolie|2025|Lokesh Kanagaraj;Rajinikanth;Nagarjuna;Shruti Haasan;Anirudh Ravichander;Sathyaraj;Pooja Hegde
+DC|2026|Lokesh Kanagaraj;Anirudh Ravichander
+Darbar|2020|Rajinikanth;Nayanthara;Anirudh Ravichander
+Dasavathaaram|2008|Kamal Haasan;Asin;Devi Sri Prasad
+David|2013|Vikram;Anirudh Ravichander
+Deiva Thirumagal|2011|Anushka Shetty;Vikram;Amala Paul
+Dev|2019|Karthi;Rakul Preet Singh;Prakash Raj;Ramya Krishna;Harris Jayaraj
+Dharma Durai|2016|Vijay Sethupathi;Tamannaah;Yuvan Shankar Raja
+Dheena|2001|Ajith Kumar;Yuvan Shankar Raja
+Dhill|2001|Vikram;Ashish Vidyarthi
+Don|2022|Samuthirakani;Anirudh Ravichander
+Dorothy|2026|Keerthy Suresh;Ilaiyaraaja
+Dude|2025|Rohini;Satya
+Dumm Dumm Dumm|2001|Madhavan;Jyothika
+Eeram|2009|Aadhi Pinisetty;Thaman S
+En Vazhi Thani Vazhi|2015|Ashish Vidyarthi;Sampath Raj
+Endrendrum Punnagai|2013|Trisha;Harris Jayaraj
+Enemy|2021|Vishal;Prakash Raj;Thaman S
+Engeyum Kadhal|2011|Hansika Motwani;Suman;Prabhu Deva;Prakash Raj;Harris Jayaraj
+Ennai Thalatta Varuvala|2003|Ajith Kumar;Sneha
+Ennavale|2001|Sneha;Madhavan
+Enthiran|2010|Shankar;Rajinikanth;A. R. Rahman
+Etharkkum Thunindhavan|2022|Suriya;Sathyaraj
+Ezhumalai|2002|Simran;Ashish Vidyarthi;Mani Sharma
+E|2006|Nayanthara;Ashish Vidyarthi
+G.D.N.|2026|Madhavan;Priyamani;Sathyaraj
+Garudan|2024|Samuthirakani;Yuvan Shankar Raja
+Gethu|2016|Sathyaraj;Harris Jayaraj;Pragathi
+Ghajini|2005|Suriya;Asin;Nayanthara;Pradeep Rawat;Harris Jayaraj
+Ghilli|2004|Vijay;Trisha;Prakash Raj;Ashish Vidyarthi;Tanikella Bharani;Brahmanandam
+Goa|2010|Sneha;Sampath Raj;Yuvan Shankar Raja
+Goli Soda 2|2018|Samuthirakani;Rohini
+Gulaebaghavali|2018|Prabhu Deva;Hansika Motwani
+Haridas|2013|Sneha;Pradeep Rawat
+Herova? Zerova?|2008|Vijay;Madhavan;Jyothika;Suriya;Harris Jayaraj
+Hey Ram|2000|Kamal Haasan;Ilaiyaraaja
+Idhu Enna Maayam|2015|Navdeep;Keerthy Suresh
+Idhu Kathirvelan Kadhal|2014|Nayanthara;Harris Jayaraj
+Idhu Namma Aalu|2016|Nayanthara;Satyam Rajesh
+Idli Kadai|2025|Dhanush;Sathyaraj;Nithya Menen;Samuthirakani
+Imaikkaa Nodigal|2018|Nayanthara;Vijay Sethupathi
+Indian 2|2024|Kamal Haasan;Siddharth;Rakul Preet Singh;Samuthirakani;Brahmanandam;Shankar;Anirudh Ravichander
+Inidhu Inidhu Kadhal Inidhu|2003|Simran;Devi Sri Prasad
+Iraivan|2023|Nayanthara;Yuvan Shankar Raja
+Iraivi|2016|Vijay Sethupathi;Kamalinee Mukherjee
+Irandam Ulagam|2013|Anushka Shetty;Anirudh Ravichander;Harris Jayaraj
+Iru Mugan (Inkokkadu)|2016|Vikram;Nayanthara;Nithya Menen;Harris Jayaraj
+Irumbu Thirai (Abhimanyudu)|2018|Vishal;Samantha;Suman;Yuvan Shankar Raja
+Ishtam|2012|Pragathi;Thaman S
+I|2015|Shankar;Vikram;A. R. Rahman
+Jackpot|2019|Jyothika;Samuthirakani
+Jailer 2|2026|Rajinikanth;Vijay Sethupathi;Ramya Krishna;Anirudh Ravichander
+Jailer|2023|Rajinikanth;Tamannaah;Sunil;Ramya Krishna;Anirudh Ravichander
+Jana Nayagan|2026|Vijay;Lokesh Kanagaraj;Shruti Haasan;Pooja Hegde;Prakash Raj;Priyamani;Anirudh Ravichander
+Jana|2004|Ajith Kumar;Sneha
+Jilla|2014|Vijay;Kajal Aggarwal;Sampath Raj
+Ji|2005|Ajith Kumar;Trisha
+Julie Ganapathi|2003|Ramya Krishna;Ilaiyaraaja
+June R|2006|Jyothika;Suriya
+Kaala|2018|Rajinikanth;Samuthirakani;Sayaji Shinde;Sampath Raj
+Kaantha|2025|Samuthirakani;Rana Daggubati
+Kaappaan|2019|Suriya;Samuthirakani;Harris Jayaraj
+Kaashmora|2016|Karthi;Nayanthara
+Kaathu Vaakula Rendu Kaadhal|2022|Vijay Sethupathi;Nayanthara;Samantha;Anirudh Ravichander
+Kaatru Veliyidai|2017|Karthi;Mani Ratnam;A. R. Rahman
+Kaavalan|2011|Vijay;Asin
+Kaaval|2015|Samuthirakani;Sneha
+Kaaviya Thalaivan|2014|Siddharth;A. R. Rahman
+Kadaikutty Singam|2018|Karthi;Sathyaraj;Suriya
+Kadal|2013|Mani Ratnam;A. R. Rahman
+Kadhal Sadugudu|2003|Vikram;Prakash Raj
+Kadhalagi|2010|Prakash Raj;Thaman S
+Kadhalikka Neramillai|2025|Nithya Menen;A. R. Rahman
+Kadhalum Kadandhu Pogum|2016|Vijay Sethupathi;Samuthirakani
+Kaithi|2019|Lokesh Kanagaraj;Karthi
+Kalavaadiya Pozhuthugal|2017|Prabhu Deva;Prakash Raj;Sathyaraj;Bhumika Chawla
+Kalavaram|2014|Tanikella Bharani;Sathyaraj
+Kalloori|2007|Tanikella Bharani;Tamannaah
+Kanchana 2|2015|Taapsee Pannu;Nithya Menen;Thaman S
+Kandukondain Kandukondain|2000|Ajith Kumar;A. R. Rahman
+Kangalal Kaidhu Sei|2004|Priyamani;A. R. Rahman
+Kanguva|2024|Suriya;Karthi;Devi Sri Prasad
+Kannamoochi Yenada|2007|Sathyaraj;Yuvan Shankar Raja
+Kannathil Muthamittal|2002|Mani Ratnam;Madhavan;Simran;Prakash Raj;A. R. Rahman
+Kanne Kalaimane|2019|Tamannaah;Yuvan Shankar Raja
+Kannukkul Nilavu|2000|Vijay;Ilaiyaraaja
+Kanthaswamy (Mallanna)|2009|Vikram;Shriya Saran;Ashish Vidyarthi;Devi Sri Prasad
+Karthik Dial Seytha Yenn|2020|Trisha;A. R. Rahman
+Karuppu|2026|Suriya;Trisha
+Kasi|2001|Vikram;Ilaiyaraaja
+Kathai Thiraikathai Vasanam Iyakkam|2014|Amala Paul;Prakash Raj;Taapsee Pannu;Thaman S;Vijay Sethupathi;Vishal
+Kaththi Sandai|2016|Vishal;Tamannaah;Jagapathi Babu
+Kaththi|2014|Vijay;Samantha;Anirudh Ravichander;Nani
+Kazhugu|2012|Thaman S;Yuvan Shankar Raja
+Kedi|2006|Ileana;Tamannaah;Yuvan Shankar Raja
+King|2002|Vikram;Sneha
+Kireedam|2007|Ajith Kumar;Trisha;Ajay
+Kochadaiiyaan|2014|Rajinikanth;A. R. Rahman
+Kodi|2016|Dhanush;Trisha
+Kolaiyuthir Kaalam|2019|Nayanthara;Bhumika Chawla
+Kolamavu Kokila|2018|Nayanthara;Anirudh Ravichander
+Kotigobba 2|2016|Nithya Menen;Prakash Raj
+Kovilpatti Veeralakshmi|2003|Simran;Sonu Sood
+Ko|2011|Prakash Raj;Kota Srinivasa Rao;Harris Jayaraj
+Kurumbu|2003|Ramya Krishna;Allari Naresh;Yuvan Shankar Raja
+Kuruvi|2008|Vijay;Trisha;Suman;Ashish Vidyarthi
+Kuttrapathirikai|2007|Ramya Krishna;Ilaiyaraaja
+Kutty Story|2021|Amala Paul;Vijay Sethupathi
+Kutty|2010|Dhanush;Shriya Saran;Devi Sri Prasad
+Laabam|2021|Vijay Sethupathi;Shruti Haasan;Jagapathi Babu
+Laadam|2009|Charmy Kaur;Kota Srinivasa Rao
+Lal Salaam|2024|Rajinikanth;A. R. Rahman
+Laththi|2022|Vishal;Yuvan Shankar Raja
+Lee|2007|Prakash Raj;Vijay Sethupathi
+Leo|2023|Vijay;Trisha;Lokesh Kanagaraj;Anirudh Ravichander;Kamal Haasan
+Lesa Lesa|2003|Trisha;Madhavan;Harris Jayaraj
+Lingaa|2014|Rajinikanth;Anushka Shetty;Jagapathi Babu;Brahmanandam;A. R. Rahman
+Love Today|2022|Sathyaraj;Yuvan Shankar Raja
+M. Kumaran Son of Mahalakshmi|2004|Asin;Prakash Raj
+MGR Magan|2021|Sathyaraj;Samuthirakani
+Maamanithan|2022|Vijay Sethupathi;Ilaiyaraaja;Yuvan Shankar Raja
+Maamannan|2023|Keerthy Suresh;A. R. Rahman
+Maan Karate|2014|Hansika Motwani;Anirudh Ravichander
+Maanagaram|2017|Lokesh Kanagaraj;Sundeep Kishan
+Maaran|2022|Dhanush;Samuthirakani
+Maari 2|2018|Dhanush;Sai Pallavi;Yuvan Shankar Raja
+Maari|2015|Dhanush;Kajal Aggarwal;Anirudh Ravichander
+Maasi|2012|Kota Srinivasa Rao;Pradeep Rawat;Telangana Shakuntala
+Maattrraan|2012|Suriya;Kajal Aggarwal;Harris Jayaraj
+Maayavi|2005|Suriya;Devi Sri Prasad;Jyothika
+Madhu|2006|Priyamani;Ashish Vidyarthi;Ilaiyaraaja
+Magalir Mattum|2017|Jyothika;Madhavan
+Magamuni|2019|Rohini;Thaman S
+Magizhchi|2010|Prakash Raj;Sampath Raj
+Mahaan|2022|Vikram;Simran
+Maja|2005|Vikram;Asin
+Malai Malai|2008|Prakash Raj;Mani Sharma
+Malaikottai|2007|Vishal;Priyamani;Ajay;Ashish Vidyarthi;Mani Sharma
+Mambattiyan|2011|Prakash Raj;Kota Srinivasa Rao;Thaman S
+Manadhai Thirudivittai|2001|Prabhu Deva;Yuvan Shankar Raja
+Manasellaam|2003|Trisha;Ilaiyaraaja
+Manithan|2016|Prakash Raj;Hansika Motwani
+Mankatha|2011|Ajith Kumar;Trisha;Yuvan Shankar Raja
+Manmadhan Ambu|2010|Kamal Haasan;Madhavan;Trisha;Devi Sri Prasad
+Manmadhan|2004|Jyothika;Yuvan Shankar Raja
+Mappillai|2011|Dhanush;Hansika Motwani;Ashish Vidyarthi;Mani Sharma
+Maragadha Naanayam|2017|Aadhi Pinisetty;Brahmanandam;Kota Srinivasa Rao
+Markandeyan|2011|Srihari;Pragathi
+Market Raja MBBS|2019|Rohini;Sayaji Shinde;Pradeep Rawat
+Maryan|2013|Dhanush;A. R. Rahman
+Massu Engira Masilamani|2015|Nayanthara;Samuthirakani;Brahmanandam;Yuvan Shankar Raja;Thaman S
+Master|2021|Vijay;Vijay Sethupathi;Lokesh Kanagaraj;Anirudh Ravichander
+Mathiya Chennai|2009|Prakash Raj;Ilaiyaraaja
+Mazhai|2005|Shriya Saran;Rahul Dev;Devi Sri Prasad
+Meagamann|2014|Hansika Motwani;Ashish Vidyarthi;Thaman S
+Mersal|2017|Vijay;Samantha;Kajal Aggarwal;Nithya Menen;Anirudh Ravichander;Sathyaraj;A. R. Rahman
+Minnale|2001|Madhavan;Harris Jayaraj
+Moonwalk|2026|A. R. Rahman;Prabhu Deva
+Mounam Pesiyadhe|2002|Suriya;Trisha;Yuvan Shankar Raja
+Mozhi|2007|Prakash Raj;Brahmanandam;Jyothika
+Mugavaree|2000|Ajith Kumar;Jyothika
+Murattu Kaalai|2012|Sneha;Suman
+NGK|2019|Suriya;Sai Pallavi;Rakul Preet Singh;Yuvan Shankar Raja
+Naachiyaar|2018|Jyothika;Ilaiyaraaja
+Naan Mahaan Alla (Naa Peru Shiva)|2010|Karthi;Kajal Aggarwal;Vijay Sethupathi;Yuvan Shankar Raja
+Naane Varuvean|2022|Dhanush;Yuvan Shankar Raja
+Nanban|2012|Ileana;Sathyaraj;Harris Jayaraj;Shankar;Vijay;Srikanth
+Nandalala|2010|Rohini;Ilaiyaraaja
+Nandha|2001|Suriya;Yuvan Shankar Raja
+Neethaane En Ponvasantham|2012|Samantha;Ilaiyaraaja
+Nerkonda Paarvai|2019|Ajith Kumar;Yuvan Shankar Raja
+Nimirndhu Nil|2014|Amala Paul;Samuthirakani
+Nota|2018|Vijay Deverakonda;Sathyaraj;Priyadarshi
+O Kadhal Kanmani|2010|Nithya Menen;Prakash Raj;Mani Ratnam;A. R. Rahman
+O.M: Operation Mole|2026|Dhanush;Sai Pallavi
+OK Kanmani|2015|Nithya Menen;Prakash Raj;Mani Ratnam;A. R. Rahman
+Osthe|2011|Sonu Sood;Thaman S
+Paarthale Paravasam|2001|Madhavan;Simran;Sneha;Kamal Haasan;A. R. Rahman
+Paava Kadhaigal|2020|Sai Pallavi;Prakash Raj;Simran;Anirudh Ravichander
+Paayum Puli|2015|Vishal;Kajal Aggarwal;Samuthirakani;Murali Sharma
+Pachaikili Muthucharam|2007|Jyothika;Harris Jayaraj
+Paiyaa (Awara)|2010|Karthi;Tamannaah;Yuvan Shankar Raja
+Pammal K. Sambandam|2002|Kamal Haasan;Simran;Sneha
+Panchatanthiram|2002|Kamal Haasan;Simran;Ramya Krishna
+Pannaiyarum Padminiyum|2014|Vijay Sethupathi;Sneha
+Paramasivan|2006|Ajith Kumar;Prakash Raj
+Partner|2023|Aadhi Pinisetty;Hansika Motwani
+Paruthiveeran|2007|Karthi;Priyamani;Sampath Raj;Yuvan Shankar Raja
+Pasanga 2|2015|Suriya;Amala Paul;Samuthirakani
+Pattas|2020|Dhanush;Sneha
+Pattathu Yaanai|2013|Vishal;Thaman S;Murali Sharma
+Peigal Jaakkirathai|2016|Naresh;Tarun Kumar
+Pen Singam|2010|Uday Kiran;Rohini
+Peranbu|2018|Samuthirakani;Yuvan Shankar Raja
+Perazhagan|2004|Suriya;Yuvan Shankar Raja;Jyothika
+Petta|2019|Rajinikanth;Trisha;Vijay Sethupathi;Simran;Anirudh Ravichander
+Pillaiyar Theru Kadaisi Veedu|2011|Prakash Raj;Chakri
+Pithamagan|2003|Vikram;Suriya;Ilaiyaraaja;Simran
+Poi|2006|Uday Kiran;Prakash Raj
+Ponniyin Selvan: II|2023|Vikram;Karthi;Trisha;Mani Ratnam;Prakash Raj;A. R. Rahman
+Ponniyin Selvan: I|2022|Vikram;Karthi;Trisha;Mani Ratnam;Prakash Raj;A. R. Rahman
+Poojai|2014|Vishal;Shruti Haasan;Sathyaraj;Yuvan Shankar Raja
+Poraali|2011|Allari Naresh;Samuthirakani
+Prince|2022|Sathyaraj;Thaman S
+Priyamanavale|2000|Vijay;Simran
+Psycho|2020|Nithya Menen;Ilaiyaraaja
+Pudhiya Geethai|2003|Vijay;Yuvan Shankar Raja
+Pudhukottaiyilirundhu Saravanan|2004|Dhanush;Yuvan Shankar Raja
+Puli|2015|Vijay;Shruti Haasan;Hansika Motwani;Devi Sri Prasad
+Punnagai Desam|2002|Tarun Kumar;Sneha
+Putham Pudhu Kaalai|2020|Shruti Haasan;Madhavan
+Raavanan|2010|Mani Ratnam;Vikram;Prakash Raj;Priyamani;A. R. Rahman
+Raayan|2024|Dhanush;Sundeep Kishan;A. R. Rahman;Prakash Raj
+Raja Rani|2013|Nayanthara;Sathyaraj
+Rajapattai|2011|Vikram;Pradeep Rawat;Yuvan Shankar Raja;Shriya Saran
+Ramachandra|2003|Sathyaraj;Ashish Vidyarthi
+Rathnam|2024|Vishal;Samuthirakani;Murali Sharma;Devi Sri Prasad
+Remo|2016|Keerthy Suresh;Anirudh Ravichander
+Rendu|2006|Madhavan;Anushka Shetty
+Retro|2025|Suriya;Pooja Hegde;Shriya Saran;Prakash Raj
+Revolver Rita|2025|Keerthy Suresh;Sunil
+Rocketry: The Nambi Effect|2022|Madhavan;Simran
+Rocky: The Revenge|2019|Brahmanandam;Sayaji Shinde
+Rowthiram|2011|Shriya Saran;Prakash Raj
+Saagasam|2016|Sonu Sood;Kota Srinivasa Rao;Thaman S
+Saamy Square|2018|Vikram;Keerthy Suresh;Kota Srinivasa Rao;Devi Sri Prasad
+Sabash Sariyana Potti|2011|Pragathi;Thaman S
+Sabdham|2025|Simran;Thaman S;Aadhi Pinisetty
+Sachein|2005|Vijay;Genelia;Devi Sri Prasad
+Sakalakala Vallavan|2015|Trisha;Thaman S
+Sandakozhi 2 (Pandem Kodi 2)|2018|Vishal;Keerthy Suresh;Yuvan Shankar Raja;Raghu Babu
+Sandakozhi|2005|Vishal;Yuvan Shankar Raja
+Sandamarutham|2015|Samuthirakani;Naresh
+Sardar 2|2026|Karthi;Yuvan Shankar Raja
+Sarkar|2018|Vijay;Keerthy Suresh;A. R. Rahman
+Saroja|2008|Prakash Raj;Sampath Raj;Kajal Aggarwal;Yuvan Shankar Raja;Srihari;Brahmanandam
+Sarvam|2009|Trisha;J. D. Chakravarthy;Yuvan Shankar Raja
+Sathya|2017|Brahmanandam;Ravi Varma
+Scene|2026|Suriya;Jyothika
+School|2025|Bhumika Chawla;Ilaiyaraaja
+Settai|2013|Hansika Motwani;Ali;Sayaji Shinde;Thaman S
+Shahjahan|2001|Vijay;Mani Sharma
+Si3|2017|Suriya;Anushka Shetty;Shruti Haasan;Harris Jayaraj
+Siddhu +2|2010|Pragathi;Thaman S
+Sigma|2026|Sundeep Kishan;Sampath Raj;Thaman S
+Silambattam|2008|Sneha;Yuvan Shankar Raja
+Sillunu Oru Kaadhal|2006|Suriya;A. R. Rahman;Jyothika;Bhumika Chawla;Sudha
+Sindhubaadh|2019|Vijay Sethupathi;Yuvan Shankar Raja
+Singam (Yamudu)|2010|Suriya;Anushka Shetty;Prakash Raj;Kajal Aggarwal;Devi Sri Prasad
+Singam 3|2017|Suriya;Anushka Shetty;Shruti Haasan;Sarath Babu;Harris Jayaraj
+Singam II|2013|Suriya;Anushka Shetty;Hansika Motwani;Mukesh Rishi;Devi Sri Prasad
+Siren|2024|Keerthy Suresh;Samuthirakani
+Siruthai|2011|Karthi;Tamannaah
+Sivaji|2007|Suman;Shriya Saran;Rajinikanth;A. R. Rahman;Shankar
+Sivakaasi|2005|Vijay;Asin;Prakash Raj
+Sketch|2018|Vikram;Tamannaah;Thaman S
+Star|2001|Jyothika;A. R. Rahman
+Sulthan|2021|Karthi;Rashmika Mandanna;Yuvan Shankar Raja
+Super Deluxe|2019|Vijay Sethupathi;Samantha;Ramya Krishna;Yuvan Shankar Raja
+Sura|2010|Vijay;Tamannaah;Mani Sharma
+Test|2025|Madhavan;Nayanthara;Siddharth
+Thaanaa Serndha Koottam|2018|Suriya;Keerthy Suresh;Ramya Krishna;Anirudh Ravichander
+Thaandavam|2012|Vikram;Anushka Shetty;Jagapathi Babu;Kota Srinivasa Rao;Sayaji Shinde
+Thadaiyara Thaakka|2012|Rakul Preet Singh;Thaman S
+Thalaivaa|2013|Vijay;Amala Paul;Sathyaraj
+Thalaivan Thalaivii|2025|Vijay Sethupathi;Nithya Menen
+Thalaivan|2014|Suman;Subbaraju;Kota Srinivasa Rao
+Thambi|2019|Karthi;Sathyaraj;Jyothika
+Thanga Magan|2015|Dhanush;Samantha;Anirudh Ravichander
+The Greatest of All Time|2024|Vijay;Prabhu Deva;Sneha;Trisha;Yuvan Shankar Raja
+Theeradha Vilaiyattu Pillai|2010|Vishal;Prakash Raj;Yuvan Shankar Raja;Sudha;Sneha
+Theeran Adhigaram Ondru|2017|Karthi;Rakul Preet Singh
+Thenali|2000|Kamal Haasan;A. R. Rahman;Jyothika
+Theri|2016|Vijay;Samantha
+Thillalangadi|2010|Tamannaah;Yuvan Shankar Raja;Thaman S
+Thillu Mullu|2013|Prakash Raj;Yuvan Shankar Raja
+Thimiru|2006|Vishal;Yuvan Shankar Raja
+Thiruchitrambalam|2022|Dhanush;Nithya Menen;Prakash Raj;Anirudh Ravichander
+Thirudan Police|2014|Vijay Sethupathi;Yuvan Shankar Raja
+Thirumalai|2003|Vijay;Jyothika
+Thirupaachi|2005|Vijay;Trisha;Kota Srinivasa Rao;Devi Sri Prasad;Mani Sharma
+Thiruvilaiyaadal Aarambam|2006|Dhanush;Shriya Saran;Prakash Raj
+Thodari|2016|Dhanush;Keerthy Suresh
+Thoongaa Vanam|2015|Kamal Haasan;Prakash Raj;Trisha;Sampath Raj
+Thoranai|2009|Vishal;Shriya Saran;Prakash Raj;Ali;Sayaji Shinde;Mani Sharma
+Thotta|2008|Priyamani;Sampath Raj
+Thotti Jaya|2005|Pradeep Rawat;Harris Jayaraj;Yuvan Shankar Raja
+Thug Life|2025|Kamal Haasan;Trisha;Mani Ratnam;A. R. Rahman
+Thulluvadho Ilamai|2002|Dhanush;Yuvan Shankar Raja
+Thunivu|2023|Ajith Kumar;Samuthirakani;Ajay
+Thuppakki|2012|Vijay;Kajal Aggarwal;Harris Jayaraj
+Traffic Ramasamy|2018|Rohini;Prakash Raj
+Train|2026|Vijay Sethupathi;Shruti Haasan
+Tughlaq Durbar|2021|Vijay Sethupathi;Sathyaraj
+Udanpirappe|2021|Samuthirakani;Jyothika
+Udhaya|2004|Vijay;Simran;A. R. Rahman
+Uliyin Osai|2008|Sarath Babu;Ilaiyaraaja
+Ullam Ketkumae|2005|Asin;Harris Jayaraj
+Ullam|2012|Priyamani;Yuvan Shankar Raja
+Unakkum Enakkum|2006|Trisha;Devi Sri Prasad
+Unnai Kodu Ennai Tharuven|2000|Ajith Kumar;Simran
+Unnai Ninaithu|2002|Suriya;Sneha
+Unnaipol Oruvan|2009|Kamal Haasan;Shruti Haasan;Venkatesh
+Uyirile Kalanthathu|2000|Suriya;Jyothika
+Vaa Vaathiyaar|2026|Karthi;Sathyaraj
+Vaalu|2015|Hansika Motwani;Brahmanandam;Thaman S
+Vaanam|2011|Anushka Shetty;Prakash Raj;Yuvan Shankar Raja;Brahmanandam;Prudhvi Raj
+Vaanchinathan|2001|Ramya Krishna;Prakash Raj
+Vaaranam Aayiram|2008|Suriya;Simran;Harris Jayaraj
+Vaathi|2023|Dhanush;Samuthirakani;Tanikella Bharani
+Vaazhthugal|2008|Madhavan;Yuvan Shankar Raja
+Vada Chennai|2018|Dhanush;Samuthirakani
+Vaigai Express|2017|Suman;Thaman S
+Valimai|2022|Ajith Kumar;Yuvan Shankar Raja
+Vallavan|2006|Nayanthara;Yuvan Shankar Raja
+Vambuchanda|2008|Sathyaraj;Uday Kiran
+Vanmam|2014|Vijay Sethupathi;Thaman S
+Vantha Rajavathaan Varuven|2019|Ramya Krishna;Suman
+Varalaaru|2006|Ajith Kumar;Asin;A. R. Rahman
+Varisu (Vaarasudu)|2023|Vijay;Rashmika Mandanna;Prakash Raj;Srikanth;Jayasudha;Suman;Vamsi Paidipally;Thaman S
+Varnam|2010|Sampath Raj;Vijay Sethupathi
+Vaseegara|2003|Vijay;Sneha
+Vasool Raja MBBS|2004|Kamal Haasan;Sneha;Prakash Raj
+Vasuvum Saravananum Onna Padichavanga|2015|Tamannaah;Sayaji Shinde
+Vedalam|2015|Ajith Kumar;Shruti Haasan;Anirudh Ravichander;Rahul Dev
+Vedi|2011|Vishal;Sayaji Shinde;Prabhu Deva;Devi Sri Prasad
+Veedevadu|2017|Srinivasa Reddy;Vennela Kishore;Thaman S
+Veera Dheera Sooran|2025|Vikram;Prudhvi Raj
+Veeram|2014|Ajith Kumar;Tamannaah;Devi Sri Prasad
+Velaiilla Pattadhari (Raghuvaran B.Tech)|2014|Dhanush;Amala Paul;Samuthirakani;Anirudh Ravichander
+Velaiilla Pattadhari 2|2017|Amala Paul;Samuthirakani;Dhanush;Anirudh Ravichander
+Velaikkaran|2017|Nayanthara;Prakash Raj;Sneha;Rohini;Anirudh Ravichander
+Velayudham|2011|Vijay;Genelia;Hansika Motwani;Sayaji Shinde
+Velli Thirai|2008|Prakash Raj;Sarath Babu;Sampath Raj;Trisha
+Vel|2007|Suriya;Asin;Yuvan Shankar Raja
+Venghai|2011|Dhanush;Tamannaah;Prakash Raj;Devi Sri Prasad
+Veppam|2011|Nani;Nithya Menen
+Vettaikaaran|2009|Vijay;Anushka Shetty;Sayaji Shinde;Srihari
+Vettaiyaadu Vilaiyaadu|2006|Kamal Haasan;Prakash Raj;Kamalinee Mukherjee;Harris Jayaraj
+Vettaiyan|2024|Rajinikanth;Rana Daggubati;Rao Ramesh;Anirudh Ravichander
+Vettai|2012|Madhavan;Amala Paul;Yuvan Shankar Raja;Nagendra Babu
+VidaaMuyarchi|2025|Ajith Kumar;Trisha;Anirudh Ravichander
+Viduthalai Part 2|2024|Vijay Sethupathi;Ilaiyaraaja
+Viduthalai: Part 1|2023|Vijay Sethupathi;Ilaiyaraaja
+Vikram Vedha|2017|Madhavan;Vijay Sethupathi
+Vikram|2022|Kamal Haasan;Vijay Sethupathi;Suriya;Lokesh Kanagaraj;Anirudh Ravichander
+Villu|2009|Vijay;Nayanthara;Prakash Raj;Prabhu Deva;Devi Sri Prasad
+Vinnaithaandi Varuvaayaa|2010|Trisha;Samantha;A. R. Rahman;Naga Chaitanya
+Viswasam|2019|Ajith Kumar;Nayanthara;Jagapathi Babu
+Vivegam|2017|Ajith Kumar;Kajal Aggarwal;Anirudh Ravichander
+Viyabari|2007|Tamannaah;Prakash Raj
+Yaakkai|2017|Prakash Raj;Yuvan Shankar Raja
+Yaaradi Nee Mohini|2008|Dhanush;Nayanthara;Yuvan Shankar Raja
+Yaaruda Mahesh|2013|Sundeep Kishan;Ajith Kumar
+Yennai Arindhaal|2015|Ajith Kumar;Trisha;Anushka Shetty;Ashish Vidyarthi;Suman;Harris Jayaraj
+Youth|2001|Vijay;Mani Sharma;Vikram;Tanikella Bharani;M. S. Narayana
