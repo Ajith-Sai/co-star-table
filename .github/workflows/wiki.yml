@@ -28,22 +28,23 @@ jobs:
         id: build
         if: steps.imp.outcome == 'success'
         run: |
-          node tools/trim-deck.js
-          node tools/deck-extras.js
-          node tests/engine.test.js
+          set +e
+          ( node tools/trim-deck.js && node tools/deck-extras.js && node tests/engine.test.js ) > tools/build-log.txt 2>&1
+          code=$?
+          tail -60 tools/build-log.txt
+          if [ $code -ne 0 ]; then exit 1; fi
           touch "$RUNNER_TEMP/build-ok"
       - name: Commit the results
         if: always()
         run: |
           if [ ! -f "$RUNNER_TEMP/build-ok" ]; then
-            git checkout -- public/data 2>/dev/null || true
+            git checkout -- public/data lib/dubbed-names.txt 2>/dev/null || true
             git ls-files --error-unmatch tools/wiki-films.txt >/dev/null 2>&1 || rm -f tools/wiki-films.txt
             git ls-files --error-unmatch lib/wiki-names.txt >/dev/null 2>&1 || rm -f lib/wiki-names.txt
-            git ls-files --error-unmatch tools/wiki-tamil.txt >/dev/null 2>&1 || rm -f tools/wiki-tamil.txt
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A tools/wiki-films.txt tools/wiki-tamil.txt tools/wiki-report.txt lib/wiki-names.txt lib/dubbed-names.txt public/data
+          for f in tools/wiki-films.txt tools/wiki-tamil.txt tools/wiki-report.txt tools/build-log.txt lib/wiki-names.txt lib/dubbed-names.txt public/data; do [ -e "$f" ] && git add -A "$f"; done
           if git diff --cached --quiet; then echo "Nothing to commit"; else
             git commit -m "Wikipedia import (automated)"
             git pull --rebase origin main
