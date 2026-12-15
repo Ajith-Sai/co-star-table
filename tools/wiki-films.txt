@@ -1112,7 +1112,7 @@ Police Police|2010|Kamalinee Mukherjee;Ahuti Prasad;Brahmaji
 Political Rowdy|2005|Mohan Babu;Prakash Raj
 Ponniyin Selvan: II|2023|Vikram;Karthi;Trisha;Prakash Raj;Mani Ratnam;A. R. Rahman
 Ponniyin Selvan: I|2022|Vikram;Karthi;Trisha;Prakash Raj;Mani Ratnam;A. R. Rahman
-Poojai|2014|Vishal;Shruti Haasan;Sathyaraj;Yuvan Shankar Raja
+Poojai|2014|Vishal;Sathyaraj;Yuvan Shankar Raja
 Poovellam Un Vaasam|2001|Ajith Kumar;Jyothika
 Pop Carn|2003|Simran;Yuvan Shankar Raja
 Poraali|2011|Allari Naresh;Samuthirakani

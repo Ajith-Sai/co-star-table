@@ -1,0 +1,24 @@
+IMDb: 755 films matched to existing ones, 1660 new films added.
+Wikipedia: 1431 films matched to existing ones, 196 new films added.
+Merged 42 duplicate film entries; dropped films announced for after 2026.
+Telugu only: 508 Tamil films and 30 Tamil cards taken out.
+Deck: 142 actors, 1970 films from 2000 on.
+Telugu-name list: 0 films in the deck, 56 not in the deck (Tamil films are left to the live Wikipedia check). lib/dubbed-names.txt: 59 names.
+{"films":1970,"imdb":1769,"wiki":155,"hand":0,"none":46,"reordered":629,"alt":0}
+people 142 films 1970
+/home/runner/work/co-star-table/co-star-table/public/js/engine.js:44
+const filmLabel = f => f.y ? `${f.t} (${f.y})` : f.t;
+                         ^
+
+TypeError: Cannot read properties of undefined (reading 'y')
+    at filmLabel (/home/runner/work/co-star-table/co-star-table/public/js/engine.js:44:26)
+    at Object.filmShow (/home/runner/work/co-star-table/co-star-table/public/js/engine.js:46:23)
+    at Object.<anonymous> (/home/runner/work/co-star-table/co-star-table/tests/engine.test.js:109:8)
+    at Module._compile (node:internal/modules/cjs/loader:1521:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1623:10)
+    at Module.load (node:internal/modules/cjs/loader:1266:32)
+    at Module._load (node:internal/modules/cjs/loader:1091:12)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:164:12)
+    at node:internal/main/run_main_module:28:49
+
+Node.js v20.20.2
