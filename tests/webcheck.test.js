@@ -55,5 +55,13 @@ const mock = M.start(PORT, async () => {
   ck(r.st === 'no' && r.pg === 'Anniyan', 'and a wrong pair for that film is still a no, naming the article');
   r = await wc.run({title: 'Eega', year: 2012, people: [P('Nani', ['Nani (actor)']), P('Sadha')], all: ALL});
   ck(r.cast.includes(2) && !r.cast.includes(0), 'a listed film also returns its cast cards');
+  /* a Telugu release name from lib/dubbed-names.txt: the Tamil film is found even when its article never says that name, and a film with the same name is not mistaken for it */
+  const {titleKeys} = require('../tools/titlekey.js');
+  mock.pages.push({title: 'Theri (film)', year: 2016, cast: ['Vijay (actor)', 'Samantha Ruth Prabhu', 'Amy Jackson', 'Prabhu (actor)']}, {title: 'Policeodu (2016 film)', year: 2016, cast: ['Nani (actor)']});
+  const wd = W.create({api: `http://127.0.0.1:${PORT}/w/api.php`, timeout: 1500, total: 3000, dubbed: [{keys: titleKeys('Policeodu'), title: 'Theri', year: 2016}]});
+  r = await wd.run({title: '', year: '', q: 'Policeodu', people: [P('Samantha', ['Samantha Ruth Prabhu']), P('Amy Jackson')]});
+  ck(r.st === 'yes' && r.pg === 'Theri (film)', 'the Telugu release name finds the Tamil film (' + JSON.stringify(r) + ')');
+  r = await wd.run({title: '', year: '', q: 'policeodu', people: [P('Samantha', ['Samantha Ruth Prabhu']), P('Nani', ['Nani (actor)'])]});
+  ck(r.st === 'no' && r.pg === 'Theri (film)', 'and a pair that is not in that film is a no, naming the article (' + JSON.stringify(r) + ')');
   mock.close(); console.log(fails ? 'FAILURES ' + fails : 'WEBCHECK OK'); process.exit(fails ? 1 : 0);
 });

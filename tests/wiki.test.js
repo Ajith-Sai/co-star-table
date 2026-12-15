@@ -60,8 +60,9 @@ const art = {
   'Wrong Vijay': '== Cast ==\n* [[Vijay (director)|Vijay]] as himself\n* [[Prabhas]] as Raju\n',   // the other Vijay must not become the card
 };
 for (let i = 0; i < 3; i++) art['Prabhas Film ' + i] = '== Cast ==\n* [[Prabhas]] as Hero\n* [[Prabhas Sreenu]] as Friend\n* [[Mahesh Babu]] as Villain\n';
+art['Bilingual Film'] = '== Cast ==\n* [[Nani]] as Hero\n* [[Samantha Ruth Prabhu|Samantha]] as Heroine\n';          // made in both languages: in a Telugu and a Tamil category
 for (let i = 0; i < 6; i++) art['Comedy Film ' + i] = '== Cast ==\n* [[Mahesh Babu]] as A\n* [[Jagapathi Babu]] as B\n* [[Prabhas Sreenu]] as Comedian\n';   // Prabhas Sreenu, a different actor, mostly in films without Prabhas
-const cats = {'Category:2015 Telugu-language films': ['Srimanthudu', 'Baahubali: The Beginning', 'Eega (film)', 'Oka Cinema', ...Array.from({length: 3}, (_, i) => 'Prabhas Film ' + i), ...Array.from({length: 6}, (_, i) => 'Comedy Film ' + i)], 'Category:2021 Tamil-language films': ['Master (2021 film)'], 'Category:2014 Tamil-language films': ['Kaththi (film)', 'Wrong Vijay'], 'Category:2016 Tamil-language films': ['Theri'], 'Category:2017 Tamil-language films': ['Mersal']};
+const cats = {'Category:2015 Tamil-language films': ['Bilingual Film'], 'Category:2015 Telugu-language films': ['Bilingual Film', 'Srimanthudu', 'Baahubali: The Beginning', 'Eega (film)', 'Oka Cinema', ...Array.from({length: 3}, (_, i) => 'Prabhas Film ' + i), ...Array.from({length: 6}, (_, i) => 'Comedy Film ' + i)], 'Category:2021 Tamil-language films': ['Master (2021 film)'], 'Category:2014 Tamil-language films': ['Kaththi (film)', 'Wrong Vijay'], 'Category:2016 Tamil-language films': ['Theri'], 'Category:2017 Tamil-language films': ['Mersal']};
 const srv = http.createServer((req, res) => {
   const q = new URL(req.url, 'http://x').searchParams; res.setHeader('content-type', 'application/json');
   if (q.get('list') === 'categorymembers') return res.end(JSON.stringify({batchcomplete: true, query: {categorymembers: (cats[q.get('cmtitle')] || []).map(title => ({title}))}}));
@@ -79,7 +80,7 @@ srv.listen(0, async () => {
   const lines = known.map(([t, y, who]) => `${t}|${y}|${who.map(id).join('')}`);
   ['films1.txt', 'films2.txt', 'films3.txt'].forEach((f, k) => fs.writeFileSync(path.join(deck, f), (k === 0 ? lines.join('\n') + '\n' : '')));
   const out = path.join(dir, 'wiki-films.txt'), rep = path.join(dir, 'wiki-report.txt');
-  const child = spawn(process.execPath, [path.join(__dirname, '..', 'tools', 'wiki-import.js')], {env: {...process.env, WIKI_API: `http://127.0.0.1:${srv.address().port}/w/api.php`, DECK_DIR: deck, WIKI_OUT: out, WIKI_REPORT: rep, WIKI_NAMES: path.join(dir, 'wiki-names.txt'),
+  const child = spawn(process.execPath, [path.join(__dirname, '..', 'tools', 'wiki-import.js')], {env: {...process.env, WIKI_API: `http://127.0.0.1:${srv.address().port}/w/api.php`, DECK_DIR: deck, WIKI_OUT: out, WIKI_TAMIL: path.join(dir, 'wiki-tamil.txt'), WIKI_REPORT: rep, WIKI_NAMES: path.join(dir, 'wiki-names.txt'),
     WIKI_YEARS: '2012-2021', WIKI_LANGS: 'Telugu,Tamil', WIKI_DELAY_MS: '0', WIKI_MIN_ARTICLES: '1'}});
   let log = ''; child.stdout.on('data', d => log += d); child.stderr.on('data', d => log += d);
   child.on('exit', code => {
@@ -95,6 +96,12 @@ srv.listen(0, async () => {
     ck(!find('Oka Cinema'), 'a film with one deck actor is not written');
     ck(!find('Wrong Vijay'), 'the other Vijay ("Vijay (director)") does not become the card');
     ck(/Information|CC BY-SA/.test(fs.readFileSync(rep, 'utf8')), 'report carries the license line');
+    const tm = fs.existsSync(path.join(dir, 'wiki-tamil.txt')) ? fs.readFileSync(path.join(dir, 'wiki-tamil.txt'), 'utf8').trim().split('\n').filter(Boolean) : [];
+    const tfind = t => tm.find(l => l.startsWith(t + '|'));
+    ck(tfind('Master') && tfind('Kaththi') && tfind('Theri') && tfind('Mersal'), 'Tamil-language films are listed in the Tamil file: ' + tm.join(' / '));
+    ck(!tfind('Srimanthudu') && !tfind('Baahubali: The Beginning'), 'Telugu films are not in the Tamil file');
+    ck(!tfind('Bilingual Film'), 'a film in both a Telugu and a Tamil category is not called Tamil');
+    ck(tfind('Kaththi') === 'Kaththi|2014|Vijay;Samantha' || tfind('Kaththi') === 'Kaththi|2014|Samantha;Vijay', 'the Tamil file carries the deck cards in the cast: ' + tfind('Kaththi'));
     const nm = fs.existsSync(path.join(dir, 'wiki-names.txt')) ? fs.readFileSync(path.join(dir, 'wiki-names.txt'), 'utf8') : '';
     ck(/^Samantha\|Samantha Ruth Prabhu/m.test(nm) && /^Vijay\|Vijay \(actor\)/m.test(nm) && !/Prabhas Sreenu/.test(nm), 'writes the card -> Wikipedia link names file for the live check');
     srv.close(); process.exit(fails ? 1 : 0);

@@ -26,6 +26,7 @@ const API = process.env.WIKI_API || 'https://en.wikipedia.org/w/api.php';
 const UA = 'CoStarTable/1.0 (https://co-star-table.onrender.com; https://github.com/Ajith-Sai/co-star-table) node-fetch';
 const DECK = process.env.DECK_DIR || path.join(__dirname, '..', 'public', 'data');
 const NAMES = process.env.WIKI_NAMES || path.join(__dirname, '..', 'lib', 'wiki-names.txt');
+const TAMIL_OUT = process.env.WIKI_TAMIL || path.join(__dirname, 'wiki-tamil.txt');
 const OUT = process.env.WIKI_OUT || path.join(__dirname, 'wiki-films.txt'), REP = process.env.WIKI_REPORT || path.join(__dirname, 'wiki-report.txt');
 const THIS_YEAR = new Date().getFullYear();
 const [Y0, Y1] = (process.env.WIKI_YEARS || `2000-${THIS_YEAR}`).split('-').map(Number);
@@ -80,10 +81,10 @@ async function eachArticle(titles, fn) {
   say(`Deck: ${names.length} cards, ${deckFilms.length} films. Reading Wikipedia ${LANGS.join('/')} film categories for ${Y0}-${Y1}.`);
 
   // 1. Which articles
-  const articles = new Map();
+  const articles = new Map(), langsOf = new Map();           // langsOf: article -> the languages whose "<year> <lang>-language films" category lists it
   for (let y = Y0; y <= Y1; y++) for (const lang of LANGS) {
     const list = await categoryMembers(`${y} ${lang}-language films`);
-    list.forEach(t => { if (!articles.has(t)) articles.set(t, y); });
+    list.forEach(t => { if (!articles.has(t)) articles.set(t, y); if (!langsOf.has(t)) langsOf.set(t, new Set()); langsOf.get(t).add(lang); });
     if (y % 5 === 0 || y === Y1) say(`  ${y} ${lang}: ${list.length} articles (${articles.size} so far)`);
   }
   if (articles.size < (process.env.WIKI_MIN_ARTICLES ? +process.env.WIKI_MIN_ARTICLES : 500)) throw new Error(`Only ${articles.size} film articles found; the category names may have changed.`);
@@ -137,17 +138,24 @@ async function eachArticle(titles, fn) {
   fs.writeFileSync(NAMES, [...byCard].map(([n, ts]) => `${n}|${ts.join(';')}`).join('\n') + '\n');
 
   // 4. Casts -> deck films
-  const lines = [];
+  const lines = [], tamil = [];
   for (const a of parsed) {
     if (a.year < Y0 || a.year > Y1) continue;
     const who = new Set();
     a.links.forEach(t => { const c = owner.get(t); if (c) who.add(c.n); });
     a.names.forEach(n => { const c = plainName.get(clean(n)); if (c) who.add(c); });
-    if (who.size >= 2) lines.push(`${a.ft.replace(/[|\n]/g, ' ')}|${a.year}|${[...who].join(';')}`);
+    const line = `${a.ft.replace(/[|\n]/g, ' ')}|${a.year}|${[...who].join(';')}`;
+    if (who.size >= 2) lines.push(line);
+    const L = langsOf.get(a.title);                          // a film in a Tamil category and in no Telugu one is a Tamil film (both = made in both languages, which stays)
+    if (who.size >= 1 && L && L.has('Tamil') && !L.has('Telugu')) tamil.push(line);
   }
-  lines.sort();
+  lines.sort(); tamil.sort();
   fs.writeFileSync(OUT, lines.join('\n') + (lines.length ? '\n' : ''));
   say(`${lines.length} films with two or more deck actors written to ${path.basename(OUT)}.`);
+  if (LANGS.includes('Tamil') && LANGS.includes('Telugu')) {  // tools/trim-deck.js takes these films out of the deck (the owner wants Telugu cinema only)
+    fs.writeFileSync(TAMIL_OUT, tamil.join('\n') + (tamil.length ? '\n' : ''));
+    say(`${tamil.length} Tamil-only films (with at least one deck card in the cast) written to ${path.basename(TAMIL_OUT)}.`);
+  }
 
   // 5. Report
   const unmatched = names.filter(n => !accepted.has(n));

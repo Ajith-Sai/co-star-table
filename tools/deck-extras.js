@@ -32,10 +32,10 @@ function indexByKey(lines) { const m = new Map(); for (const s of lines) for (co
 const SOURCES = ['imdb-films.txt', 'wiki-films.txt', 'dubbed-hits.txt'].map(f => { const lines = readSource(f); return {f, by: indexByKey(lines)}; });
 
 /* the other-name list */
-const telugu = new Map();
+const telugu = new Map(), titleCase = new Map();
 for (const l of fs.readFileSync(path.join(__dirname, 'telugu-titles.txt'), 'utf8').split('\n')) {
   if (!l || l[0] === '#') continue;
-  const [t, y, names] = l.split('|'); telugu.set(t.toLowerCase() + '|' + y, names.split(';').filter(Boolean));
+  const [t, y, names] = l.split('|'); telugu.set(t.toLowerCase() + '|' + y, names.split(';').filter(Boolean)); titleCase.set(t.toLowerCase() + '|' + y, t);
 }
 const usedTelugu = new Set();
 
@@ -74,5 +74,11 @@ for (const fn of ['films1.txt', 'films2.txt', 'films3.txt']) {
   });
   fs.writeFileSync(file, out.join('\n'));
 }
-for (const k of telugu.keys()) if (!usedTelugu.has(k)) console.log('Telugu-name list: no film in the deck for', k);
+/* The Tamil films are no longer in the deck (the site is Telugu cinema only), but a player may still name one by its Telugu release name when two
+   Telugu actors shared it. The live Wikipedia check (lib/webcheck.js) reads lib/dubbed-names.txt, "Telugu name|English title|year", to find the right article. */
+const dubbed = [];
+for (const [k, names] of telugu) { const [t, y] = [k.slice(0, k.lastIndexOf('|')), k.slice(k.lastIndexOf('|') + 1)]; const title = titleCase.get(k) || t; names.forEach(n => dubbed.push(`${n}|${title}|${y}`)); }
+dubbed.sort(); fs.writeFileSync(path.join(__dirname, '..', 'lib', 'dubbed-names.txt'), dubbed.join('\n') + '\n');
+const gone = [...telugu.keys()].filter(k => !usedTelugu.has(k)).length;
+console.log(`Telugu-name list: ${telugu.size - gone} films in the deck, ${gone} not in the deck (Tamil films are left to the live Wikipedia check). lib/dubbed-names.txt: ${dubbed.length} names.`);
 console.log(JSON.stringify(stats));

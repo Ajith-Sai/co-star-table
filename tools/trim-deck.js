@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /* Builds the playing deck in public/data from the full Wikidata export kept in tools/full-deck,
-   plus the hand-written Tamil-star supplement in tools/dubbed-hits.txt, the IMDb casts in tools/imdb-films.txt and the Wikipedia casts in tools/wiki-films.txt.
+   plus the hand-written supplement in tools/dubbed-hits.txt, the IMDb casts in tools/imdb-films.txt and the Wikipedia casts in tools/wiki-films.txt.
      node tools/trim-deck.js
    Rules (set by the owner): only films released in 2000 or later, only actors who are in at least MIN of those films
    (so the faces are the ones everybody knows), directors and music directors only from the CREW list below (the famous ones who worked with the
-   most actors), and a film stays only if two or more deck cards are in it (otherwise it can never settle a play). Popular Tamil heroes and heroines whose dubbed films were
-   big hits in Telugu are added from the supplement (leads only, no side actors).
+   most actors), and a film stays only if two or more deck cards are in it (otherwise it can never settle a play).
+   Telugu cinema only (Dec 2026): the cards in tools/tamil-people.txt and the Tamil films (tools/wiki-tamil.txt, tools/telugu-titles.txt) are taken out after the merge (step 2d).
    Edit KEEP / DROP below, or tools/dubbed-hits.txt, to add or remove a person. */
 const fs = require('fs'), path = require('path');
 const Engine = require('../public/js/engine.js');
@@ -140,6 +140,28 @@ function sameFilm(a, b) {
     store.push(main); merges += g.length - 1;
   }
   console.log(`Merged ${merges} duplicate film entries; dropped films announced for after ${THIS_YEAR}.`);
+}
+
+// 2d. Telugu cinema only (the owner's rule, Dec 2026): no Tamil cards and no Tamil films.
+//     Cards: tools/tamil-people.txt. Films: the Tamil-only films of Wikipedia (tools/wiki-tamil.txt, written by tools/wiki-import.js: in a "Tamil-language films"
+//     category and in no Telugu one) and the Tamil films that have a Telugu release name (tools/telugu-titles.txt). Two Telugu actors who share a dubbed
+//     Tamil film no longer have that film in the deck; the live Wikipedia check on the site settles such a claim.
+const listFile = f => { try { return fs.readFileSync(path.join(__dirname, f), 'utf8').split('\n').map(l => l.trim()).filter(l => l && l[0] !== '#'); } catch (e) { return []; } };
+const tamilPeople = listFile('tamil-people.txt'), tamilFilms = [];
+listFile('wiki-tamil.txt').forEach(l => { const [t, y, who] = l.split('|'); tamilFilms.push({keys: titleKeys(t), y: +y, names: new Set((who || '').split(';').filter(Boolean))}); });
+listFile('telugu-titles.txt').forEach(l => { const [t, y] = l.split('|'); tamilFilms.push({keys: titleKeys(t), y: +y, names: null}); });
+const byTamilKey = new Map(); tamilFilms.forEach(tf => tf.keys.forEach(k => { if (!byTamilKey.has(k)) byTamilKey.set(k, []); byTamilKey.get(k).push(tf); }));
+{
+  let dropped = 0; const keep = [];
+  for (const f of store) {
+    const keys = new Set([f.t, ...(f.alt || [])].flatMap(titleKeys));
+    // the same title and year (a year either side) and, for a film read from Wikipedia, the same people: two different films with one name stay apart
+    const tamil = [...keys].some(k => (byTamilKey.get(k) || []).some(tf => Math.abs(tf.y - f.y) <= 1 && (!tf.names || [...f.names].filter(n => tf.names.has(n)).length >= Math.min(2, f.names.size, tf.names.size))));
+    if (tamil) dropped++; else keep.push(f);
+  }
+  store.length = 0; keep.forEach(f => store.push(f));
+  tamilPeople.forEach(n => roster.delete(n));
+  console.log(`Telugu only: ${dropped} Tamil films and ${tamilPeople.length} Tamil cards taken out.`);
 }
 
 // 3. Keep films with two or more deck actors; drop cards with too few usable films

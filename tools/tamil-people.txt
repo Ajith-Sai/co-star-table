@@ -1,0 +1,35 @@
+# Cards that are taken out of the deck because their home is the Tamil film industry (the owner wants Telugu cinema only, Dec 2026).
+# tools/trim-deck.js removes these names after it has merged all the sources, so a rebuild never brings them back.
+# To bring someone back, delete the line here and run node tools/trim-deck.js (and node tools/deck-extras.js).
+# Actors and actresses
+Rajinikanth
+Kamal Haasan
+Vijay
+Ajith Kumar
+Suriya
+Vikram
+Dhanush
+Karthi
+Vijay Sethupathi
+Vishal
+Madhavan
+Jyothika
+Asin
+Hansika Motwani
+Amala Paul
+Simran
+Sneha
+Trisha
+Nayanthara
+Sathyaraj
+Samuthirakani
+# Directors and music directors
+Mani Ratnam
+Lokesh Kanagaraj
+Shankar
+Prabhu Deva
+Anirudh Ravichander
+Ilaiyaraaja
+A. R. Rahman
+Yuvan Shankar Raja
+Harris Jayaraj
