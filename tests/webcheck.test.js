@@ -63,5 +63,21 @@ const mock = M.start(PORT, async () => {
   ck(r.st === 'yes' && r.pg === 'Theri (film)', 'the Telugu release name finds the Tamil film (' + JSON.stringify(r) + ')');
   r = await wd.run({title: '', year: '', q: 'policeodu', people: [P('Samantha', ['Samantha Ruth Prabhu']), P('Nani', ['Nani (actor)'])]});
   ck(r.st === 'no' && r.pg === 'Theri (film)', 'and a pair that is not in that film is a no, naming the article (' + JSON.stringify(r) + ')');
+  /* the list of dubbed Tamil films (made from the IMDb, Wikidata and Wikipedia casts) settles a typed film without Wikipedia, and every answer carries a link to IMDb */
+  const wl = W.create({api: `http://127.0.0.1:${PORT}/w/api.php`, timeout: 1500, total: 3000, dubbed: [{keys: titleKeys('Policeodu'), title: 'Theri', year: 2016}],
+    other: [{keys: titleKeys('Theri'), title: 'Theri', year: 2016, names: new Set(['Samantha', 'Prabhu (card)'])}, {keys: titleKeys('Mersal'), title: 'Mersal', year: 2017, names: new Set(['Samantha', 'Kajal Aggarwal'])}]});
+  const all = [{id: 1, name: 'Samantha'}, {id: 2, name: 'Kajal Aggarwal'}, {id: 3, name: 'Nani'}];
+  mock.pages = [];                                              // Wikipedia knows nothing here: only the list can answer
+  r = await wl.run({title: '', year: '', q: 'mersal', people: [P('Samantha'), P('Kajal Aggarwal')], all});
+  ck(r.st === 'yes' && r.src === 'list' && r.pg === 'Mersal (2017)' && JSON.stringify(r.cast) === '[1,2]', 'typed film on the dubbed list, both cards in it: yes from the list (' + JSON.stringify(r) + ')');
+  ck(r.im === 'https://www.imdb.com/find/?s=tt&q=mersal', 'the answer has an IMDb search link (' + r.im + ')');
+  r = await wl.run({title: '', year: '', q: 'Aadhi', people: [P('Samantha'), P('Kajal Aggarwal')], all});
+  ck(r.st !== 'yes' && r.src !== 'list', 'a film that is not on the list is not accepted from it');
+  r = await wl.run({title: '', year: '', q: 'Mersal', people: [P('Samantha'), P('Nani')], all});
+  ck(r.st !== 'yes', 'one card missing from the list entry: not a yes from the list');
+  r = await wl.run({title: 'Mersal', year: 2017, q: '', people: [P('Samantha'), P('Kajal Aggarwal')], all});
+  ck(r.st !== 'yes' && r.im === 'https://www.imdb.com/find/?s=tt&q=Mersal%202017', 'a film that is in the deck never uses the list, and still gets the IMDb link (' + r.im + ')');
+  r = await wl.run({title: '', year: '', q: 'Policeodu', people: [P('Samantha'), P('Prabhu (card)')], all});
+  ck(r.st === 'yes' && r.src === 'list' && r.im === 'https://www.imdb.com/find/?s=tt&q=Theri%202016', 'a Telugu release name finds the Tamil film on the list and links to its real title (' + JSON.stringify(r) + ')');
   mock.close(); console.log(fails ? 'FAILURES ' + fails : 'WEBCHECK OK'); process.exit(fails ? 1 : 0);
 });

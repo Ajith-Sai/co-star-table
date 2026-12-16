@@ -126,13 +126,14 @@ function cleanWeb(r) {
   r = r && typeof r === 'object' ? r : {};
   const url = typeof r.url === 'string' && /^https:\/\/en\.wikipedia\.org\/wiki\/[^\s"'<>]{1,200}$/.test(r.url) ? r.url : '';
   const cast = Array.isArray(r.cast) ? r.cast.filter(i => Number.isInteger(i) && i >= 0 && i < D.people.length).slice(0, 14) : [];
-  return {st: r.st === 'yes' || r.st === 'no' ? r.st : 'unk', pg: webText(r.pg, 90), url, a: webFlag(r.a), b: webFlag(r.b), n: webText(r.n, 120), cast};
+  const im = typeof r.im === 'string' && /^https:\/\/www\.imdb\.com\/find\/\?s=tt&q=[A-Za-z0-9%._~-]{2,240}$/.test(r.im) ? r.im : '';      // a search link on IMDb, for the table to look at the full cast and crew
+  return {st: r.st === 'yes' || r.st === 'no' ? r.st : 'unk', pg: webText(r.pg, 90), url, a: webFlag(r.a), b: webFlag(r.b), n: webText(r.n, 120), cast, im, src: r.src === 'list' ? 'list' : 'wiki'};
 }
 /* The lookup is done (or timed out). Both found: the play counts. Otherwise it is the old verdict: a listed film we say no to is "wrong", an unlisted film goes to the table. */
 function finishCheck(S, r) {
   const cl = S.cl, loc = S.mode === 'local'; cl.web = cleanWeb(r);
   if (cl.web.st === 'yes') {
-    cl.ok = true; cl.k = 'ok'; cl.wk = 1; S.ph = 'review'; S.rv = {}; S.note = 'Confirmed on Wikipedia.';
+    cl.ok = true; cl.k = 'ok'; cl.wk = 1; S.ph = 'review'; S.rv = {}; S.note = cl.web.src === 'list' ? 'Confirmed by the film list.' : 'Confirmed on Wikipedia.';
     if (cl.f >= 0) { emitSong(S, cl.f); cl.sg = true; }
     if (hooks.webok) hooks.webok(S, cl);
     if (!loc) checkAcks(S);

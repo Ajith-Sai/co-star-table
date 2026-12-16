@@ -117,11 +117,11 @@ function webHTML(V) {
   const cl = V.cl, w = cl && cl.web; if (!w) return '';
   const a = nm(cl.c), b = nm(V.f), page = w.url ? `<a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.pg)}</a>` : esc(w.pg);
   const mark = v => v === 1 ? '<b class="wy">✓</b>' : v === 0 ? '<b class="wn">✕</b>' : '<b>?</b>';
-  const head = w.st === 'yes' ? '✓ Wikipedia agrees' : w.st === 'no' ? '✕ Not on Wikipedia' : 'Wikipedia: no answer';
-  const body = w.st === 'yes' ? `<b>${a}</b> and <b>${b}</b> are both in <b>${page}</b>. Our film list was missing this pair.`
+  const head = w.st === 'yes' ? (w.src === 'list' ? '✓ The film list agrees' : '✓ Wikipedia agrees') : w.st === 'no' ? '✕ Not on Wikipedia' : 'Wikipedia: no answer';
+  const body = w.st === 'yes' ? `<b>${a}</b> and <b>${b}</b> are both in <b>${page}</b>. ${w.src === 'list' ? 'This Tamil film is on our list of dubbed films.' : 'Our film list was missing this pair.'}`
     : w.st === 'no' ? `In ${page}: ${mark(w.a)} ${a} · ${mark(w.b)} ${b}`
     : esc(w.n || 'Wikipedia could not settle it.');
-  return `<div class="verdict web ${w.st === 'yes' ? 'ok' : w.st === 'no' ? 'bad' : 'unk'}" role="status" style="margin-top:10px"><span class="vmark">${head}</span><p>${body}<br><small class="muted">Cast lists from Wikipedia (CC BY-SA 4.0). They can be incomplete too.</small></p></div>`;
+  return `<div class="verdict web ${w.st === 'yes' ? 'ok' : w.st === 'no' ? 'bad' : 'unk'}" role="status" style="margin-top:10px"><span class="vmark">${head}</span><p>${body}<br><small class="muted">${w.src === 'list' ? 'Casts from IMDb, Wikidata and Wikipedia data.' : 'Cast lists from Wikipedia (CC BY-SA 4.0).'} They can be incomplete too.${w.im ? ` <a href="${esc(w.im)}" target="_blank" rel="noopener">Look it up on IMDb</a> for the full cast and crew.` : ''}</small></p></div>`;
 }
 /* Right or wrong, the table sees the film and who was in it: the deck cards in the film, lead first, with their faces. */
 function castHTML(V) {

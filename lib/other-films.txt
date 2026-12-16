@@ -1,0 +1,167 @@
+# Tamil films with two or more Telugu cards (IMDb, Wikidata and Wikipedia data), written by tools/trim-deck.js: title|year|cards|other titles
+10 Endrathukulla|2015|Samantha;Rahul Dev|
+13B|2009|Sampath Raj;Murali Sharma|13B: Fear Has a New Address
+24|2016|Samantha;Nithya Menen;Ajay;Sudha|
+3 (Moonu)|2012|Shruti Haasan;Rohini|
+Aarumugam|2009|Ramya Krishna;Priyamani|
+Aaru|2005|Ashish Vidyarthi;Jaya Prakash Reddy;Devi Sri Prasad|
+Aarya|2007|Prakash Raj;Mani Sharma|
+Action|2019|Tamannaah;Sayaji Shinde|
+Alex Pandian|2013|Anushka Shetty;Suman;Devi Sri Prasad|
+All in All Azhagu Raja|2013|Kajal Aggarwal;Kota Srinivasa Rao;Thaman S|
+Amara|2014|Sampath Raj;Ashish Vidyarthi|
+Ananthan Kaadu|2026|Sunil;Ajay|
+Anbanavan Asaradhavan Adangadhavan|2017|Tamannaah;Shriya Saran|
+Anjaan|2014|Samantha;Murali Sharma|
+Anjaneya|2003|Jaya Prakash Reddy;Mani Sharma|
+Annaatthe|2021|Keerthy Suresh;Jagapathi Babu;Prakash Raj|
+Annabelle Sethupathi|2021|Taapsee Pannu;Jagapathi Babu;Rajendra Prasad;Vennela Kishore|
+Arai Enn 305-il Kadavul|2008|Prakash Raj;Sampath Raj|
+Arasu|2003|Sudha;Mani Sharma|
+Arrambam|2013|Taapsee Pannu;Rana Daggubati;Murali Sharma|
+Aruvam|2019|Siddharth;Thaman S|
+Asal|2010|Sampath Raj;Pradeep Rawat|
+Ayalaan|2024|Rakul Preet Singh;Siddharth|
+Ayutha Ezhuthu (Yuva)|2004|Siddharth;Sonu Sood|
+Ayyanar|2010|Aadhi Pinisetty;Thaman S|
+Ayya|2005|Prakash Raj;Rohini|
+Bairavaa|2017|Keerthy Suresh;Jagapathi Babu|
+Bangalore Naatkal|2016|Rana Daggubati;Samantha;Prakash Raj|
+Bhavani|2010|Brahmanandam;Kota Srinivasa Rao;Sampath Raj|Bhavani IPS
+Bheemaa|2008|Prakash Raj;Ashish Vidyarthi;Sampath Raj;Tanikella Bharani|
+Boys|2003|Siddharth;Thaman S;Genelia|
+Brother|2024|Rao Ramesh;Bhumika Chawla|
+Chandra|2013|Shriya Saran;Ramya Krishna|
+Chekka Chivantha Vaanam|2018|Prakash Raj;Jayasudha|
+Chennai Kadhal|2006|Genelia;Brahmanandam|
+Coolie|2025|Nagarjuna;Shruti Haasan;Pooja Hegde|
+Dev|2019|Rakul Preet Singh;Prakash Raj;Ramya Krishna|
+Dude|2025|Rohini;Satya|
+Eeram|2009|Aadhi Pinisetty;Thaman S|
+En Vazhi Thani Vazhi|2015|Ashish Vidyarthi;Sampath Raj|
+Enemy|2021|Prakash Raj;Thaman S|
+Engeyum Kadhal|2011|Suman;Prakash Raj|
+Ezhumalai|2002|Ashish Vidyarthi;Mani Sharma|
+Ghilli|2004|Prakash Raj;Ashish Vidyarthi;Tanikella Bharani;Brahmanandam|
+Idhu Enna Maayam|2015|Navdeep;Keerthy Suresh|
+Indian 2|2024|Siddharth;Rakul Preet Singh;Brahmanandam|
+Irumbu Thirai (Abhimanyudu)|2018|Samantha;Suman|
+Ishtam|2012|Pragathi;Thaman S|
+Jailer|2023|Tamannaah;Sunil;Ramya Krishna|
+Jana Nayagan|2026|Shruti Haasan;Pooja Hegde;Prakash Raj;Priyamani|
+Jilla|2014|Kajal Aggarwal;Sampath Raj|
+Kaala|2018|Sayaji Shinde;Sampath Raj|
+Kadhalagi|2010|Prakash Raj;Thaman S|
+Kalavaadiya Pozhuthugal|2017|Prakash Raj;Bhumika Chawla|
+Kalloori|2007|Tanikella Bharani;Tamannaah|
+Kanchana 2|2015|Taapsee Pannu;Nithya Menen;Thaman S|
+Kanthaswamy (Mallanna)|2009|Shriya Saran;Ashish Vidyarthi;Devi Sri Prasad|
+Kathai Thiraikathai Vasanam Iyakkam|2014|Prakash Raj;Taapsee Pannu;Thaman S|
+Kaththi Sandai|2016|Tamannaah;Jagapathi Babu|
+Kaththi|2014|Samantha;Nani|
+Kedi|2006|Ileana;Tamannaah|
+Kotigobba 2|2016|Nithya Menen;Prakash Raj|
+Ko|2011|Prakash Raj;Kota Srinivasa Rao|
+Kurumbu|2003|Ramya Krishna;Allari Naresh|
+Kuruvi|2008|Suman;Ashish Vidyarthi|
+Kutty|2010|Shriya Saran;Devi Sri Prasad|
+Laabam|2021|Shruti Haasan;Jagapathi Babu|
+Laadam|2009|Charmy Kaur;Kota Srinivasa Rao|
+Lingaa|2014|Anushka Shetty;Jagapathi Babu;Brahmanandam|
+Maasi|2012|Kota Srinivasa Rao;Pradeep Rawat;Telangana Shakuntala|
+Madhu|2006|Priyamani;Ashish Vidyarthi|
+Magamuni|2019|Rohini;Thaman S|
+Magizhchi|2010|Prakash Raj;Sampath Raj|
+Malai Malai|2008|Prakash Raj;Mani Sharma|
+Malaikottai|2007|Priyamani;Ajay;Ashish Vidyarthi;Mani Sharma|
+Mambattiyan|2011|Prakash Raj;Kota Srinivasa Rao;Thaman S|
+Mappillai|2011|Ashish Vidyarthi;Mani Sharma|
+Maragadha Naanayam|2017|Aadhi Pinisetty;Brahmanandam;Kota Srinivasa Rao|
+Markandeyan|2011|Srihari;Pragathi|
+Market Raja MBBS|2019|Rohini;Sayaji Shinde;Pradeep Rawat|
+Massu Engira Masilamani|2015|Brahmanandam;Thaman S|
+Mazhai|2005|Shriya Saran;Rahul Dev;Devi Sri Prasad|
+Meagamann|2014|Ashish Vidyarthi;Thaman S|
+Mersal|2017|Samantha;Kajal Aggarwal;Nithya Menen|
+Mozhi|2007|Prakash Raj;Brahmanandam|
+NGK|2019|Sai Pallavi;Rakul Preet Singh|
+Nanban|2012|Ileana;Srikanth|
+Nota|2018|Vijay Deverakonda;Priyadarshi|
+O Kadhal Kanmani|2010|Nithya Menen;Prakash Raj|
+OK Kanmani|2015|Nithya Menen;Prakash Raj|
+Osthe|2011|Sonu Sood;Thaman S|
+Paava Kadhaigal|2020|Sai Pallavi;Prakash Raj|
+Paayum Puli|2015|Kajal Aggarwal;Murali Sharma|
+Paruthiveeran|2007|Priyamani;Sampath Raj|
+Pattathu Yaanai|2013|Thaman S;Murali Sharma|
+Peigal Jaakkirathai|2016|Naresh;Tarun Kumar|
+Pen Singam|2010|Uday Kiran;Rohini|
+Pillaiyar Theru Kadaisi Veedu|2011|Prakash Raj;Chakri|
+Poi|2006|Uday Kiran;Prakash Raj|
+Puli|2015|Shruti Haasan;Devi Sri Prasad|
+Raavanan|2010|Prakash Raj;Priyamani|
+Raayan|2024|Sundeep Kishan;Prakash Raj|
+Rajapattai|2011|Pradeep Rawat;Shriya Saran|
+Rathnam|2024|Murali Sharma;Devi Sri Prasad|
+Retro|2025|Pooja Hegde;Shriya Saran;Prakash Raj|
+Revolver Rita|2025|Keerthy Suresh;Sunil|
+Rocky: The Revenge|2019|Brahmanandam;Sayaji Shinde|
+Rowthiram|2011|Shriya Saran;Prakash Raj|
+Saagasam|2016|Sonu Sood;Kota Srinivasa Rao;Thaman S|
+Saamy Square|2018|Keerthy Suresh;Kota Srinivasa Rao;Devi Sri Prasad|
+Sabash Sariyana Potti|2011|Pragathi;Thaman S|
+Sabdham|2025|Thaman S;Aadhi Pinisetty|
+Sachein|2005|Genelia;Devi Sri Prasad|
+Sandakozhi 2 (Pandem Kodi 2)|2018|Keerthy Suresh;Raghu Babu|
+Saroja|2008|Prakash Raj;Sampath Raj;Kajal Aggarwal;Srihari;Brahmanandam|
+Sathya|2017|Brahmanandam;Ravi Varma|
+Settai|2013|Ali;Sayaji Shinde;Thaman S|
+Si3|2017|Anushka Shetty;Shruti Haasan|
+Siddhu +2|2010|Pragathi;Thaman S|
+Sigma|2026|Sundeep Kishan;Sampath Raj;Thaman S|
+Sillunu Oru Kaadhal|2006|Bhumika Chawla;Sudha|
+Singam (Yamudu)|2010|Anushka Shetty;Prakash Raj;Kajal Aggarwal;Devi Sri Prasad|
+Singam 3|2017|Anushka Shetty;Shruti Haasan;Sarath Babu|
+Singam II|2013|Anushka Shetty;Mukesh Rishi;Devi Sri Prasad|
+Sivaji|2007|Suman;Shriya Saran|Sivaji: The Boss
+Sketch|2018|Tamannaah;Thaman S|
+Super Deluxe|2019|Samantha;Ramya Krishna|
+Sura|2010|Tamannaah;Mani Sharma|
+Thaanaa Serndha Koottam|2018|Keerthy Suresh;Ramya Krishna|
+Thaandavam|2012|Anushka Shetty;Jagapathi Babu;Kota Srinivasa Rao;Sayaji Shinde|
+Thadaiyara Thaakka|2012|Rakul Preet Singh;Thaman S|
+Thalaivan|2014|Suman;Subbaraju;Kota Srinivasa Rao|
+Theeradha Vilaiyattu Pillai|2010|Prakash Raj;Sudha|
+Thillalangadi|2010|Tamannaah;Thaman S|
+Thiruchitrambalam|2022|Nithya Menen;Prakash Raj|
+Thirupaachi|2005|Kota Srinivasa Rao;Devi Sri Prasad;Mani Sharma|
+Thiruvilaiyaadal Aarambam|2006|Shriya Saran;Prakash Raj|
+Thoongaa Vanam|2015|Prakash Raj;Sampath Raj|
+Thoranai|2009|Shriya Saran;Prakash Raj;Ali;Sayaji Shinde;Mani Sharma|
+Thotta|2008|Priyamani;Sampath Raj|
+Traffic Ramasamy|2018|Rohini;Prakash Raj|
+Unnaipol Oruvan|2009|Shruti Haasan;Venkatesh|
+Vaalu|2015|Brahmanandam;Thaman S|
+Vaanam|2011|Anushka Shetty;Prakash Raj;Brahmanandam;Prudhvi Raj|
+Vaanchinathan|2001|Ramya Krishna;Prakash Raj|
+Vaigai Express|2017|Suman;Thaman S|
+Vantha Rajavathaan Varuven|2019|Ramya Krishna;Suman|
+Varisu (Vaarasudu)|2023|Rashmika Mandanna;Prakash Raj;Srikanth;Jayasudha;Suman;Vamsi Paidipally;Thaman S|
+Vasuvum Saravananum Onna Padichavanga|2015|Tamannaah;Sayaji Shinde|
+Vedalam|2015|Shruti Haasan;Rahul Dev|
+Vedi|2011|Sayaji Shinde;Devi Sri Prasad|
+Veedevadu|2017|Srinivasa Reddy;Vennela Kishore;Thaman S|
+Veeram|2014|Tamannaah;Devi Sri Prasad|
+Velaikkaran|2017|Prakash Raj;Rohini|
+Velayudham|2011|Genelia;Sayaji Shinde|
+Velli Thirai|2008|Prakash Raj;Sarath Babu;Sampath Raj|
+Venghai|2011|Tamannaah;Prakash Raj;Devi Sri Prasad|
+Veppam|2011|Nani;Nithya Menen|
+Vettaikaaran|2009|Anushka Shetty;Sayaji Shinde;Srihari|
+Vettaiyaadu Vilaiyaadu|2006|Prakash Raj;Kamalinee Mukherjee|
+Vettaiyan|2024|Rana Daggubati;Rao Ramesh|
+Villu|2009|Prakash Raj;Devi Sri Prasad|
+Vinnaithaandi Varuvaayaa|2010|Samantha;Naga Chaitanya|
+Viyabari|2007|Tamannaah;Prakash Raj|
+Yennai Arindhaal|2015|Anushka Shetty;Ashish Vidyarthi;Suman|
+Youth|2001|Mani Sharma;Tanikella Bharani;M. S. Narayana|

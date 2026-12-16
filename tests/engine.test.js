@@ -71,7 +71,7 @@ function wrongFilm(T,card){ return D.films.find(f=>!f.set.has(card)||!f.set.has(
   ck(E.act(T,pi,{t:'claim',c:card,f}),'wrong claim accepted'); ck(T.ph==='check'&&asked===T.cl.id,'wrong claim waits for the web check'); ck(T.pl[pi].hand.length===hand0,'nothing drawn while checking');
   ck(!E.act(T,pi,{t:'webres',id:T.cl.id,r:{st:'yes'}}),'a player cannot send the web result'); ck(!E.act(T,-1,{t:'webres',id:T.cl.id+5,r:{st:'yes'}}),'a result for another claim is ignored'); ck(T.ph==='check','still checking');
   const V=E.view(T,1); ck(V.ph==='check'&&V.cl.k==='bad'&&V.cl.drew.length===0&&V.dl>=0,'everyone sees the check');
-  ck(E.act(T,-1,{t:'webres',id:T.cl.id,r:{st:'no',pg:'Some film',url:'https://evil.example/x',a:1,b:0}}),'web says no'); ck(T.ph==='review'&&T.cl.k==='bad'&&T.cl.drew.length===1&&T.pl[pi].hand.length===hand0+1,'no: wrong verdict, draws 1'); ck(T.cl.web.url==='','a link that is not Wikipedia is dropped'); ck(E.view(T,1).cl.web.st==='no','result is shown to the table');
+  ck(E.act(T,-1,{t:'webres',id:T.cl.id,r:{st:'no',pg:'Some film',url:'https://evil.example/x',a:1,b:0}}),'web says no'); ck(T.ph==='review'&&T.cl.k==='bad'&&T.cl.drew.length===1&&T.pl[pi].hand.length===hand0+1,'no: wrong verdict, draws 1'); ck(T.cl.web.url==='','a link that is not Wikipedia is dropped'); ck(T.cl.web.im===''&&T.cl.web.src==='wiki','no IMDb link and the Wikipedia source by default'); ck(E.view(T,1).cl.web.st==='no','result is shown to the table');
   ck(E.act(T,pi,{t:'dispute'}),'dispute still possible after a web no'); }
 { const T=table(), pi=T.tn, card=T.pl[pi].hand[0], f=wrongFilm(T,card); let logged=0; E.hooks.check=()=>{}; E.hooks.webok=()=>{logged++;};
   E.act(T,pi,{t:'claim',c:card,f}); const id=T.cl.id; ck(E.act(T,-1,{t:'webres',id,r:{st:'yes',pg:'Eega (film)',url:'https://en.wikipedia.org/wiki/Eega_(film)',a:1,b:1}}),'web says yes');
@@ -112,4 +112,12 @@ E.hooks.check=null;
   const th=E.D.films[0];
   ck(th.t==='Theri'&&th.tel.join()==='Policeodu'&&th.alt.includes('Policeodu'),'a fifth column is read as the Telugu names and is also an alternate name'); ck(E.D.films[1].tel[0]==='Khaidi','second film too');
   ck(E.filmShow(th)==='Theri (2016) · Telugu: Policeodu','filmShow puts the Telugu name beside the title: '+E.filmShow(th)); }
+{ globalThis.__imdbBlock = 0; /* the IMDb link and the source of a web answer: only an IMDb search link passes, anything else is dropped */
+  const T=table(), pi=T.tn, card=T.pl[pi].hand[0], f=wrongFilm(T,card); E.hooks.check=()=>{}; E.hooks.webok=()=>{};
+  E.act(T,pi,{t:'claim',c:card,f:-1,q:'Mersal'});
+  if(T.ph==='check'){ globalThis.__imdbBlock++; E.act(T,-1,{t:'webres',id:T.cl.id,r:{st:'yes',pg:'Mersal (2017)',src:'list',im:'https://www.imdb.com/find/?s=tt&q=Mersal%202017',a:1,b:1}});
+    ck(T.cl.web.im==='https://www.imdb.com/find/?s=tt&q=Mersal%202017'&&T.cl.web.src==='list'&&T.cl.ok,'an IMDb search link and the list source are kept'); ck(/film list/.test(T.note),'the note says who confirmed it: '+T.note); }
+  const T2=table(), p2=T2.tn, c2=T2.pl[p2].hand[0]; E.act(T2,p2,{t:'claim',c:c2,f:-1,q:'Mersal'});
+  if(T2.ph==='check'){ globalThis.__imdbBlock++; E.act(T2,-1,{t:'webres',id:T2.cl.id,r:{st:'no',im:'https://evil.example/find/?s=tt&q=x',src:'other',a:0,b:0}}); ck(T2.cl.web.im===''&&T2.cl.web.src==='wiki','a link that is not an IMDb search is dropped, and an unknown source is Wikipedia'); } }
+if(globalThis.__imdbBlock!==2){fails++;console.log('FAIL the IMDb link tests did not run: '+globalThis.__imdbBlock);}
 console.log(fails?'FAILURES '+fails:'ENGINE OK');

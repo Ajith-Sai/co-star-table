@@ -167,6 +167,10 @@ const byTamilKey = new Map(); tamilFilms.forEach(tf => tf.keys.forEach(k => { if
   store.length = 0; keep.forEach(f => store.push(f));
   tamilPeople.forEach(n => roster.delete(n));
   fs.writeFileSync(path.join(__dirname, 'tamil-dropped.txt'), '# Tamil films taken out of the deck by tools/trim-deck.js (for a look by eye): title|year|deck cards\n' + dropped.map(f => `${f.t}|${f.y}|${[...f.names].filter(n => roster.has(n) || tamilPeople.includes(n)).join(';')}`).sort().join('\n') + '\n');
+  /* The server still needs these films: a claim by two Telugu cards through a dubbed Tamil film is checked against this list (and Wikipedia). Telugu cards only, so every line is a possible claim. */
+  const other = dropped.map(f => ({f, who: [...f.names].filter(n => roster.has(n))})).filter(x => x.who.length >= 2)
+    .map(x => `${x.f.t}|${x.f.y}|${x.who.join(';')}|${(x.f.alt || []).join(';')}`).sort();
+  fs.writeFileSync(path.join(__dirname, '..', 'lib', 'other-films.txt'), '# Tamil films with two or more Telugu cards (IMDb, Wikidata and Wikipedia data), written by tools/trim-deck.js: title|year|cards|other titles\n' + other.join('\n') + '\n');
   console.log(`Telugu only: ${dropped.length} Tamil films and ${tamilPeople.length} Tamil cards taken out (the films are listed in tools/tamil-dropped.txt).`);
 }
 
